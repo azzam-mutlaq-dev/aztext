@@ -8,6 +8,7 @@ import os
 import runpy
 import subprocess
 import sys
+import sysconfig
 from pathlib import Path
 
 import pytest
@@ -73,7 +74,7 @@ def test_each_subcommand_has_help():
 
 def test_console_script_entry_point_is_installed():
     executable = "aztext.exe" if os.name == "nt" else "aztext"
-    script = Path(sys.executable).parent / executable
+    script = Path(sysconfig.get_path("scripts")) / executable
     assert script.exists(), "console script 'aztext' missing from the environment"
     p = subprocess.run([str(script), "--version"], capture_output=True, check=False)
     assert p.returncode == 0 and p.stdout.decode() == f"aztext {__version__}\n"
