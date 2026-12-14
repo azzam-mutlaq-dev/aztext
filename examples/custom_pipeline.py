@@ -1,5 +1,10 @@
 """Compose a custom pipeline (run: python examples/custom_pipeline.py)."""
 
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+
 from aztext import (
     TextPipeline,
     clean_text,

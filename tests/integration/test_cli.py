@@ -203,6 +203,7 @@ def test_input_errors_exit_2_with_message_on_stderr(args, stdin, message):
     assert b"Traceback" not in p.stderr
 
 
+@pytest.mark.skipif(os.name == "nt", reason="Windows process arguments are Unicode")
 def test_invalid_utf8_argument_bytes():
     p = subprocess.run(
         [sys.executable, "-m", "aztext", "clean", b"\xff\xfe"],
@@ -234,10 +235,13 @@ def test_usage_errors_exit_2(args):
 
 def test_compare_max_length_zero_means_unlimited():
     big = "a" * 100_001
-    p = run("compare", big, big, "--method", "jaccard")
+    stdin = big.encode("utf-8")
+    p = run("compare", "-", "b", "--method", "jaccard", stdin=stdin)
     assert p.returncode == 2
-    p = run("compare", big, big, "--method", "jaccard", "--max-length", "0")
-    assert (p.returncode, out(p)) == (0, "1.0000\n")
+    p = run(
+        "compare", "-", "b", "--method", "jaccard", "--max-length", "0", stdin=stdin
+    )
+    assert (p.returncode, out(p)) == (0, "0.0000\n")
 
 
 # ---- in-process (so coverage sees cli.py) ---------------------------------

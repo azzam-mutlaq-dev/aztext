@@ -3,9 +3,9 @@
 All notable changes are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - 2026-12-09
+## [1.0.0] - 2026-12-14
 
-First release candidate (built and verified locally; not published).
+Initial release.
 
 ### Added
 - `normalize_arabic` with independent options: diacritics, tatweel, alef,
