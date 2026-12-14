@@ -1,6 +1,6 @@
 # AzText project status
 
-**Status date:** 2026-12-15. This file reflects the verified public release state and the documentation refresh underway on a separate branch.
+**Status date:** 2026-12-15. This file records the published release state and the documentation refresh merged into `main`.
 
 ## Published release
 
@@ -8,17 +8,19 @@ AzText 1.0.0 is published on PyPI. The public Git tag `v1.0.0` and GitHub releas
 
 GitHub Actions run [49396828867](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/49396828867) completed successfully. Its 12 Python/OS matrix jobs and the distribution build-verification job passed. The PyPI publishing workflow run [49404497035](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/49404497035) also completed successfully for the existing 1.0.0 release.
 
-The GitHub repository description and topics were refreshed to describe deterministic Arabic, English and mixed-language text processing. Discussions remain disabled.
+## Merged documentation update
 
-## Current documentation branch
+The documentation and branding changes were merged through [PR #1](https://github.com/azzam-mutlaq-dev/aztext/pull/1) into `main` at merge commit `232397809a221a71b4e1879055e01ec5db531af4`.
 
-The repository-presentation changes are on the independent `docs/premium-english-brand` branch, based on the release commit above. The branch is pushed for review and does not modify `main`, the `v1.0.0` tag, release assets, package version, runtime dependencies or public library behavior. No new release or merge is part of this work.
+Post-merge GitHub Actions run [49418267038](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/49418267038) completed with an overall `failure` conclusion. Eleven of 12 Python/OS matrix jobs passed. `Python 3.10 / macos-latest` was cancelled after 15 minutes without a runner assignment or executed steps; GitHub reported macOS runner capacity constraints. `Build and verify distributions` was skipped. The [TEST_REPORT.md](TEST_REPORT.md) lists every job result and link. No test-step failure was reported in the completed matrix jobs.
 
-The published wheel was installed in a clean virtual environment. README API outputs and CLI examples were checked against it. Documentation and example integration tests passed: 57 passed.
-
-The complete branch test suite passed: 873 tests, with 100% statement and branch coverage on Python 3.12.3. Ruff lint and format checks, strict MyPy on 24 source files, and Bandit passed. Local wheel and source-distribution builds passed `twine check`; metadata remained at version 1.0.0, Python >=3.10, and no runtime dependencies. Markdown links and image references had no broken local targets. The secret-pattern scan and `git diff --check` returned no findings.
+The published wheel was installed in a clean virtual environment. README API outputs and CLI examples were checked against it. Documentation and example integration tests passed: 57 passed. The complete branch test suite passed: 873 tests, with 100% statement and branch coverage on Python 3.12.3. Ruff lint and format checks, strict MyPy on 24 source files, and Bandit passed. Local wheel and source-distribution builds passed `twine check`; package metadata remained at version 1.0.0, Python >=3.10, with no runtime dependencies.
 
 The intro video at `assets/demos/aztext-intro.mp4` was decoded successfully. It is a silent H.264 MP4, exactly 5.00 seconds long, at a 16:9 frame ratio.
+
+## Release stability
+
+The documentation merge did not change library source code, public APIs, runtime dependencies or the package version. PyPI remains at `1.0.0`; tag `v1.0.0` remains unchanged. No new release was published.
 
 ## Historical execution records
 
