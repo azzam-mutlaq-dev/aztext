@@ -1,0 +1,11 @@
+include LICENSE README.md README.ar.md CHANGELOG.md SECURITY.md CONTRIBUTING.md CODE_OF_CONDUCT.md
+recursive-include docs *.md
+recursive-include examples *.py *.md
+recursive-include tests *.py
+include benchmarks/bench.py
+include scripts/verify_distribution.py
+prune .claude
+prune .github
+prune benchmarks/results
+global-exclude __pycache__ *.py[cod] .DS_Store
+prune docs/skills-pack
