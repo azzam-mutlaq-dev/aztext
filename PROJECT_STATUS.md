@@ -12,11 +12,13 @@ The GitHub repository description and topics were refreshed to describe determin
 
 ## Current documentation branch
 
-The repository-presentation changes are being prepared on `docs/premium-english-brand`, based on the release commit above. They do not modify `main`, the `v1.0.0` tag, release assets, package version, runtime dependencies or public library behavior. No new release or merge is part of this work.
+The repository-presentation changes are on the independent `docs/premium-english-brand` branch, based on the release commit above. The branch is pushed for review and does not modify `main`, the `v1.0.0` tag, release assets, package version, runtime dependencies or public library behavior. No new release or merge is part of this work.
 
 The published wheel was installed in a clean virtual environment. README API outputs and CLI examples were checked against it. Documentation and example integration tests passed: 57 passed.
 
 The complete branch test suite passed: 873 tests, with 100% statement and branch coverage on Python 3.12.3. Ruff lint and format checks, strict MyPy on 24 source files, and Bandit passed. Local wheel and source-distribution builds passed `twine check`; metadata remained at version 1.0.0, Python >=3.10, and no runtime dependencies. Markdown links and image references had no broken local targets. The secret-pattern scan and `git diff --check` returned no findings.
+
+The intro video at `assets/demos/aztext-intro.mp4` was decoded successfully. It is a silent H.264 MP4, exactly 5.00 seconds long, at a 16:9 frame ratio.
 
 ## Historical execution records
 

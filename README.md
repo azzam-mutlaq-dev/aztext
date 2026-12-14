@@ -48,6 +48,8 @@ The examples above were run against the published `aztext==1.0.0` package. The r
 
 The animation shows command output captured from a fresh installation of `aztext==1.0.0`. The [plain-text transcript](assets/demos/terminal-transcript.txt) preserves the exact command output.
 
+Watch the [five-second AzText intro video](assets/demos/aztext-intro.mp4).
+
 ## Features
 
 ![AzText feature overview](assets/brand/feature-overview.png)
