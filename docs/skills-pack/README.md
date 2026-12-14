@@ -25,7 +25,7 @@ Or extract this archive directly into the AzText repository root. Claude Code di
 | `aztext-code-quality` | Lint, typing, maintainability, diff review |
 | `aztext-security` | Security and supply-chain audit |
 | `aztext-performance` | Reproducible benchmarks and optimization |
-| `aztext-documentation` | Bilingual documentation and example verification |
+| `aztext-documentation` | English active documentation and example verification; preserve Arabic processing support |
 | `aztext-release` | Build, distribution validation, release readiness |
 
 ## Recommended use

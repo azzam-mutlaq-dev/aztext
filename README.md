@@ -1,68 +1,89 @@
-# AzText
+<div align="center">
+  <img src="assets/brand/logo.png" alt="AzText logo" width="720">
+  <p><strong>Practical lexical text processing for Arabic, English and mixed-language input.</strong></p>
+  <p>
+    <a href="https://pypi.org/project/aztext/"><img src="https://img.shields.io/pypi/v/aztext?color=8B5CF6&label=PyPI" alt="PyPI version"></a>
+    <a href="https://pypi.org/project/aztext/"><img src="https://img.shields.io/pypi/pyversions/aztext?color=22D3EE" alt="Supported Python versions"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/azzam-mutlaq-dev/aztext?color=F8FAFC" alt="MIT license"></a>
+    <a href="https://github.com/azzam-mutlaq-dev/aztext/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/azzam-mutlaq-dev/aztext/ci.yml?branch=main&label=CI" alt="CI status"></a>
+  </p>
+</div>
 
-[العربية](README.ar.md) · English
+AzText is a small, dependency-free Python library for lexical preprocessing. It provides Arabic and English normalization, text cleaning, tokenization, text statistics, frequency-based keywords, lexical similarity, reusable pipelines and a command-line interface.
 
-AzText is a small, dependency-free Python library for **lexical** text
-preprocessing of Arabic, English and mixed-language text: normalization,
-cleaning, tokenization, statistics, frequency-based keywords, lexical
-similarity, reusable pipelines and a command-line tool.
+It is deterministic and local. It does not perform semantic analysis, machine learning, stemming, lemmatization or morphological analysis. Arabic normalization is orthographic and intentionally limited; potentially lossy letter folds are opt-in.
 
-It is deliberately simple and deterministic. It does **not** do semantic
-analysis, machine learning, stemming, lemmatization or morphological analysis,
-and it does not claim complete Arabic linguistic normalization (see
-[Limitations](docs/en/limitations.md)).
+## Install
 
-- Zero runtime dependencies (standard library only), Python ≥ 3.10, fully typed
-- Every Arabic transformation that can lose information is **opt-in**
-- Input is validated: wrong types raise `TypeError`, bad options `ValueError`
-- No network access, telemetry, file access (library) or import-time work
-
-## Installation
-
-AzText 1.0.0 has not been published to PyPI. Install from a checkout or from a
-built wheel:
+AzText 1.0.0 is published on PyPI. It requires Python 3.10 or newer and has no runtime dependencies.
 
 ```console
-$ pip install .                     # from the repository root
-$ pip install dist/aztext-1.0.0-py3-none-any.whl
+python -m pip install aztext
 ```
-
-See [docs/en/installation.md](docs/en/installation.md).
 
 ## Quick start
 
-```pycon
->>> from aztext import (
-...     normalize_arabic,
-...     normalize_english,
-...     clean_text,
-...     tokenize,
-...     analyze_text,
-...     extract_keywords,
-...     similarity,
-...     TextPipeline,
-... )
->>> text = "السَّلَامُ عَلَيْكُمْ"
->>> normalize_arabic(text)
-'السلام عليكم'
->>> clean_text("Hello   World")
-'Hello World'
->>> tokenize("Hello, World!")
-['Hello', 'World']
->>> normalize_english("  Hello,   WORLD!  ")
-'hello, world!'
->>> extract_keywords("apple banana apple cherry", max_results=2)
-[Keyword(word='apple', frequency=2), Keyword(word='banana', frequency=1)]
->>> stats = analyze_text("One two. Two three!")
->>> (stats.word_count, stats.sentence_count, stats.unique_word_count)
-(4, 2, 3)
->>> round(similarity("الذكاء الاصطناعي", "الذكاء الاصطناعي الحديث"), 4)
-0.6957
->>> TextPipeline().process(text)
-['السلام', 'عليكم']
+```python
+from aztext import TextPipeline, analyze_text, normalize_arabic, tokenize
+
+print(normalize_arabic("السَّلَامُ عَلَيْكُمْ"))
+# السلام عليكم
+
+print(tokenize("Hello, world!"))
+# ['Hello', 'world']
+
+stats = analyze_text("One two. Two three!")
+print(stats.word_count, stats.sentence_count, stats.unique_word_count)
+# 4 2 3
+
+print(TextPipeline().process("  Hello   WORLD! "))
+# ['hello', 'world']
 ```
 
-Command line:
+The examples above were run against the published `aztext==1.0.0` package. The repository test suite also executes the documentation's `pycon` and CLI examples.
+
+## Terminal demo
+
+![Animated terminal demo using a clean PyPI install and real AzText commands](assets/demos/terminal-demo.gif)
+
+The animation shows command output captured from a fresh installation of `aztext==1.0.0`. The [plain-text transcript](assets/demos/terminal-transcript.txt) preserves the exact command output.
+
+Watch the [five-second AzText intro video](assets/demos/aztext-intro.mp4).
+
+## Features
+
+![AzText feature overview](assets/brand/feature-overview.png)
+
+| Area | Public API | Scope |
+|---|---|---|
+| Arabic normalization | `normalize_arabic` | Diacritics and tatweel removal by default; orthographic folds and digit/punctuation mapping are configurable. |
+| English normalization | `normalize_english` | Case, whitespace, punctuation, symbols and optional stopwords. |
+| Cleaning | `clean_text` | Configurable whitespace and removal of URLs, emails, HTML-like tags, numbers and punctuation. |
+| Tokenization | `tokenize`, `word_tokenize`, `whitespace_tokenize` | Rule-based splitting, not a linguistic tokenizer. |
+| Analysis | `analyze_text`, `word_frequencies`, `extract_keywords` | Defined counts and frequency-based results. |
+| Similarity | `similarity`, named measures | Lexical scores from 0 to 1; no semantic inference. |
+| Pipelines | `TextPipeline`, `Step` | Reusable function composition. |
+| CLI | `aztext` or `python -m aztext` | Clean, normalize, tokenize, analyze, extract keywords and compare. |
+
+## Python API
+
+```python
+from aztext import extract_keywords, normalize_arabic, similarity
+
+text = "أَزْتِكْس يعالج text مختلطًا"
+print(normalize_arabic(text))
+# أزتكس يعالج text مختلطا
+
+print(extract_keywords("apple banana apple cherry", max_results=2))
+# [Keyword(word='apple', frequency=2), Keyword(word='banana', frequency=1)]
+
+print(round(similarity("الذكاء الاصطناعي", "الذكاء الاصطناعي الحديث"), 4))
+# 0.6957
+```
+
+The mixed-language example demonstrates that the normalization function applies Arabic-specific rules to the string while leaving Latin text intact. Similarity examples are lexical; the score does not represent meaning.
+
+## Command line
 
 ```console
 $ aztext clean "Hello   World"
@@ -76,38 +97,32 @@ $ aztext compare "kitten" "sitting"
 0.5714
 ```
 
-## What is included
+Use `-` as the text argument to read UTF-8 input from standard input. The CLI also has `analyze`, `keywords` and `normalize-english` commands. Run `aztext --help` for all options.
 
-| Area | API | Notes |
-|---|---|---|
-| Arabic normalization | `normalize_arabic` | independent options; lossy ones off by default |
-| English normalization | `normalize_english` | case, whitespace, punctuation, symbols, stopwords |
-| Cleaning | `clean_text` | whitespace, line breaks, URLs, emails, tags, numbers, punctuation |
-| Tokenization | `tokenize`, `word_tokenize`, `whitespace_tokenize` | rule-based, not linguistic |
-| Statistics | `analyze_text`, `word_frequencies` | every metric precisely defined |
-| Keywords | `extract_keywords` | term frequency only |
-| Similarity | `similarity`, `levenshtein_similarity`, `jaccard_similarity`, `cosine_similarity`, `sequence_similarity`, `word_overlap` | lexical, scores in [0, 1] |
-| Pipelines | `TextPipeline`, `Step` | immutable, composable |
-| CLI | `aztext`, `python -m aztext` | `clean`, `normalize-arabic`, `normalize-english`, `tokenize`, `analyze`, `keywords`, `compare` |
+## Architecture
+
+![AzText architecture diagram](assets/diagrams/architecture.png)
+
+## Before and after
+
+![Arabic normalization example using the published API](assets/brand/before-after.png)
 
 ## Documentation
 
-- [Installation](docs/en/installation.md) · [Quick start & usage](docs/en/usage.md)
-- [API reference](docs/en/api.md) · [Configuration guide](docs/en/configuration.md)
-- [CLI guide](docs/en/cli.md) · [Arabic processing guide](docs/en/arabic-processing.md)
-- [Similarity algorithms](docs/en/similarity.md) · [Limitations](docs/en/limitations.md)
-- [Development](docs/en/development.md) · [Testing](docs/en/testing.md) · [Benchmarks](docs/en/benchmarks.md)
-- [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
-- Arabic documentation: [docs/ar](docs/ar/README.md)
+Start at the [documentation index](docs/README.md). It links to installation, quick start, API reference, CLI, configuration, Arabic processing, similarity, limitations, development, testing and benchmark notes.
 
-## Important limitations (summary)
+## Scope and limitations
 
-- Similarity is **lexical**: `car` vs `automobile` scores 0. It is not semantic
-  similarity and not a grading decision.
-- Sentence counting and tokenization are heuristics.
-- Counts are Unicode **code points**, not user-perceived characters.
-- `remove_html_tags` is **not** HTML sanitization.
+AzText compares surface forms. It does not understand synonyms, context, morphology or paraphrases. Tokenization and sentence counts use deterministic heuristics. Counts operate on Unicode code points rather than user-perceived grapheme clusters. `remove_html_tags=True` is a text-extraction convenience, not HTML sanitization. See [Limitations](docs/en/limitations.md) before using scores or cleaning results in security-sensitive workflows.
+
+## Contributing and security
+
+Contributions should follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately as described in [SECURITY.md](SECURITY.md); do not post vulnerability details in a public issue.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+AzText is distributed under the MIT License. See [LICENSE](LICENSE).
+
+---
+
+The Arabic-language README and documentation from the original repository are preserved as historical files in `docs/archive/legacy-arabic/` and are not part of the active documentation navigation.

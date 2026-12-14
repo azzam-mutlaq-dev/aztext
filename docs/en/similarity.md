@@ -1,9 +1,11 @@
 # Similarity algorithms
 
 All scores are `float`s in **[0, 1]**, deterministic, and **lexical**: they
-compare characters or word tokens, never meaning. `car`/`automobile` scores 0;
-two different senses of `bank` score 1. Scores are not grades and must not be
-used as evidence that two texts mean the same thing.
+compare characters or word tokens, never meaning. For token-set measures such
+as Jaccard, `car`/`automobile` scores 0 because the words do not overlap. Two
+different senses of `bank` still score 1 because the surface forms match. Scores
+are not grades and must not be used as evidence that two texts mean the same
+thing.
 
 Degenerate cases: two empty inputs → `1.0`; exactly one empty → `0.0`; no
 division by zero is possible. Identical inputs → `1.0`.

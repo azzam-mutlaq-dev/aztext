@@ -19,7 +19,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 DOC_FILES = sorted(
-    [ROOT / "README.md", ROOT / "README.ar.md", *ROOT.glob("docs/**/*.md")],
+    [ROOT / "README.md", *ROOT.glob("docs/**/*.md")],
     key=str,
 )
 FENCE = re.compile(r"^```(\w+)\n(.*?)^```", re.DOTALL | re.MULTILINE)
@@ -41,7 +41,12 @@ def blocks(kind: str) -> list:
 
 def test_documentation_files_exist():
     assert len(DOC_FILES) >= 10
-    for required in ("README.md", "README.ar.md", "CHANGELOG.md", "SECURITY.md"):
+    for required in (
+        "README.md",
+        "docs/archive/legacy-arabic/README.ar.md",
+        "CHANGELOG.md",
+        "SECURITY.md",
+    ):
         assert (ROOT / required).is_file()
 
 

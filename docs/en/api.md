@@ -1,9 +1,11 @@
 # API reference
 
 Everything below is importable from the top-level `aztext` package. Parameters
-after `*` are keyword-only. Every function takes `str` input; any other type
-raises `AzTextTypeError` (a subclass of `TypeError`). Inputs are never modified.
-See the docstrings (`help(aztext.normalize_arabic)`) for full details.
+after `*` are keyword-only. Text-processing functions require `str` inputs;
+invalid types raise `AzTextTypeError` (a subclass of `TypeError`).
+`word_frequencies` accepts an iterable of strings, and `levenshtein_distance`
+accepts two sequences. Inputs are never modified. See the docstrings
+(`help(aztext.normalize_arabic)`) for full details.
 
 ## Exceptions
 

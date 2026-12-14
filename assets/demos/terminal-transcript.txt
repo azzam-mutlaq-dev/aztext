@@ -1,0 +1,14 @@
+$ python -m pip install aztext==1.0.0
+Collecting aztext==1.0.0
+  Using cached aztext-1.0.0-py3-none-any.whl.metadata (5.7 kB)
+Using cached aztext-1.0.0-py3-none-any.whl (36 kB)
+Installing collected packages: aztext
+Successfully installed aztext-1.0.0
+$ aztext --version
+aztext 1.0.0
+$ aztext normalize-arabic "السَّلَامُ"
+السلام
+$ aztext clean "Hello   World"
+Hello World
+$ aztext compare kitten sitting
+0.5714

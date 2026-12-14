@@ -1,23 +1,20 @@
 # Installation
 
-AzText requires **Python 3.10 or newer** and has **no runtime dependencies**.
+AzText requires **Python 3.10 or newer** and has **no runtime dependencies**. Version 1.0.0 is published on PyPI.
 
-AzText 1.0.0 is not published on PyPI. Install from source or from a wheel:
-
-```console
-$ git clone <repository-url> aztext && cd aztext
-$ python -m venv .venv && . .venv/bin/activate
-$ pip install .
-```
-
-From a built wheel:
+## Install from PyPI
 
 ```console
-$ python -m build
-$ pip install dist/aztext-1.0.0-py3-none-any.whl
+$ python -m pip install aztext
 ```
 
-Verify:
+To install a specific release:
+
+```console
+$ python -m pip install aztext==1.0.0
+```
+
+## Verify the installation
 
 ```console
 $ aztext --version
@@ -26,14 +23,24 @@ $ python -m aztext --version
 aztext 1.0.0
 ```
 
-Development install (adds pytest, Hypothesis, Ruff, mypy, build, twine):
+## Install from a source checkout
 
 ```console
-$ pip install -e ".[dev]"
+$ git clone https://github.com/azzam-mutlaq-dev/aztext.git
+$ cd aztext
+$ python -m venv .venv
+$ . .venv/bin/activate
+$ python -m pip install .
 ```
 
-## Tested environments
+The activation command above is for POSIX shells. On Windows PowerShell, activate with `.venv\\Scripts\\Activate.ps1`.
 
-The test suite was run on Linux with CPython 3.10.20, 3.11.18, 3.12.3 and
-3.13.18. Other operating systems are expected to work (the code is pure Python
-and uses no platform-specific calls) but have **not** been tested.
+## Development install
+
+The `dev` extra installs pytest, pytest-cov, Hypothesis, Ruff, mypy, build and twine.
+
+```console
+$ python -m pip install -e ".[dev]"
+```
+
+The package source is pure Python and the CI workflow covers CPython 3.10–3.13 on Ubuntu, macOS and Windows. The release was also installed and exercised from a clean environment. See the [testing guide](testing.md) for project checks.

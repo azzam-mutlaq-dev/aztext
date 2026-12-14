@@ -1,19 +1,11 @@
 # Code of Conduct
 
-We want AzText to be a welcoming, harassment-free project for everyone.
+AzText welcomes contributors and users. Keep participation respectful, constructive and focused on the project and its users.
 
-**Expected behavior:** be respectful and constructive, assume good intent,
-accept feedback graciously, and focus on what is best for the project and its
-users, including Arabic- and English-speaking contributors.
+Examples of unacceptable behavior include harassment, discrimination, personal attacks, trolling, publishing another person's private information, or conduct that would be inappropriate in a professional setting.
 
-**Unacceptable behavior:** harassment, discrimination, personal attacks,
-trolling, publishing others' private information, or any conduct that would be
-inappropriate in a professional setting.
+Project maintainers may remove contributions or comments that violate this code. They may temporarily or permanently exclude contributors who engage in harmful behavior.
 
-Maintainers may remove comments, commits or contributions that violate this
-code and may temporarily or permanently exclude contributors for harmful
-behavior. Report concerns privately to the maintainers using the contact
-method in [SECURITY.md](SECURITY.md) (replace with a dedicated address if the
-project adopts one).
+For conduct concerns, contact the repository maintainer privately through the GitHub account that owns this project. For security vulnerabilities, follow [SECURITY.md](SECURITY.md) and do not use a public issue.
 
-This code is adapted in spirit from the Contributor Covenant 2.1.
+This code draws on the Contributor Covenant 2.1.

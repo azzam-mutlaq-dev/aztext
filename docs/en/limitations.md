@@ -2,11 +2,11 @@
 
 - **Lexical, not semantic.** Similarity and keywords compare surface forms.
   Synonyms, paraphrases, morphology and context are invisible.
-- **No linguistics.** No stemming, lemmatization, clitic splitting, diacritization,
-  dialect handling, named-entity recognition or language detection.
+- **No linguistic analysis.** AzText does not stem, lemmatize, split clitics,
+  add diacritics, handle dialects, recognize named entities or detect language.
 - **Arabic normalization is orthographic and partial.** See the
-  [Arabic guide](arabic-processing.md); lossy options are opt-in and
-  irreversible.
+  [Arabic guide](arabic-processing.md). Diacritics and tatweel are removed by
+  default. Other letter folds are opt-in. These changes cannot be reversed.
 - **Tokenization is rule-based.** Words are runs of letters/digits/underscore
   with attached combining marks, optionally joined by an inner apostrophe or
   hyphen; decimals like `3.14` stay whole but `1,000` splits; ZWNJ/ZWJ separate
@@ -23,6 +23,6 @@
   entities are not decoded, and `a<b and c>d` is (wrongly) treated as a tag.
 - **Pipelines are plain function composition**; no caching, parallelism or
   serialization.
-- **Platforms:** tested on Linux with CPython 3.10–3.13 only. No PyPy or
-  non-Linux testing.
+- **Platforms:** the CI configuration covers CPython 3.10–3.13 on Ubuntu, macOS
+  and Windows. PyPy is not covered by that matrix.
 - **Performance:** pure Python. See [benchmarks](benchmarks.md).

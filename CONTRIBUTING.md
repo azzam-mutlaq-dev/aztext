@@ -1,35 +1,35 @@
 # Contributing to AzText
 
-Thank you for helping! Please read the [Code of Conduct](CODE_OF_CONDUCT.md).
+Thanks for considering a contribution. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before participating.
 
-## Setup
+## Set up a development environment
 
 ```console
-$ python -m venv .venv && . .venv/bin/activate
-$ pip install -e ".[dev]"
+$ python -m venv .venv
+$ . .venv/bin/activate
+$ python -m pip install -e ".[dev]"
 ```
 
-## Before opening a pull request
+The activation command is for POSIX shells. In Windows PowerShell, use `.venv\\Scripts\\Activate.ps1`.
+
+## Run the project checks
 
 ```console
 $ ruff check .
 $ ruff format --check .
 $ mypy
-$ pytest --cov=aztext --cov-branch --cov-report=term-missing
+$ HYPOTHESIS_PROFILE=ci pytest --cov=aztext --cov-branch --cov-report=term-missing
 ```
 
-All four must pass. Please also:
+These checks match the local quality gates and the GitHub Actions workflow. The CI matrix also runs on supported Python versions and operating systems.
 
-1. Add tests with **exact expected outputs** for every behavior you add or
-   change; add a regression test for every bug fix.
-2. Keep the core free of runtime dependencies and of network/file/subprocess
-   access. No `eval`, `exec` or `pickle`.
-3. Keep Arabic transformations that can collapse distinctions **opt-in**, and
-   document every affected code point.
-4. Do not describe lexical features as semantic, and do not add claims the code
-   does not support.
-5. Update `CHANGELOG.md` and the English **and** Arabic docs for user-visible
-   changes. Docs examples (`pycon` / `console` blocks) are executed by the test
-   suite.
+## Contribution guidelines
 
-See [docs/en/development.md](docs/en/development.md) for architecture notes.
+- Add exact expected-output tests for behavior you add or change. Include a regression test for bug fixes.
+- Keep runtime code free of third-party dependencies, network access, file access and subprocess execution.
+- Keep potentially lossy Arabic orthographic folds opt-in. Document the affected characters.
+- Describe lexical behavior as lexical. Do not claim semantic, morphological or machine-learning capabilities.
+- Update the active English documentation for user-visible changes. The historical Arabic documentation under `docs/archive/legacy-arabic/` is preserved and is not part of the active update workflow.
+- Run the documentation examples. The test suite executes `pycon` blocks and CLI commands in `console` blocks.
+
+See the [development guide](docs/en/development.md) for the source layout and additional checks. Pull requests should explain the user-visible change, the verification performed and any compatibility impact.
