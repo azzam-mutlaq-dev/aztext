@@ -1,5 +1,9 @@
 # AzText 1.0.0 security audit
 
+## Follow-up CI evidence (2026-12-15)
+
+The review below is a source-level snapshot dated 2026-12-14. GitHub Actions run [49396828867](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/49396828867) later passed on release commit `ff097ccd8ab4deb7e18ab6561010842cfccdef48`, including the 12-platform/version matrix and distribution build check. This does not extend the audit into a penetration test or change its original scope.
+
 Scope: source package, packaging metadata and GitHub Actions workflow. Review date: 2026-12-14. Direct execution platform: Linux aarch64, CPython 3.12.3.
 
 ## Findings

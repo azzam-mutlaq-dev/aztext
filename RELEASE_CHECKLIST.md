@@ -1,5 +1,13 @@
 # AzText 1.0.0 release checklist
 
+This table records the pre-publication checklist snapshot from 2026-12-14. The
+existing `v1.0.0` release was later published successfully. GitHub Actions run
+[49396828867](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/49396828867)
+passed the CI matrix and build checks, and PyPI publishing run
+[49404497035](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/49404497035)
+completed successfully. No new release is being prepared by the documentation
+branch.
+
 | Item | Status | Evidence |
 |---|---|---|
 | Version and package metadata | VERIFIED | `pyproject.toml`, wheel metadata, CLI and distribution verifier report 1.0.0 |

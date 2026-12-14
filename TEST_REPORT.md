@@ -1,5 +1,9 @@
 # AzText 1.0.0 test report
 
+## Follow-up verification (2026-12-15)
+
+The original report below records the local pre-publication run dated 2026-12-14. After that snapshot, GitHub Actions run [49396828867](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/49396828867) passed all 12 CPython/OS matrix jobs and the distribution build-verification job on commit `ff097ccd8ab4deb7e18ab6561010842cfccdef48`. This follow-up is evidence for that release commit, not for the documentation branch currently under review.
+
 Verification date: 2026-12-14. Platform: Linux aarch64, CPython 3.12.3. Tests were executed from the extracted source tree while the installed package under test was the built wheel in a clean virtual environment.
 
 ## Current execution results

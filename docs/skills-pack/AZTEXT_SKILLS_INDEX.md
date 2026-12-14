@@ -17,7 +17,7 @@ Use it for new project sessions, multi-stage work, release preparation, and fina
 | Maintainability, typing, lint, diff review | `$aztext-code-quality` |
 | Threat model, regex risks, CI permissions, packaging audit | `$aztext-security` |
 | Benchmarks and measured optimization | `$aztext-performance` |
-| Arabic/English docs and examples | `$aztext-documentation` |
+| English active docs, Arabic examples and archive preservation | `$aztext-documentation` |
 | Wheel, sdist, clean install, release candidate | `$aztext-release` |
 
 ## Required cross-skill handoffs

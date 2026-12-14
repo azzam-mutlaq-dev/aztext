@@ -1,0 +1,37 @@
+name: Feature request
+description: Propose a focused improvement to AzText
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Requests should fit AzText's scope as a small, deterministic lexical text-processing library.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the use case and what is difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the smallest useful change. Include sample inputs and outputs if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: compatibility
+    attributes:
+      label: Scope check
+      options:
+        - label: This request can be implemented without adding a runtime dependency.
+          required: false
+        - label: This request does not require semantic or machine-learning behavior.
+          required: false

@@ -10,7 +10,7 @@ semantics are out of scope.
 | Option (default) | Characters | Lossy? | Reversible? |
 |---|---|---|---|
 | `remove_diacritics` (on) | U+064B fathatan, U+064C dammatan, U+064D kasratan, U+064E fatha, U+064F damma, U+0650 kasra, U+0651 shadda, U+0652 sukun, U+0670 superscript alef → deleted | yes (vocalization) | no |
-| `remove_tatweel` (on) | U+0640 → deleted | no (presentational) | no |
+| `remove_tatweel` (on) | U+0640 → deleted | yes (the character is removed; usually presentational) | no |
 | `normalize_alef` (off) | U+0622 آ, U+0623 أ, U+0625 إ, U+0671 ٱ → U+0627 ا; U+0627 followed by U+0653/U+0654/U+0655 → U+0627 | yes | no |
 | `normalize_alef_maksura` (off) | U+0649 ى → U+064A ي | yes | no |
 | `normalize_yeh` (off) | U+06CC ی (Farsi yeh) → U+064A ي | yes | no |
@@ -57,10 +57,11 @@ every option combination (property-tested).
 
 ## Choosing options
 
-For matching text that may or may not be vocalized, the defaults are usually
-enough. For search-style matching add `normalize_alef`, `normalize_alef_maksura`
-and `normalize_teh_marbuta` **knowingly**: they merge distinct words (for
-example `إن` / `أن` / `ان`). Keep them off when exactness matters.
+The defaults remove diacritics, so they ignore vocalization differences. For
+search-style matching add `normalize_alef`, `normalize_alef_maksura` and
+`normalize_teh_marbuta` **knowingly**: they merge distinct spellings and can
+collapse distinctions such as `إن` / `أن` / `ان`. Keep these letter folds off
+when exact spelling matters.
 
 ## Tokenization and statistics
 

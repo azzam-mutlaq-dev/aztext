@@ -1,0 +1,16 @@
+flowchart LR
+  U["Input text\nArabic · English · mixed"] --> N["Normalization\nopt-in orthographic folds"]
+  N --> C["Cleaning\nconfigurable text rules"]
+  C --> T["Tokenization\nrule-based tokens"]
+  T --> A["Analysis\nstatistics · frequencies · keywords"]
+  T --> S["Similarity\nlexical algorithms"]
+  N --> P["TextPipeline\ncomposable steps"]
+  C --> P
+  T --> P
+  P --> O["Python API / CLI output"]
+  A --> O
+  S --> O
+  classDef input fill:#10233D,stroke:#22D3EE,color:#F8FAFC;
+  classDef stage fill:#0B1930,stroke:#8B5CF6,color:#F8FAFC;
+  classDef out fill:#10233D,stroke:#22D3EE,color:#F8FAFC;
+  class U input; class N,C,T,A,S,P stage; class O out;
