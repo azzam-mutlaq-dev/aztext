@@ -17,6 +17,8 @@ from pathlib import Path
 
 import pytest
 
+from aztext._version import __version__
+
 ROOT = Path(__file__).resolve().parents[2]
 DOC_FILES = sorted(
     [ROOT / "README.md", *ROOT.glob("docs/**/*.md")],
@@ -37,6 +39,32 @@ def blocks(kind: str) -> list:
                     pytest.param(match.group(2), id=f"{path.relative_to(ROOT)}#{index}")
                 )
     return found
+
+
+def active_console_sources() -> list[str]:
+    sources = []
+    for path in DOC_FILES:
+        if not path.exists() or "docs/archive/" in path.relative_to(ROOT).as_posix():
+            continue
+        text = path.read_text(encoding="utf-8")
+        sources.extend(
+            match.group(2)
+            for match in FENCE.finditer(text)
+            if match.group(1) == "console"
+        )
+    return sources
+
+
+def test_active_docs_have_both_executable_cli_spellings():
+    commands = [
+        command
+        for source in active_console_sources()
+        for command, _ in _parse_console(source)
+    ]
+    assert any(shlex.split(command)[:1] == ["aztext"] for command in commands)
+    assert any(
+        shlex.split(command)[:3] == ["python", "-m", "aztext"] for command in commands
+    )
 
 
 def test_documentation_files_exist():
@@ -73,11 +101,14 @@ def _parse_console(source: str):
 @pytest.mark.parametrize("source", blocks("console"))
 def test_console_blocks(source):
     ran = 0
+    intended = 0
     for command, expected in _parse_console(source):
         argv = shlex.split(command)
         if argv[:1] == ["aztext"]:
+            intended += 1
             argv = [sys.executable, "-m", "aztext", *argv[1:]]
         elif argv[:3] == ["python", "-m", "aztext"]:
+            intended += 1
             argv = [sys.executable, *argv[1:]]
         else:
             continue
@@ -85,12 +116,20 @@ def test_console_blocks(source):
             argv, capture_output=True, text=True, encoding="utf-8", check=False
         )
         actual = (proc.stdout + proc.stderr).rstrip("\n")
-        if expected:
-            assert actual == "\n".join(expected), command
-            is_error = expected[0].startswith("aztext: error:")
+        expected_lines = expected
+        if (
+            argv[-1:] == ["--version"]
+            and expected_lines
+            and expected_lines[0].startswith("aztext ")
+        ):
+            expected_lines = [f"aztext {__version__}"]
+        if expected_lines:
+            assert actual == "\n".join(expected_lines), command
+            is_error = expected_lines[0].startswith("aztext: error:")
             assert proc.returncode == (2 if is_error else 0), command
         else:
             assert proc.returncode == 0, command
         ran += 1
-    # blocks that only contain non-aztext commands are fine (ran == 0)
-    assert ran >= 0
+    assert ran == intended
+    if intended:
+        assert ran > 0, "CLI example block contained commands but executed none"

@@ -3,8 +3,8 @@
 Everything below is importable from the top-level `aztext` package. Parameters
 after `*` are keyword-only. Text-processing functions require `str` inputs;
 invalid types raise `AzTextTypeError` (a subclass of `TypeError`).
-`word_frequencies` accepts an iterable of strings, and `levenshtein_distance`
-accepts two sequences. Inputs are never modified. See the docstrings
+`word_frequencies` accepts an iterable of strings (not a single string), and
+`levenshtein_distance` accepts two sequences. Inputs are never modified. See the docstrings
 (`help(aztext.normalize_arabic)`) for full details.
 
 ## Exceptions
@@ -38,7 +38,8 @@ accepts two sequences. Inputs are never modified. See the docstrings
 - `TextStatistics` — frozen dataclass: `char_count`, `non_whitespace_char_count`,
   `word_count`, `sentence_count`, `paragraph_count`, `average_token_length`,
   `unique_word_count`, `vocabulary_diversity`, `frequency_distribution`;
-  `to_dict()` returns a JSON-serializable `dict`.
+  its `frequency_distribution` is a read-only mapping. `to_dict()` returns a
+  JSON-serializable `dict` with an independent mutable copy of that mapping.
 - `Keyword` — `NamedTuple(word: str, frequency: int)`.
 - `TextPipeline(steps=None)` — see below. `Step(name, func)` — frozen dataclass.
 - `SIMILARITY_METHODS` — tuple of valid `method` names.
@@ -72,4 +73,5 @@ accepts two sequences. Inputs are never modified. See the docstrings
 `overlap_coefficient`, `cosine_similarity`, `cosine_from_counts`,
 `sequence_similarity`), `aztext.stopwords`, and the validation helpers in
 `aztext.utils` are importable but only the top-level names above are covered by
-the compatibility promise.
+the compatibility promise. `cosine_from_counts` requires non-negative integer
+values and raises an AzText type/value exception for invalid counts.

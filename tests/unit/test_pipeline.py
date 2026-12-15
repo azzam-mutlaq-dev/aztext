@@ -56,6 +56,11 @@ def test_pipe_returns_new_pipeline_and_original_unchanged():
     assert extended.process("abc") == "ABC"
 
 
+def test_pipe_preserves_an_explicit_empty_step_name():
+    pipeline = TextPipeline([]).pipe(str.upper, name="")
+    assert pipeline.step_names == ("",)
+
+
 def test_step_forms():
     p = TextPipeline(
         [
@@ -67,6 +72,17 @@ def test_step_forms():
     assert p.step_names == ("strip", "upper", "lower")
     assert p.process("  Ab ") == "ab"
     assert p.steps[0].name == "strip"
+
+
+@pytest.mark.parametrize("name", [None, ["strip"]])
+def test_step_rejects_invalid_name_at_creation(name):
+    with pytest.raises(AzTextTypeError, match="name: str and func: callable"):
+        Step(name, str.strip)  # type: ignore[arg-type]
+
+
+def test_step_rejects_non_callable_func_at_creation():
+    with pytest.raises(AzTextTypeError, match="name: str and func: callable"):
+        Step("strip", "notcallable")  # type: ignore[arg-type]
 
 
 def test_callable_object_without_name_uses_type_name():

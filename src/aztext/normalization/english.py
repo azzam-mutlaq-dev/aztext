@@ -19,6 +19,7 @@ Arabic comma is removed by ``punctuation="remove"``).  Use
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Iterable
 from typing import Literal
 
@@ -33,9 +34,46 @@ from aztext.utils.validation import (
 
 PunctuationMode = Literal["keep", "remove", "space"]
 
-# A "word" for stopword matching: letters/digits with optional inner apostrophes.
-_WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*")
+# A word character for stopword matching: Unicode letters/digits, excluding `_`.
+_WORD_CHAR = re.compile(r"[^\W_]")
 _WHITESPACE = re.compile(r"\s+")
+
+
+def _is_word_char(char: str) -> bool:
+    return char != "_" and _WORD_CHAR.fullmatch(char) is not None
+
+
+def _remove_stopwords(text: str, stopwords: frozenset[str]) -> str:
+    """Remove complete words while keeping combining marks attached to them."""
+    output: list[str] = []
+    index = 0
+    while index < len(text):
+        if not _is_word_char(text[index]):
+            output.append(text[index])
+            index += 1
+            continue
+
+        start = index
+        index += 1
+        while index < len(text):
+            char = text[index]
+            if (
+                _is_word_char(char)
+                or unicodedata.category(char) in {"Mn", "Mc", "Me"}
+                or (
+                    char in {"'", "’"}
+                    and index + 1 < len(text)
+                    and _is_word_char(text[index + 1])
+                )
+            ):
+                index += 1
+            else:
+                break
+
+        word = text[start:index]
+        if word.lower() not in stopwords:
+            output.append(word)
+    return "".join(output)
 
 
 def normalize_english(
@@ -62,9 +100,10 @@ def normalize_english(
         remove_special_characters: Delete Unicode symbols such as emoji,
             currency signs and math symbols (category ``S*``).
         remove_stopwords: Remove whole words that appear in ``stopwords``
-            (compared case-insensitively).  Punctuation attached to a removed
-            word is left in place; combine with ``punctuation="remove"`` for
-            clean output.
+            (compared case-insensitively). Combining marks stay attached to their
+            word and prevent a marked spelling from matching an unmarked entry.
+            Punctuation attached to a removed word is left in place; combine
+            with ``punctuation="remove"`` for clean output.
         stopwords: Words to remove when ``remove_stopwords`` is true.  ``None``
             selects :data:`aztext.stopwords.ENGLISH_STOPWORDS`; an empty
             iterable removes nothing.  A bare string is rejected.
@@ -104,9 +143,7 @@ def normalize_english(
     elif punctuation == "space":
         result = replace_where(result, is_punctuation, " ")
     if remove_stopwords and stop_set:
-        result = _WORD.sub(
-            lambda m: "" if m.group().lower() in stop_set else m.group(), result
-        )
+        result = _remove_stopwords(result, stop_set)
     if normalize_whitespace:
         result = _WHITESPACE.sub(" ", result).strip()
     return result

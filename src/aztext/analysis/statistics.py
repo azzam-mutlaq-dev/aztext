@@ -38,9 +38,11 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from collections.abc import Iterable
-from dataclasses import asdict, dataclass
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, fields
+from typing import Any, NoReturn
 
+from aztext.exceptions import AzTextTypeError
 from aztext.tokenization.tokenizer import word_tokenize
 from aztext.utils.unicode import normalize_line_breaks
 from aztext.utils.validation import ensure_bool, ensure_str
@@ -48,6 +50,35 @@ from aztext.utils.validation import ensure_bool, ensure_str
 # The lookbehind lets a match start only at the first terminator of a run, which
 # keeps splitting linear on inputs such as ``"a" + "." * n + "b"``.
 _SENTENCE_END = re.compile(r"(?<![.!?…؟۔])[.!?…؟۔]+[\"'’”»)\]]*(?=\s|\Z)")
+
+
+class _FrozenDict(dict[str, int]):
+    """A dict-compatible, read-only frequency mapping."""
+
+    def __init__(self, values: Mapping[str, int]) -> None:
+        dict.__init__(self, values)
+
+    @staticmethod
+    def _immutable(*args: Any, **kwargs: Any) -> NoReturn:
+        raise TypeError("frequency_distribution is read-only")
+
+    __setitem__ = _immutable
+    __delitem__ = _immutable
+    clear = _immutable
+    pop = _immutable
+    popitem = _immutable
+    setdefault = _immutable
+    update = _immutable
+    __ior__ = _immutable
+
+    def __copy__(self) -> _FrozenDict:
+        return self
+
+    def __deepcopy__(self, memo: dict[int, object]) -> _FrozenDict:
+        return _FrozenDict(dict(self))
+
+    def __reduce__(self) -> tuple[type[_FrozenDict], tuple[dict[str, int]]]:
+        return type(self), (dict(self),)
 
 
 @dataclass(frozen=True)
@@ -62,11 +93,26 @@ class TextStatistics:
     average_token_length: float
     unique_word_count: int
     vocabulary_diversity: float
-    frequency_distribution: dict[str, int]
+    frequency_distribution: Mapping[str, int]
+
+    def __post_init__(self) -> None:
+        """Store an independent, read-only copy of the frequency mapping."""
+        object.__setattr__(
+            self,
+            "frequency_distribution",
+            _FrozenDict(self.frequency_distribution),
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Return a plain ``dict`` copy suitable for JSON serialization."""
-        return asdict(self)
+        return {
+            field.name: (
+                dict(self.frequency_distribution)
+                if field.name == "frequency_distribution"
+                else getattr(self, field.name)
+            )
+            for field in fields(self)
+        }
 
 
 def split_paragraphs(text: str) -> list[str]:
@@ -100,10 +146,22 @@ def word_frequencies(
     """Count tokens; order by count descending, ties by first occurrence.
 
     Args:
-        tokens: Iterable of strings.
+        tokens: Iterable of strings, not a bare ``str`` or ``bytes`` value.
         lowercase: Lowercase each token before counting.
     """
-    counter: Counter[str] = Counter(t.lower() if lowercase else t for t in tokens)
+    ensure_bool(lowercase, "lowercase")
+    if isinstance(tokens, (str, bytes)) or not isinstance(tokens, Iterable):
+        raise AzTextTypeError(
+            "tokens must be an iterable of str, not a bare string or non-iterable"
+        )
+
+    def checked_tokens() -> Iterable[str]:
+        for token in tokens:
+            yield ensure_str(token, "tokens item")
+
+    counter: Counter[str] = Counter(
+        token.lower() if lowercase else token for token in checked_tokens()
+    )
     # ``sorted`` is stable and ``Counter`` preserves first-insertion order.
     return dict(sorted(counter.items(), key=lambda item: -item[1]))
 

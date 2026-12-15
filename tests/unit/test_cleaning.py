@@ -18,6 +18,14 @@ def test_default_preserves_content(arabic_sample):
     )
 
 
+def test_nfc_and_nfd_are_not_implicitly_normalized():
+    nfc = "é"
+    nfd = "e\u0301"
+    assert clean_text(nfc) == nfc
+    assert clean_text(nfd) == nfd
+    assert clean_text(nfc) != clean_text(nfd)
+
+
 def test_newline_normalization():
     assert clean_text("a\r\nb\rc") == "a\nb\nc"
     assert clean_text("a b\x85c") == "a\nb\nc"

@@ -2,11 +2,36 @@
 
 All notable changes are recorded here. AzText follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## [1.0.1] - Prepared, not published
 
-- Refresh the English documentation, repository templates and visual identity.
-- Preserve the previous Arabic-language documentation as an archive outside the active documentation navigation.
-- No public API, runtime dependency or library behavior changes are included in this repository-presentation update.
+The source tree is prepared for the next patch release. PyPI remains at 1.0.0;
+this candidate has not been tagged or published.
+
+### Fixed
+
+- Make `TextStatistics.frequency_distribution` a copied, read-only `dict`-compatible mapping while keeping `to_dict()` independent and JSON-serializable.
+- Reject a bare string, non-string token items, and non-boolean `lowercase` values in `word_frequencies`.
+- Enforce the UTF-8 byte limit for text-only CLI stdin streams and reject invalid Unicode input through the CLI error path.
+- Validate directly constructed `Step` instances when they are created.
+- Correct the documented decimal separators accepted by numeric keyword extraction.
+- Keep Unicode combining marks attached during English stopword matching, so a marked spelling is not partly deleted.
+- Reject negative or non-integer values in the low-level `cosine_from_counts` API.
+- Avoid copying input slices in Levenshtein distance while retaining the documented rolling-row memory bound.
+- Preserve an explicitly supplied empty pipeline step name instead of silently replacing it.
+- Escape the ampersand in the feature SVG so the asset is valid XML.
+
+### Packaging and maintenance
+
+- Add an active Arabic README, complete project URLs, and distribution checks for metadata and README content in the source distribution.
+- Add active Arabic counterparts for all English user and developer guides.
+- Mark the public 1.x package as Production/Stable in PyPI classifiers, consistent with the published 1.0.0 stable release.
+- Make release publishing require an exact tagged version and verify the tag and package version before building; retain PyPI Trusted Publishing through GitHub OIDC.
+- Pin CI actions to verified Node.js 24 releases.
+- Correct benchmark output instructions and date-scope the security-audit CI statement.
+
+### Tests and documentation
+
+- Strengthen the Levenshtein reference checks, Unicode and emoji cases, and executable CLI documentation checks.
 
 ## [1.0.0] - 2026-12-14
 

@@ -238,6 +238,13 @@ def test_disjoint_character_sets_score_zero(a, b):
         assert similarity(a, b, method="sequence") == 0.0
 
 
+def test_levenshtein_reference_distances():
+    assert levenshtein_distance("kitten", "sitting") == 3
+    assert levenshtein_distance("flaw", "lawn") == 2
+    assert levenshtein_distance("abc", "xyz") == 3
+    assert similarity("kitten", "sitting", method="levenshtein") == 4 / 7
+
+
 @given(mixed_text)
 def test_default_pipeline_is_deterministic_and_returns_str_tokens(text):
     p = TextPipeline()

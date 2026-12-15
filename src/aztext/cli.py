@@ -141,7 +141,23 @@ def _add_analysis_commands(sub: Any) -> None:
 
 def _read_stdin(stdin: Any) -> str:
     buffer = getattr(stdin, "buffer", None)
-    data = buffer.read(MAX_STDIN_BYTES + 1) if buffer is not None else stdin.read()
+    if buffer is None:
+        chunks: list[str] = []
+        byte_count = 0
+        while True:
+            chunk = stdin.read(min(8192, MAX_STDIN_BYTES - byte_count + 1))
+            if not chunk:
+                return "".join(chunks)
+            try:
+                chunk_bytes = len(chunk.encode("utf-8"))
+            except UnicodeEncodeError as exc:
+                raise _CliError(f"stdin is not valid UTF-8: {exc}") from exc
+            byte_count += chunk_bytes
+            if byte_count > MAX_STDIN_BYTES:
+                raise _CliError(f"stdin input exceeds {MAX_STDIN_BYTES} bytes")
+            chunks.append(chunk)
+
+    data = buffer.read(MAX_STDIN_BYTES + 1)
     if isinstance(data, str):
         return data
     if len(data) > MAX_STDIN_BYTES:

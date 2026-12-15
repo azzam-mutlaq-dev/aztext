@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "AzText contributors" }]
 keywords = ["arabic", "nlp", "text-processing", "normalization", "tokenization", "similarity"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Natural Language :: Arabic",
     "Natural Language :: English",
@@ -28,6 +28,13 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/azzam-mutlaq-dev/aztext"
+Repository = "https://github.com/azzam-mutlaq-dev/aztext"
+Documentation = "https://github.com/azzam-mutlaq-dev/aztext/tree/main/docs"
+Issues = "https://github.com/azzam-mutlaq-dev/aztext/issues"
+Changelog = "https://github.com/azzam-mutlaq-dev/aztext/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [

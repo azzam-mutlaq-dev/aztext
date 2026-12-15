@@ -33,6 +33,27 @@ def test_levenshtein_on_lists():
     assert alg.levenshtein_distance(("x", "y"), ("x", "y")) == 0
 
 
+def test_levenshtein_does_not_slice_input_sequences():
+    class NoSliceSequence:
+        def __init__(self, value):
+            self.value = value
+
+        def __len__(self):
+            return len(self.value)
+
+        def __getitem__(self, index):
+            if isinstance(index, slice):
+                raise AssertionError("Levenshtein must not copy input slices")
+            return self.value[index]
+
+    assert (
+        alg.levenshtein_distance(
+            NoSliceSequence("prefix-a"), NoSliceSequence("prefix-b")
+        )
+        == 1
+    )
+
+
 def test_levenshtein_similarity_values():
     assert alg.levenshtein_similarity("kitten", "sitting") == pytest.approx(1 - 3 / 7)
     assert alg.levenshtein_similarity("", "") == 1.0
@@ -81,6 +102,15 @@ def test_cosine_from_counts_and_never_exceeds_one():
     assert alg.cosine_from_counts({"a": 1}, {"a": 2}) == pytest.approx(1.0)
     assert alg.cosine_from_counts({}, {}) == 1.0
     assert alg.cosine_from_counts({"a": 1}, {}) == 0.0
+
+
+@pytest.mark.parametrize(
+    ("counts", "error"),
+    [({"x": -1}, ValueError), ({"x": 1.5}, TypeError), ({"x": True}, TypeError)],
+)
+def test_cosine_from_counts_rejects_invalid_counts(counts, error):
+    with pytest.raises(error):
+        alg.cosine_from_counts(counts, {"x": 1})
 
 
 def test_sequence_similarity():
