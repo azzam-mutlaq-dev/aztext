@@ -18,4 +18,4 @@ AzText is an in-process text-processing library. It treats input strings as untr
 
 - `clean_text(..., remove_html_tags=True)` extracts text with a simple tag-removal rule. It is **not** an HTML sanitizer. Do not use it to make untrusted markup safe for a browser.
 - Levenshtein and sequence similarity have quadratic worst-case time. Use `max_length=` for untrusted input. The CLI's `compare` command defaults to a 100,000-character maximum.
-- Regular-expression behavior and adversarial-input checks are documented in [SECURITY_AUDIT.md](SECURITY_AUDIT.md) and [the benchmark notes](docs/en/benchmarks.md). These checks do not replace application-level input limits.
+- Regular-expression behavior and adversarial-input checks are documented in [the security audit](https://github.com/azzam-mutlaq-dev/aztext/blob/main/SECURITY_AUDIT.md) and [the benchmark notes](docs/en/benchmarks.md). These checks do not replace application-level input limits.

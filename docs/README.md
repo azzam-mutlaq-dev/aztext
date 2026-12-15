@@ -26,8 +26,8 @@ These pages describe AzText 1.0.0. They are written in English and cover the lib
 
 ## Project assets
 
-- [Visual identity guidelines](../assets/brand/BRAND_GUIDELINES.md)
-- [Architecture diagram source](../assets/diagrams/architecture.mmd)
+- [Visual identity guidelines](https://github.com/azzam-mutlaq-dev/aztext/blob/main/assets/brand/BRAND_GUIDELINES.md)
+- [Architecture diagram source](https://github.com/azzam-mutlaq-dev/aztext/blob/main/assets/diagrams/architecture.mmd)
 
 ## Historical material
 
@@ -35,4 +35,4 @@ The previous Arabic-language README and guides are retained under `archive/legac
 
 ## Repository records
 
-- [Repository audit (15 December 2026)](reports/repository-audit-2026-12-15.md)
+- [Repository audit (15 December 2026)](https://github.com/azzam-mutlaq-dev/aztext/blob/main/docs/reports/repository-audit-2026-12-15.md)

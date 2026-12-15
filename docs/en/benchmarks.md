@@ -1,9 +1,7 @@
 # Benchmarks
 
-All numbers below were produced by `benchmarks/bench.py` and are copied from
-`benchmarks/results/py3.13.txt` (raw data: `benchmarks/results/py3.13.json`). Nothing
-here is estimated. They are micro-benchmarks on one machine; treat them as relative
-guidance, not guarantees.
+All numbers below were produced by [`benchmarks/bench.py`](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/bench.py) and are copied from
+[`benchmarks/results/py3.13.txt`](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/results/py3.13.txt) (raw data: [`benchmarks/results/py3.13.json`](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/results/py3.13.json)). Nothing here is estimated. They are micro-benchmarks on one machine; treat them as relative guidance, not guarantees.
 
 ## Environment
 
@@ -19,7 +17,7 @@ Reproduce:
 
 ```bash
 pip install -e ".[dev]"
-python benchmarks/bench.py --repeat 7 --json benchmarks/results/py3.13.json
+python benchmarks/bench.py --repeat 7 --json benchmarks/py3.13.json
 ```
 
 Only Python 3.13 was benchmarked. Results on other versions or machines will differ.
@@ -42,8 +40,7 @@ Only Python 3.13 was benchmarked. Results on other versions or machines will dif
 | `similarity` sequence | 0.000037 | 0.087077 | not run | not run |
 | `similarity` levenshtein | 0.000298 | 0.451992 | not run | not run |
 
-The full table (every operation, every language, peak memory) is in
-`benchmarks/results/py3.13.txt`.
+The full table (every operation, every language, peak memory) is in [the text results](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/results/py3.13.txt); [the raw JSON results](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/results/py3.13.json) are also available.
 
 ## Observations
 
@@ -69,7 +66,7 @@ extra complexity. No optimization was made in 1.0.0.
 
 ## Scaling check of the regular expressions
 
-As part of the security review (see `SECURITY_AUDIT.md`), eight adversarial input shapes
+As part of the security review (see the [security audit](https://github.com/azzam-mutlaq-dev/aztext/blob/main/SECURITY_AUDIT.md)), eight adversarial input shapes
 were run through cleaning (all removals), Arabic normalization, tokenization and
 statistics at 100k, 200k and 400k characters. Quadrupling the input increased the time by
 2.8x-4.9x for every shape (for example, `"a" + "." * n + "b"`: 0.029 s, 0.056 s, 0.141 s),

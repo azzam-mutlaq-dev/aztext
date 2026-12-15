@@ -30,9 +30,7 @@ Or extract this archive directly into the AzText repository root. Claude Code di
 
 ## Recommended use
 
-Start a Claude Code session in the AzText repository and ask:
-
-> Read the repository instructions and invoke `$aztext-orchestrator`. Execute the AzText engineering plan end-to-end. Use the specialist skills whenever their domain is involved. Do not claim a quality gate passed without running it and inspecting the result. Preserve existing user work and do not publish externally without my explicit authorization.
+For a complete implementation task, use the [AzText execution prompt](AZTEXT_EXECUTION_PROMPT.md). This README covers pack installation and skill selection; the prompt defines the end-to-end workflow and its permission boundaries.
 
 For focused work, invoke the relevant skill directly, for example:
 

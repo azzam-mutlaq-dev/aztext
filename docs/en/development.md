@@ -1,5 +1,15 @@
 # Development guide
 
+## Environment setup
+
+```console
+$ python -m venv .venv
+$ . .venv/bin/activate
+$ python -m pip install -e ".[dev]"
+```
+
+The activation command above is for POSIX shells. In Windows PowerShell, use `.venv\Scripts\Activate.ps1`.
+
 ## Layout
 
 ```text
@@ -33,15 +43,27 @@ Dependency direction (no cycles): `utils`, `exceptions`, `stopwords` ← `normal
   `tests/edge_cases/test_adversarial_inputs.py` for every new pattern.
 - Fix = failing regression test first (`tests/regression`).
 
-## Commands
+## Checks
+
+Run the checks from the repository root:
 
 ```console
-$ pip install -e ".[dev]"
-$ ruff check . && ruff format --check . && mypy
-$ pytest --cov=aztext --cov-branch --cov-report=term-missing
+$ ruff check .
+$ ruff format --check .
+$ mypy
+$ HYPOTHESIS_PROFILE=ci pytest --cov=aztext --cov-branch --cov-report=term-missing
 $ python benchmarks/bench.py --repeat 7
-$ python scripts/verify_distribution.py     # build + clean-venv install check
+$ python scripts/verify_distribution.py
 ```
+
+In Windows PowerShell, select the CI Hypothesis profile before running pytest:
+
+```powershell
+$env:HYPOTHESIS_PROFILE = "ci"
+pytest --cov=aztext --cov-branch --cov-report=term-missing
+```
+
+GitHub Actions runs the quality gates and test suite across supported Python versions and operating systems. Use the CI results as the cross-platform verification record.
 
 ## Release
 
