@@ -2,26 +2,9 @@
 
 Thanks for considering a contribution. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before participating.
 
-## Set up a development environment
+## Development environment and checks
 
-```console
-$ python -m venv .venv
-$ . .venv/bin/activate
-$ python -m pip install -e ".[dev]"
-```
-
-The activation command is for POSIX shells. In Windows PowerShell, use `.venv\\Scripts\\Activate.ps1`.
-
-## Run the project checks
-
-```console
-$ ruff check .
-$ ruff format --check .
-$ mypy
-$ HYPOTHESIS_PROFILE=ci pytest --cov=aztext --cov-branch --cov-report=term-missing
-```
-
-These checks match the local quality gates and the GitHub Actions workflow. The CI matrix also runs on supported Python versions and operating systems.
+Follow the [Development guide](docs/en/development.md) for virtual environment setup, POSIX and PowerShell activation, quality checks, benchmarks, and distribution verification. That guide is the single source for development commands and explains how local checks correspond to the CI matrix.
 
 ## Contribution guidelines
 
@@ -32,4 +15,4 @@ These checks match the local quality gates and the GitHub Actions workflow. The 
 - Update the active English documentation for user-visible changes. The historical Arabic documentation under `docs/archive/legacy-arabic/` is preserved and is not part of the active update workflow.
 - Run the documentation examples. The test suite executes `pycon` blocks and CLI commands in `console` blocks.
 
-See the [development guide](docs/en/development.md) for the source layout and additional checks. Pull requests should explain the user-visible change, the verification performed and any compatibility impact.
+Pull requests should explain the user-visible change, the verification performed and any compatibility impact.

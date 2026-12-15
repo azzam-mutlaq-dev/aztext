@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/brand/logo.png" alt="AzText logo" width="720">
+  <img src="https://raw.githubusercontent.com/azzam-mutlaq-dev/aztext/main/assets/brand/logo.png" alt="AzText logo" width="720">
   <p><strong>Practical lexical text processing for Arabic, English and mixed-language input.</strong></p>
   <p>
     <a href="https://pypi.org/project/aztext/"><img src="https://img.shields.io/pypi/v/aztext?color=8B5CF6&label=PyPI" alt="PyPI version"></a>
@@ -44,15 +44,15 @@ The examples above were run against the published `aztext==1.0.0` package. The r
 
 ## Terminal demo
 
-![Animated terminal demo using a clean PyPI install and real AzText commands](assets/demos/terminal-demo.gif)
+![Animated terminal demo using a clean PyPI install and real AzText commands](https://raw.githubusercontent.com/azzam-mutlaq-dev/aztext/main/assets/demos/terminal-demo.gif)
 
-The animation shows command output captured from a fresh installation of `aztext==1.0.0`. The [plain-text transcript](assets/demos/terminal-transcript.txt) preserves the exact command output.
+The animation shows command output captured from a fresh installation of `aztext==1.0.0`. The [plain-text transcript](https://raw.githubusercontent.com/azzam-mutlaq-dev/aztext/main/assets/demos/terminal-transcript.txt) preserves the exact command output.
 
-Watch the [five-second AzText intro video](assets/demos/aztext-intro.mp4).
+Watch the [five-second AzText intro video](https://raw.githubusercontent.com/azzam-mutlaq-dev/aztext/main/assets/demos/aztext-intro.mp4).
 
 ## Features
 
-![AzText feature overview](assets/brand/feature-overview.png)
+![AzText feature overview](https://raw.githubusercontent.com/azzam-mutlaq-dev/aztext/main/assets/brand/feature-overview.png)
 
 | Area | Public API | Scope |
 |---|---|---|
@@ -101,11 +101,11 @@ Use `-` as the text argument to read UTF-8 input from standard input. The CLI al
 
 ## Architecture
 
-![AzText architecture diagram](assets/diagrams/architecture.png)
+![AzText architecture diagram](https://raw.githubusercontent.com/azzam-mutlaq-dev/aztext/main/assets/diagrams/architecture.png)
 
 ## Before and after
 
-![Arabic normalization example using the published API](assets/brand/before-after.png)
+![Arabic normalization example using the published API](https://raw.githubusercontent.com/azzam-mutlaq-dev/aztext/main/assets/brand/before-after.png)
 
 ## Documentation
 

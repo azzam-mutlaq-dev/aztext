@@ -7,5 +7,7 @@ include scripts/verify_distribution.py
 prune .claude
 prune .github
 prune benchmarks/results
+# Repository-only audit records are not package documentation.
+prune docs/reports
 global-exclude __pycache__ *.py[cod] .DS_Store
 prune docs/skills-pack

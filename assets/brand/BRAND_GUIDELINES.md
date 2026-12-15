@@ -35,6 +35,7 @@ Repository graphics use flat geometry, dark surfaces, rounded panels, thin blue-
 - `feature-overview.png` / `.svg`: capability overview.
 - `before-after.png` / `.svg`: real Arabic normalization example.
 - `icons/*.svg`: reusable capability symbols.
+- `icons/analyze.svg`: three-bar chart symbol for text analysis and statistics; retain it as a reusable brand asset.
 - `../diagrams/architecture.mmd` and `../diagrams/architecture.png`: source and render of the architecture diagram.
 
 ## Typography

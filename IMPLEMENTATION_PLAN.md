@@ -20,6 +20,6 @@ Status values: VERIFIED = checked by a command whose output was examined.
 | Security audit | `SECURITY_AUDIT.md` | bandit, pip-audit, greps | no High/Med | VERIFIED (S-02 open, Low) |
 | Benchmarks | `benchmarks/`, `docs/en/benchmarks.md` | `python benchmarks/bench.py` | recorded (3.13 only) | VERIFIED |
 | Docs EN + AR | `README*.md`, `docs/` | `pytest tests/integration/test_docs.py` | pass | VERIFIED (code examples); Arabic prose not reviewed by a native reviewer |
-| CI workflow | `.github/workflows/ci.yml` | not runnable locally | never executed | NOT VERIFIED |
+| CI workflow | `.github/workflows/ci.yml` | GitHub Actions on push and pull request | Executed on `main` and PR branches; see current Actions history and `TEST_REPORT.md` | VERIFIED |
 | Packaging | `pyproject.toml`, `dist/` | `python scripts/verify_distribution.py` | verified | VERIFIED |
-| Publishing | - | - | not authorized | PENDING AUTHORIZATION |
+| Publishing | `.github/workflows/publish-pypi.yml` | Existing release workflow run `49404497035` | AzText 1.0.0 was published successfully; no new release is part of this task | VERIFIED (existing release) |
