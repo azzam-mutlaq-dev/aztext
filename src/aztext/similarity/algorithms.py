@@ -34,6 +34,8 @@ from collections.abc import Hashable, Iterable, Mapping, Sequence
 from difflib import SequenceMatcher
 from typing import TypeVar
 
+from aztext.exceptions import AzTextTypeError, AzTextValueError
+
 _H = TypeVar("_H", bound=Hashable)
 
 
@@ -49,27 +51,38 @@ def levenshtein_distance(a: Sequence[_H], b: Sequence[_H]) -> int:
         >>> levenshtein_distance("kitten", "sitting")
         3
     """
-    # Trim common prefix/suffix: they never contribute to the distance.
-    start = 0
+    # Trim common prefix/suffix by index; slicing can copy the longer input.
+    start_a = start_b = 0
     end_a, end_b = len(a), len(b)
-    while start < end_a and start < end_b and a[start] == b[start]:
-        start += 1
-    while end_a > start and end_b > start and a[end_a - 1] == b[end_b - 1]:
+    while start_a < end_a and start_b < end_b and a[start_a] == b[start_b]:
+        start_a += 1
+        start_b += 1
+    while end_a > start_a and end_b > start_b and a[end_a - 1] == b[end_b - 1]:
         end_a -= 1
         end_b -= 1
-    a, b = a[start:end_a], b[start:end_b]
-    if len(a) < len(b):  # keep the shorter sequence as the row
+    len_a, len_b = end_a - start_a, end_b - start_b
+    if len_a < len_b:  # keep the shorter sequence as the row
         a, b = b, a
-    if not b:
-        return len(a)
+        start_a, start_b = start_b, start_a
+        end_a, end_b = end_b, end_a
+        len_a, len_b = len_b, len_a
+    if len_b == 0:
+        return len_a
 
-    previous = list(range(len(b) + 1))
-    for i, item_a in enumerate(a, start=1):
+    previous = list(range(len_b + 1))
+    for i in range(len_a):
+        item_a = a[start_a + i]
         current = [i]
-        for j, item_b in enumerate(b, start=1):
+        current[0] = i + 1
+        for j in range(len_b):
+            item_b = b[start_b + j]
             cost = 0 if item_a == item_b else 1
             current.append(
-                min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + cost)
+                min(
+                    previous[j + 1] + 1,
+                    current[j] + 1,
+                    previous[j] + cost,
+                )
             )
         previous = current
     return previous[-1]
@@ -137,7 +150,13 @@ def cosine_similarity(a: Iterable[_H], b: Iterable[_H]) -> float:
 
 
 def cosine_from_counts(a: Mapping[_H, int], b: Mapping[_H, int]) -> float:
-    """Cosine similarity of two precomputed count mappings (see above)."""
+    """Cosine similarity of mappings whose values are non-negative integers."""
+    for counts in (a, b):
+        for count in counts.values():
+            if not isinstance(count, int) or isinstance(count, bool):
+                raise AzTextTypeError("count values must be integers")
+            if count < 0:
+                raise AzTextValueError("count values must be non-negative")
     norm_a = sum(v * v for v in a.values())
     norm_b = sum(v * v for v in b.values())
     if norm_a == 0 and norm_b == 0:

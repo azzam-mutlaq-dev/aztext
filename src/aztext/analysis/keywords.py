@@ -73,7 +73,8 @@ def extract_keywords(
         lowercase: Lowercase tokens (and stopwords) before counting.
         fold_arabic: Remove Arabic diacritics and tatweel from tokens (and
             stopwords) before counting, so ``السَّلَامُ`` counts as ``السلام``.
-        include_numbers: Keep tokens consisting only of digits.
+        include_numbers: Keep tokens consisting only of digits, optionally
+            containing ``.`` or U+066B as a decimal separator.
 
     Returns:
         A list of :class:`Keyword` ``(word, frequency)`` named tuples, most frequent

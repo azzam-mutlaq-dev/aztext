@@ -1,4 +1,24 @@
-# AzText 1.0.0 test report
+# AzText test report: 1.0.0 release and 1.0.1 candidate
+
+## Quality-hardening candidate verification (2026-12-16)
+
+This section records the local verification of the unpublished source candidate `1.0.1`. It is separate from the 1.0.0 release results and the post-merge CI record below. No new PyPI release or tag was created.
+
+| Check | Result |
+|---|---|
+| Full test suite (`pytest -q --cov=aztext --cov-branch`) | 937 passed |
+| Coverage | 99%: 810 statements, 3 missed; 220 branches, 1 partial |
+| Documentation and integration examples | 92 passed |
+| Ruff lint and format | Passed |
+| MyPy strict | Passed on 24 source files |
+| Bandit | Passed; 0 findings |
+| `pip-audit .` | No known vulnerable dependencies reported |
+| Markdown local links | 71 files checked; no broken local links |
+| SVG XML parsing | 13 files parsed successfully |
+| Distribution verifier | Passed for wheel and sdist, including metadata, active EN/AR documentation, clean install, API and CLI checks |
+| Twine | Both artifacts passed `twine check` |
+
+The tests ran on Linux aarch64 with CPython 3.12.3. The verified candidate wheel contains 31 files and the sdist contains 135 files. Artifacts were built in an empty temporary directory, installed into a clean virtual environment, and exercised through public API and CLI smoke checks.
 
 ## Follow-up verification (2026-12-15)
 

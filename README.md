@@ -1,4 +1,5 @@
 <div align="center">
+  <p><a href="README.md">English</a> | <a href="README.ar.md">العربية</a></p>
   <img src="https://raw.githubusercontent.com/azzam-mutlaq-dev/aztext/main/assets/brand/logo.png" alt="AzText logo" width="720">
   <p><strong>Practical lexical text processing for Arabic, English and mixed-language input.</strong></p>
   <p>
@@ -109,11 +110,11 @@ Use `-` as the text argument to read UTF-8 input from standard input. The CLI al
 
 ## Documentation
 
-Start at the [documentation index](docs/README.md). It links to installation, quick start, API reference, CLI, configuration, Arabic processing, similarity, limitations, development, testing and benchmark notes.
+Start at the [English documentation index](docs/README.md) or the [Arabic documentation index](docs/ar/README.md). Both link to installation, quick start, API reference, CLI, configuration, Arabic processing, similarity, limitations, development, testing and benchmark notes.
 
 ## Scope and limitations
 
-AzText compares surface forms. It does not understand synonyms, context, morphology or paraphrases. Tokenization and sentence counts use deterministic heuristics. Counts operate on Unicode code points rather than user-perceived grapheme clusters. `remove_html_tags=True` is a text-extraction convenience, not HTML sanitization. See [Limitations](docs/en/limitations.md) before using scores or cleaning results in security-sensitive workflows.
+AzText compares surface forms. It does not understand synonyms, context, morphology or paraphrases. Tokenization and sentence counts use deterministic heuristics. Counts operate on Unicode code points rather than user-perceived grapheme clusters. `remove_html_tags=True` is a text-extraction convenience, not HTML sanitization. See [Limitations](docs/en/limitations.md) or [القيود](docs/ar/limitations.md) before using scores or cleaning results in security-sensitive workflows.
 
 ## Contributing and security
 

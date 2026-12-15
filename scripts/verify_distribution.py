@@ -1,16 +1,16 @@
 """Build (optionally) and verify the wheel and sdist in a clean virtualenv.
 
-Usage:  python scripts/verify_distribution.py [--skip-build] [--keep]
+Usage:  python scripts/verify_distribution.py [--skip-build] [--dist-dir PATH]
 
-Steps: build -> twine check -> inspect wheel/sdist contents -> create a fresh
+Steps: build -> twine check -> inspect metadata and contents -> create a fresh
 venv outside the source tree -> install the wheel -> import from a neutral
-directory -> run API and CLI smoke checks -> verify version metadata.
-Exits non-zero on the first failed check. Nothing is published.
+directory -> run API and CLI smoke checks. Nothing is published.
 """
 
 from __future__ import annotations
 
 import argparse
+import email
 import re
 import subprocess
 import sys
@@ -32,6 +32,13 @@ FORBIDDEN = (
     ".pyc",
     ".env",
 )
+EXPECTED_URLS = {
+    "Homepage": "https://github.com/azzam-mutlaq-dev/aztext",
+    "Repository": "https://github.com/azzam-mutlaq-dev/aztext",
+    "Documentation": "https://github.com/azzam-mutlaq-dev/aztext/tree/main/docs",
+    "Issues": "https://github.com/azzam-mutlaq-dev/aztext/issues",
+    "Changelog": "https://github.com/azzam-mutlaq-dev/aztext/blob/main/CHANGELOG.md",
+}
 
 
 def run(*cmd: str, cwd: Path | None = None) -> str:
@@ -46,16 +53,43 @@ def run(*cmd: str, cwd: Path | None = None) -> str:
     return proc.stdout
 
 
+def check_metadata(metadata: email.message.Message, version: str, label: str) -> None:
+    assert metadata.get("Name") == "aztext", (
+        f"{label}: wrong Name: {metadata.get('Name')}"
+    )
+    assert metadata.get("Version") == version, (
+        f"{label}: wrong Version: {metadata.get('Version')}"
+    )
+    assert metadata.get("Requires-Python") == ">=3.10", (
+        f"{label}: wrong Requires-Python: {metadata.get('Requires-Python')}"
+    )
+    project_urls = {
+        label.strip(): url.strip()
+        for item in metadata.get_all("Project-URL", [])
+        for label, separator, url in [item.partition(",")]
+        if separator
+    }
+    assert project_urls == EXPECTED_URLS, (
+        f"{label}: wrong Project-URL metadata: {project_urls}"
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--skip-build", action="store_true")
+    parser.add_argument(
+        "--dist-dir",
+        type=Path,
+        help="build and inspect distributions here (default: ROOT/dist)",
+    )
     args = parser.parse_args()
 
-    dist = ROOT / "dist"
+    dist = args.dist_dir.resolve() if args.dist_dir else ROOT / "dist"
     if not args.skip_build:
-        run(sys.executable, "-m", "build", cwd=ROOT)
+        dist.mkdir(parents=True, exist_ok=True)
+        run(sys.executable, "-m", "build", "--outdir", str(dist), cwd=ROOT)
     version_src = (ROOT / "src/aztext/_version.py").read_text(encoding="utf-8")
-    match = re.search(r'__version__ = "([^"]+)"', version_src)
+    match = re.search(r'__version__ = "([^\"]+)"', version_src)
     assert match, "cannot parse __version__"
     version = match.group(1)
     wheels = sorted(dist.glob(f"aztext-{version}-*.whl"))
@@ -64,10 +98,71 @@ def main() -> int:
     wheel, sdist = wheels[0], sdists[0]
     print(run(sys.executable, "-m", "twine", "check", str(wheel), str(sdist)))
 
+    source_readmes = {
+        "README.md": (ROOT / "README.md").read_bytes(),
+        "README.ar.md": (ROOT / "README.ar.md").read_bytes(),
+    }
+    source_docs = {
+        path.relative_to(ROOT).as_posix(): path.read_bytes()
+        for language in ("en", "ar")
+        for path in sorted((ROOT / "docs" / language).glob("*.md"))
+    }
     with zipfile.ZipFile(wheel) as zf:
         wheel_names = zf.namelist()
+        metadata_paths = [n for n in wheel_names if n.endswith(".dist-info/METADATA")]
+        assert len(metadata_paths) == 1, (
+            f"expected one wheel METADATA: {metadata_paths}"
+        )
+        wheel_metadata = email.message_from_bytes(zf.read(metadata_paths[0]))
+        assert wheel_metadata.get("Description-Content-Type") == "text/markdown", (
+            "wheel METADATA long description content type is not text/markdown"
+        )
+        assert wheel_metadata.get_payload().strip(), (
+            "wheel METADATA long description is empty"
+        )
     with tarfile.open(sdist) as tf:
         sdist_names = tf.getnames()
+        for filename, source_bytes in source_readmes.items():
+            matches = [
+                n
+                for n in sdist_names
+                if Path(n).name == filename and len(Path(n).parts) == 2
+            ]
+            assert len(matches) == 1, (
+                f"{filename} missing or duplicated in sdist: {matches}"
+            )
+            member = tf.extractfile(matches[0])
+            assert member is not None and member.read() == source_bytes, (
+                f"sdist {filename} differs from current source bytes"
+            )
+        for filename, source_bytes in source_docs.items():
+            matches = [
+                n
+                for n in sdist_names
+                if len(Path(n).parts) == len(Path(filename).parts) + 1
+                and Path(n).parts[1:] == Path(filename).parts
+            ]
+            assert len(matches) == 1, (
+                f"active guide {filename} missing or duplicated in sdist: {matches}"
+            )
+            member = tf.extractfile(matches[0])
+            assert member is not None and member.read() == source_bytes, (
+                f"sdist {filename} differs from current source bytes"
+            )
+        pkg_info_paths = [
+            n
+            for n in sdist_names
+            if Path(n).name == "PKG-INFO" and len(Path(n).parts) == 2
+        ]
+        assert len(pkg_info_paths) == 1, (
+            f"expected one sdist PKG-INFO: {pkg_info_paths}"
+        )
+        pkg_info_file = tf.extractfile(pkg_info_paths[0])
+        assert pkg_info_file is not None
+        sdist_metadata = email.message_from_bytes(pkg_info_file.read())
+    check_metadata(wheel_metadata, version, "wheel METADATA")
+    check_metadata(sdist_metadata, version, "sdist PKG-INFO")
+
     for label, names in (("wheel", wheel_names), ("sdist", sdist_names)):
         bad = [
             n
@@ -78,9 +173,7 @@ def main() -> int:
         if label == "wheel":
             assert not bad, f"unexpected files in wheel: {bad}"
         else:
-            bad = [
-                n for n in bad if "/tests/" not in n and "/benchmarks/" not in n
-            ]  # may ship in the sdist
+            bad = [n for n in bad if "/tests/" not in n and "/benchmarks/" not in n]
             assert not bad, f"unexpected files in sdist: {bad}"
     assert any(n.endswith("aztext/py.typed") for n in wheel_names), "py.typed missing"
     assert any(n.endswith("entry_points.txt") for n in wheel_names), (

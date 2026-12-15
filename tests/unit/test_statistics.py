@@ -1,3 +1,4 @@
+import copy
 import dataclasses
 import json
 
@@ -123,6 +124,33 @@ def test_frozen():
         s.word_count = 1  # type: ignore[misc]
 
 
+def test_frequency_distribution_is_a_read_only_independent_copy():
+    from aztext.analysis.statistics import TextStatistics
+
+    source = {"one": 1}
+    stats = TextStatistics(3, 3, 1, 1, 1, 3.0, 1, 1.0, source)
+    source["two"] = 2
+    assert isinstance(stats.frequency_distribution, dict)
+    assert dict(stats.frequency_distribution) == {"one": 1}
+    with pytest.raises(TypeError):
+        stats.frequency_distribution["one"] = 10  # type: ignore[index]
+    with pytest.raises(TypeError):
+        stats.frequency_distribution.update({"two": 2})
+
+    exported = stats.to_dict()
+    assert isinstance(exported["frequency_distribution"], dict)
+    exported["frequency_distribution"]["one"] = 99  # type: ignore[index]
+    assert dict(stats.frequency_distribution) == {"one": 1}
+    assert json.loads(json.dumps(stats.frequency_distribution)) == {"one": 1}
+    assert dataclasses.asdict(stats)["frequency_distribution"] == {"one": 1}
+    assert copy.deepcopy(stats.frequency_distribution) == {"one": 1}
+
+
+def test_word_frequencies_accepts_list_and_generator():
+    assert word_frequencies(["b", "a", "b"]) == {"b": 2, "a": 1}
+    assert word_frequencies((token for token in ["A", "a"]), lowercase=True) == {"a": 2}
+
+
 def test_word_frequencies_order_and_lowercase():
     assert word_frequencies(["b", "a", "b", "c", "a"]) == {"b": 2, "a": 2, "c": 1}
     assert list(word_frequencies(["b", "a", "b", "c", "a"])) == ["b", "a", "c"]
@@ -136,3 +164,15 @@ def test_validation():
         analyze_text(None)  # type: ignore[arg-type]
     with pytest.raises(AzTextTypeError):
         analyze_text("a", lowercase="yes")  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("tokens", [None, "single", ["ok", 1], [None]])
+def test_word_frequencies_rejects_invalid_tokens(tokens):
+    with pytest.raises(AzTextTypeError):
+        word_frequencies(tokens)
+
+
+@pytest.mark.parametrize("lowercase", [None, "yes", 0, 1])
+def test_word_frequencies_requires_bool_lowercase(lowercase):
+    with pytest.raises(AzTextTypeError):
+        word_frequencies(["word"], lowercase=lowercase)

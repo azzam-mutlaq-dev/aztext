@@ -266,6 +266,39 @@ def test_main_reads_text_only_stream(capsys):
     assert capsys.readouterr().out == "a b\n"
 
 
+def test_text_only_stdin_respects_utf8_byte_limit(monkeypatch, capsys):
+    import aztext.cli as cli
+
+    monkeypatch.setattr(cli, "MAX_STDIN_BYTES", 4)
+    assert main(["clean", "-"], stdin=io.StringIO("abcd")) == 0
+    assert capsys.readouterr().out == "abcd\n"
+
+    assert main(["clean", "-"], stdin=io.StringIO("abcde")) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "stdin input exceeds 4 bytes" in captured.err
+
+
+def test_text_only_stdin_counts_multibyte_utf8_bytes(monkeypatch, capsys):
+    import aztext.cli as cli
+
+    monkeypatch.setattr(cli, "MAX_STDIN_BYTES", 4)
+    assert main(["clean", "-"], stdin=io.StringIO("éé")) == 0
+    assert capsys.readouterr().out == "éé\n"
+
+    assert main(["clean", "-"], stdin=io.StringIO("ééa")) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "stdin input exceeds 4 bytes" in captured.err
+
+
+def test_text_only_stdin_rejects_surrogates_as_cli_error(capsys):
+    assert main(["clean", "-"], stdin=io.StringIO("\ud800")) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "stdin is not valid UTF-8" in captured.err
+
+
 def test_main_errors_in_process(capsys):
     assert main(["clean", "-"], stdin=io.TextIOWrapper(io.BytesIO(b"\xff"))) == 2
     assert "not valid UTF-8" in capsys.readouterr().err

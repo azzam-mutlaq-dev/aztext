@@ -37,6 +37,26 @@ def test_special_characters():
     assert normalize_english(raw) == "price: $5 + 3 = 8 😀"
 
 
+def test_nfc_and_nfd_are_not_implicitly_normalized():
+    nfc = "é"
+    nfd = "e\u0301"
+    assert normalize_english(nfc) == nfc
+    assert normalize_english(nfd) == nfd
+    assert normalize_english(nfc) != normalize_english(nfd)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("😀", ""),
+        ("❤️", "️"),  # U+FE0F is a mark, not a symbol, so it is retained.
+        ("👩🏽‍💻", "‍"),  # Symbols (emoji and skin tone) are deleted; ZWJ is retained.
+    ],
+)
+def test_remove_special_characters_deletes_symbol_codepoints_only(text, expected):
+    assert normalize_english(text, remove_special_characters=True) == expected
+
+
 def test_default_stopwords():
     assert normalize_english("The cat and the hat", remove_stopwords=True) == "cat hat"
     assert normalize_english("The cat, the hat.", remove_stopwords=True) == "cat, hat."
@@ -61,6 +81,16 @@ def test_stopwords_ignored_unless_enabled():
 def test_stopword_matching_is_whole_word_only():
     assert (
         normalize_english("theory of others", remove_stopwords=True) == "theory others"
+    )
+
+
+def test_stopword_matching_keeps_combining_marks_attached_to_words():
+    text = "the\u0301 cat"
+    result = normalize_english(text, remove_stopwords=True, stopwords=["the"])
+    assert result == text
+    assert (
+        normalize_english("the\u0301 cat", remove_stopwords=True, stopwords=["cat"])
+        == "the\u0301"
     )
 
 

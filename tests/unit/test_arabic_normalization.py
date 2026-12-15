@@ -121,6 +121,16 @@ def test_emoji_and_non_arabic_combining_marks_preserved():
     assert normalize_arabic("👨‍👩‍👧 مَ") == "👨‍👩‍👧 م"
 
 
+def test_nfc_and_nfd_are_not_implicitly_normalized():
+    # Hamza-above is outside the configured diacritic set; without alef
+    # normalization, NFC and NFD spellings remain distinct and unchanged.
+    nfc = "أ"
+    nfd = "ا\u0654"
+    assert normalize_arabic(nfc) == nfc
+    assert normalize_arabic(nfd) == nfd
+    assert normalize_arabic(nfc) != normalize_arabic(nfd)
+
+
 def test_all_options_together():
     raw = "أَحْمَدُ في المَدْرَسَةِ، على ٱلْجِسْرِ ١٢٣"
     out = normalize_arabic(

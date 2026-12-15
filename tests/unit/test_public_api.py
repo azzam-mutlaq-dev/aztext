@@ -41,7 +41,7 @@ def test_spec_example_imports_work():
 
 
 def test_version_is_consistent_with_metadata():
-    assert aztext.__version__ == "1.0.0"
+    assert aztext.__version__
     assert metadata.version("aztext") == aztext.__version__
 
 

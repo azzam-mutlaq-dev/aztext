@@ -26,6 +26,12 @@ from aztext.tokenization.tokenizer import tokenize
 from aztext.utils.validation import ensure_str
 
 
+def _validate_step(step: Step) -> Step:
+    if not isinstance(step.name, str) or not callable(step.func):
+        raise AzTextTypeError("a step must have name: str and func: callable")
+    return step
+
+
 @dataclass(frozen=True)
 class Step:
     """A named pipeline step."""
@@ -33,23 +39,29 @@ class Step:
     name: str
     func: Callable[[Any], Any]
 
+    def __post_init__(self) -> None:
+        """Reject invalid step fields immediately."""
+        _validate_step(self)
+
 
 StepLike = Step | Callable[[Any], Any] | tuple[str, Callable[[Any], Any]]
 
 
 def _as_step(item: object) -> Step:
     if isinstance(item, Step):
-        return item
-    if isinstance(item, tuple):
+        step = item
+    elif isinstance(item, tuple):
         if len(item) != 2 or not isinstance(item[0], str) or not callable(item[1]):
             raise AzTextTypeError("a step tuple must be (name: str, callable)")
-        return Step(item[0], item[1])
-    if callable(item):
-        return Step(getattr(item, "__name__", type(item).__name__), item)
-    raise AzTextTypeError(
-        f"pipeline steps must be Step, (name, callable) or callable, "
-        f"not {type(item).__name__}"
-    )
+        step = Step(item[0], item[1])
+    elif callable(item):
+        step = Step(getattr(item, "__name__", type(item).__name__), item)
+    else:
+        raise AzTextTypeError(
+            f"pipeline steps must be Step, (name, callable) or callable, "
+            f"not {type(item).__name__}"
+        )
+    return _validate_step(step)
 
 
 def default_steps() -> tuple[Step, ...]:
@@ -129,7 +141,11 @@ class TextPipeline:
         if not callable(func):
             raise AzTextTypeError(f"func must be callable, not {type(func).__name__}")
         bound: Callable[[Any], Any] = partial(func, **options) if options else func
-        step_name = name or str(getattr(func, "__name__", type(func).__name__))
+        step_name = (
+            name
+            if name is not None
+            else str(getattr(func, "__name__", type(func).__name__))
+        )
         return TextPipeline((*self._steps, Step(step_name, bound)))
 
     def process(self, text: str) -> Any:

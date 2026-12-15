@@ -12,7 +12,7 @@ Follow the [Development guide](docs/en/development.md) for virtual environment s
 - Keep runtime code free of third-party dependencies, network access, file access and subprocess execution.
 - Keep potentially lossy Arabic orthographic folds opt-in. Document the affected characters.
 - Describe lexical behavior as lexical. Do not claim semantic, morphological or machine-learning capabilities.
-- Update the active English documentation for user-visible changes. The historical Arabic documentation under `docs/archive/legacy-arabic/` is preserved and is not part of the active update workflow.
+- Update the active English and Arabic documentation for user-visible changes. The historical Arabic documentation under `docs/archive/legacy-arabic/` is preserved and is not part of the active update workflow.
 - Run the documentation examples. The test suite executes `pycon` blocks and CLI commands in `console` blocks.
 
 Pull requests should explain the user-visible change, the verification performed and any compatibility impact.

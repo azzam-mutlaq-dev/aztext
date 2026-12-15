@@ -17,8 +17,10 @@ Reproduce:
 
 ```bash
 pip install -e ".[dev]"
-python benchmarks/bench.py --repeat 7 --json benchmarks/py3.13.json
+python benchmarks/bench.py --repeat 7 --json benchmarks/results/py3.13.json
 ```
+
+This command regenerates (overwrites) the checked-in `benchmarks/results/py3.13.json` file.
 
 Only Python 3.13 was benchmarked. Results on other versions or machines will differ.
 

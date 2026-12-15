@@ -5,8 +5,9 @@ existing `v1.0.0` release was later published successfully. GitHub Actions run
 [49396828867](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/49396828867)
 passed the CI matrix and build checks, and PyPI publishing run
 [49404497035](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/49404497035)
-completed successfully. No new release is being prepared by the documentation
-branch.
+completed successfully. At the time of this pre-publication snapshot, the
+documentation branch did not prepare a new release. A separate 1.0.1 source
+candidate has since been prepared; its status is recorded below.
 
 | Item | Status | Evidence |
 |---|---|---|
@@ -24,3 +25,9 @@ branch.
 | Local Git commit and annotated `v1.0.0` tag | VERIFIED | Commit `2cedaaf30fac5e5bdf322154b3a130da603f7c21`; tag points to this commit |
 | PyPI publication | BLOCKED | No PyPI credentials; publication was not attempted |
 | Native Arabic-speaker review | NOT DONE | Requires a qualified human reviewer |
+
+## Unpublished 1.0.1 engineering candidate (2026-12-16)
+
+This is a preparation record, not a publication authorization. The source version is 1.0.1 and is not published on PyPI. No `v1.0.1` tag was created, the existing PyPI 1.0.0 files were not replaced, and the Trusted Publishing workflow was not dispatched. The candidate wheel and sdist passed distribution verification, Twine checks, and clean-install API/CLI smoke checks. Full local results are in `TEST_REPORT.md`.
+
+Before any future publication, require successful pull-request CI and post-merge CI on `main`, verify PyPI Trusted Publishing permissions and environment configuration, and confirm the 1.0.0 files and `v1.0.0` tag remain unchanged. These checks do not authorize publication within this task.
