@@ -32,3 +32,7 @@ These pages describe AzText 1.0.0. They are written in English and cover the lib
 ## Historical material
 
 The previous Arabic-language README and guides are retained under `archive/legacy-arabic/`. They are archival snapshots and are not part of the active documentation set. The active English Arabic-processing guide documents the library's continued support for Arabic text.
+
+## Repository records
+
+- [Repository audit (15 December 2026)](reports/repository-audit-2026-12-15.md)
