@@ -66,4 +66,6 @@ inputs):
 
 `levenshtein` and `sequence` grow quadratically. For untrusted or very long
 inputs pass `max_length=` (a `ValueError` is raised when exceeded) or use a
-token-based method. The CLI rejects inputs over 100,000 characters by default.
+token-based method. The CLI defaults to 1,024 characters for `levenshtein`, `sequence` and `all`,
+and 100,000 for word-based methods. `--max-length N` sets an explicit limit;
+`--max-length 0` disables the guard. Inputs are rejected, never truncated.

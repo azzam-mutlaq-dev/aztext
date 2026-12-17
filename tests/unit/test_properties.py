@@ -230,12 +230,17 @@ def test_levenshtein_is_a_metric(a, b, c):
     assert d(a, c) <= d(a, b) + d(b, c)
 
 
-@given(any_text, any_text)
-def test_disjoint_character_sets_score_zero(a, b):
-    a = "".join(ch for ch in a if ch not in b)
-    if a and b:
-        assert similarity(a, b, method="levenshtein") == 0.0 or len(a) != len(b)
-        assert similarity(a, b, method="sequence") == 0.0
+@given(
+    st.text(alphabet="abc", min_size=1, max_size=25),
+    st.text(alphabet="xyz", min_size=1, max_size=25),
+)
+def test_disjoint_equal_length_strings_have_zero_character_similarity(a, b):
+    size = min(len(a), len(b))
+    a, b = a[:size], b[:size]
+    assert len(a) == len(b) > 0
+    assert set(a).isdisjoint(b)
+    assert similarity(a, b, method="levenshtein") == 0.0
+    assert similarity(a, b, method="sequence") == 0.0
 
 
 def test_levenshtein_reference_distances():

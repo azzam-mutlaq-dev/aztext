@@ -104,8 +104,12 @@ Options: `--max-results N --min-length N --max-length N --no-stopwords
 
 Prints a score in `[0, 1]` with four decimals. `--method` is one of
 `levenshtein` (default), `jaccard`, `cosine`, `sequence`, `overlap` or `all`.
-Inputs longer than `--max-length` characters (default 100000, `0` = unlimited)
-are rejected because two of the methods are quadratic.
+The default `--max-length` is 1,024 characters for `levenshtein`, `sequence` and
+`all`, and 100,000 for word-based methods (`jaccard`, `cosine`, `overlap`).
+These limits prevent unexpectedly expensive character-level comparisons. Set
+`--max-length N` to choose a different limit; `0` explicitly disables the guard.
+The character-level methods have quadratic worst-case time, so disabling the guard
+can take minutes for long inputs. Inputs are rejected, never truncated.
 
 ```console
 $ aztext compare "kitten" "sitting"

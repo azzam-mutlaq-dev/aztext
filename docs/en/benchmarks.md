@@ -50,14 +50,17 @@ The full table (every operation, every language, peak memory) is in [the text re
   take milliseconds for 100,000 characters and scale roughly linearly.
 - **Character-level similarity is quadratic by design.** Levenshtein on 2,000-character
   inputs takes about 0.45-0.49 s, and `sequence` about 0.05-0.09 s. Both were skipped at
-  100,000 characters because they would take minutes. Use `max_length=` (the CLI
-  `compare` command defaults to 100,000 characters) or choose a word-level method for long
-  documents.
+  100,000 characters because they would take minutes. The CLI defaults to 1,024
+  characters for `levenshtein`, `sequence` and `all`, and 100,000 for word-based
+  methods. `--max-length N` sets an explicit limit; `0` disables it. Inputs are rejected,
+  never truncated. An opt-in unlimited run can take minutes on long strings.
 - The Arabic `normalize_arabic` default is slower on Arabic text (5.8 ms per 100,000
   characters) than on English (0.055 ms) because the translate table and regex actually
   rewrite characters.
 - Peak memory for 100,000-character inputs stays under about 6 MiB for the measured
   operations (`peakKiB` column).
+
+A separate local run on CPython 3.12.3 / Linux aarch64 measured Levenshtein at 0.0222 s for 256 characters, 0.1055 s for 512, 0.4442 s for 1,024, 1.8080 s for 2,048, and 7.2762 s for 4,096. This was measured before the guard change using one call per size; it illustrates the approximately fourfold cost when input length doubles. These are machine-specific observations, not CI thresholds.
 
 ## Optimization decision
 

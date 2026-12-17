@@ -1,5 +1,24 @@
 # AzText test report: 1.0.0 release and 1.0.1 candidate
 
+## Reliability-hardening verification (2026-12-18)
+
+This current follow-up is based on approved commit `584905e8f323b29e2abcd28305c47e245773319d` and is isolated on branch `engineering/reliability-hardening-2026-12`. This is a local verification record; remote PR CI and post-merge CI are added only after they complete. PyPI remains at `1.0.0`, and the existing `v1.0.0` tag is unchanged. No release or tag was created.
+
+| Check | Result |
+|---|---|
+| Full test suite with branch coverage | 942 passed; 99% coverage (830 statements, 1 missed; 228 branches, 1 partial) |
+| Unit, edge-case and regression CI group | 733 passed |
+| CLI and examples integration tests | 114 passed |
+| Ruff lint and format | Passed |
+| MyPy | Passed on 24 source files |
+| Bandit (`-ll`) | Passed; 0 findings |
+| `pip-audit --strict .` | Passed; no known vulnerabilities |
+| Distribution build and verification | Passed in a fresh temporary directory; wheel and sdist each passed Twine, metadata/content checks and clean-install API/CLI smoke tests |
+| Default comparison guard | A 1,025-character Levenshtein input was rejected at `max_length=1024` before comparison; explicit `--max-length 0` override was tested |
+| Performance sample | CPython 3.12.3 / Linux aarch64: Levenshtein 256 chars 0.0227 s, 512 chars 0.1092 s, 1,024 chars 0.4526 s |
+
+The CLI and example tests ran in a clean virtual environment with the unpublished source candidate installed. The complete test suite ran on CPython 3.12.3 / Linux aarch64 with the `ci` Hypothesis profile. The distribution check built the current source candidate version `1.0.1` only into a fresh `/tmp` directory; no PyPI upload was performed. The previous 2026-12-16 candidate record and the older release/merge history below remain historical snapshots.
+
 ## Quality-hardening candidate verification (2026-12-16)
 
 This section records the local verification of the unpublished source candidate `1.0.1`. It is separate from the 1.0.0 release results and the post-merge CI record below. No new PyPI release or tag was created.
