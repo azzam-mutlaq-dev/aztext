@@ -169,3 +169,14 @@ def test_no_shared_state_between_instances():
     b = TextPipeline()
     a.pipe(str.upper, name="x")
     assert b.step_names == TextPipeline().step_names
+
+
+def test_pipeline_steps_cannot_be_reassigned_or_deleted():
+    pipeline = TextPipeline([])
+    with pytest.raises(AttributeError, match="immutable"):
+        pipeline._steps = ()  # type: ignore[misc]
+    with pytest.raises(AttributeError, match="immutable"):
+        del pipeline._steps
+    with pytest.raises(AttributeError):
+        del pipeline.missing
+    assert pipeline.steps == ()

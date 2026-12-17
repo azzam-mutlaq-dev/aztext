@@ -90,6 +90,18 @@ class TextPipeline:
 
     __slots__ = ("_steps",)
 
+    def __setattr__(self, name: str, value: object) -> None:
+        """Prevent replacing the stored steps after construction."""
+        if name == "_steps" and hasattr(self, "_steps"):
+            raise AttributeError("TextPipeline is immutable")
+        object.__setattr__(self, name, value)
+
+    def __delattr__(self, name: str) -> None:
+        """Prevent deleting the stored steps."""
+        if name == "_steps":
+            raise AttributeError("TextPipeline is immutable")
+        object.__delattr__(self, name)
+
     def __init__(self, steps: Iterable[StepLike] | None = None) -> None:
         """Create a pipeline.
 

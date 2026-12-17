@@ -245,6 +245,31 @@ def test_compare_max_length_zero_means_unlimited():
     assert (p.returncode, out(p)) == (0, "0.0000\n")
 
 
+@pytest.mark.parametrize("method", ["levenshtein", "sequence", "all"])
+def test_character_comparison_has_safe_default_and_explicit_override(method):
+    long_text = "a" * 1_025
+    p = run("compare", long_text, "b", "--method", method)
+    assert p.returncode == 2
+    assert "exceeds max_length=1024" in p.stderr.decode()
+
+    p = run("compare", long_text, "b", "--method", method, "--max-length", "0")
+    assert p.returncode == 0
+    if method == "all":
+        assert out(p) == (
+            "levenshtein: 0.0000\njaccard: 0.0000\ncosine: 0.0000\n"
+            "sequence: 0.0000\noverlap: 0.0000\n"
+        )
+    else:
+        assert out(p) == "0.0000\n"
+
+
+def test_word_comparison_keeps_larger_default_limit():
+    text = "a" * 1_025
+    p = run("compare", text, "b", "--method", "jaccard")
+    assert p.returncode == 0
+    assert out(p) == "0.0000\n"
+
+
 # ---- in-process (so coverage sees cli.py) ---------------------------------
 
 

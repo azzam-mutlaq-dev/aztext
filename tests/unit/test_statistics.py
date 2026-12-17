@@ -136,6 +136,12 @@ def test_frequency_distribution_is_a_read_only_independent_copy():
         stats.frequency_distribution["one"] = 10  # type: ignore[index]
     with pytest.raises(TypeError):
         stats.frequency_distribution.update({"two": 2})
+    with pytest.raises(TypeError, match="already initialized"):
+        stats.frequency_distribution.__init__({"changed": 9})
+    with pytest.raises(TypeError, match="read-only"):
+        stats.frequency_distribution._initialized = False
+    with pytest.raises(TypeError, match="read-only"):
+        del stats.frequency_distribution._initialized
 
     exported = stats.to_dict()
     assert isinstance(exported["frequency_distribution"], dict)
@@ -143,7 +149,12 @@ def test_frequency_distribution_is_a_read_only_independent_copy():
     assert dict(stats.frequency_distribution) == {"one": 1}
     assert json.loads(json.dumps(stats.frequency_distribution)) == {"one": 1}
     assert dataclasses.asdict(stats)["frequency_distribution"] == {"one": 1}
+    assert copy.copy(stats.frequency_distribution) is stats.frequency_distribution
     assert copy.deepcopy(stats.frequency_distribution) == {"one": 1}
+    assert stats.frequency_distribution.__reduce__() == (
+        type(stats.frequency_distribution),
+        ({"one": 1},),
+    )
 
 
 def test_word_frequencies_accepts_list_and_generator():

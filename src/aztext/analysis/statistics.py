@@ -55,8 +55,19 @@ _SENTENCE_END = re.compile(r"(?<![.!?…؟۔])[.!?…؟۔]+[\"'’”»)\]]*(?=\
 class _FrozenDict(dict[str, int]):
     """A dict-compatible, read-only frequency mapping."""
 
+    __slots__ = ("_initialized",)
+
     def __init__(self, values: Mapping[str, int]) -> None:
+        if getattr(self, "_initialized", False):
+            raise TypeError("frequency_distribution is already initialized")
         dict.__init__(self, values)
+        object.__setattr__(self, "_initialized", True)
+
+    def __setattr__(self, name: str, value: object) -> None:
+        raise TypeError("frequency_distribution is read-only")
+
+    def __delattr__(self, name: str) -> None:
+        raise TypeError("frequency_distribution is read-only")
 
     @staticmethod
     def _immutable(*args: Any, **kwargs: Any) -> NoReturn:

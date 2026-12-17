@@ -23,7 +23,8 @@ from aztext.similarity import SIMILARITY_METHODS, similarity
 from aztext.tokenization import tokenize
 
 MAX_STDIN_BYTES = 10 * 1024 * 1024
-DEFAULT_COMPARE_MAX_LENGTH = 100_000
+DEFAULT_CHARACTER_COMPARE_MAX_LENGTH = 1_024
+DEFAULT_LEXICAL_COMPARE_MAX_LENGTH = 100_000
 EXIT_OK = 0
 EXIT_USAGE = 2
 
@@ -132,9 +133,10 @@ def _add_analysis_commands(sub: Any) -> None:
     p.add_argument(
         "--max-length",
         type=int,
-        default=DEFAULT_COMPARE_MAX_LENGTH,
+        default=None,
         help="reject inputs longer than this many characters "
-        f"(default {DEFAULT_COMPARE_MAX_LENGTH}; 0 = no limit)",
+        "(default: 1024 for levenshtein/sequence/all, 100000 for "
+        "word-based methods; 0 = no limit)",
     )
     p.add_argument("--json", action="store_true")
 
@@ -273,13 +275,20 @@ def _cmd_compare(a: argparse.Namespace, texts: list[str]) -> str:
         return value
 
     methods = SIMILARITY_METHODS if a.method == "all" else (a.method,)
+    max_length = a.max_length
+    if max_length is None:
+        max_length = (
+            DEFAULT_CHARACTER_COMPARE_MAX_LENGTH
+            if any(method in {"levenshtein", "sequence"} for method in methods)
+            else DEFAULT_LEXICAL_COMPARE_MAX_LENGTH
+        )
     scores = {
         m: similarity(
             texts[0],
             texts[1],
             method=m,  # type: ignore[arg-type]
             preprocess=preprocess if (a.lowercase or a.normalize_arabic) else None,
-            max_length=a.max_length or None,
+            max_length=max_length or None,
         )
         for m in methods
     }

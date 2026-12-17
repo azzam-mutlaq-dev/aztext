@@ -1,6 +1,6 @@
 # AzText project status
 
-**Status date:** 2026-12-16. The published-release and documentation-merge sections below are historical records; the follow-up candidate is tracked separately.
+**Status date:** 2026-12-18. The published-release and documentation-merge sections below are historical records; reliability hardening is tracked separately from the published release.
 
 ## Published release
 
@@ -22,13 +22,21 @@ The intro video at `assets/demos/aztext-intro.mp4` was decoded successfully. It 
 
 The documentation merge did not change library source code, public APIs, runtime dependencies or the package version. PyPI remains at `1.0.0`; tag `v1.0.0` remains unchanged. No new release was published.
 
-## Engineering quality-hardening candidate
+## Historical quality-hardening snapshot (2026-12-16)
 
 The follow-up work is prepared on branch `engineering/quality-hardening-2026-12`, based on `main` at `98593d0b2e16e41c4eea0ab7d5bccb171afed7c1`. The source version is `1.0.1`, recorded in `CHANGELOG.md` as prepared and unpublished. No `v1.0.1` tag was created and the PyPI publishing workflow was not dispatched.
 
 Local verification on CPython 3.12.3/Linux aarch64 passed 937 tests. Coverage was 99% (810 statements, 3 missed; 220 branches, 1 partial). Ruff lint and formatting, MyPy strict, Bandit, pip-audit, documentation examples, local-link checks, SVG XML parsing, and the distribution verifier passed. The candidate wheel and sdist contain 31 and 135 files; Twine validation and clean installation with API/CLI smoke checks passed. Detailed commands and results are in the follow-up section of `TEST_REPORT.md`.
 
 This preparation does not alter the historical PyPI `1.0.0` release or tag `v1.0.0`. The follow-up does not publish a new release.
+
+## Reliability-hardening follow-up
+
+The current follow-up is being performed on branch `engineering/reliability-hardening-2026-12`, based on approved commit `584905e8f323b29e2abcd28305c47e245773319d`. Confirmed fixes cover quadratic comparison limits in the CLI, reinitialization of the read-only frequency mapping, and reassignment of immutable pipeline steps. Regression tests now assert exact example output and equal-length disjoint-character similarity results.
+
+Local verification in a clean CPython 3.12.3 / Linux aarch64 virtual environment passed 942 tests. Coverage is 99% (830 statements, 1 missed; 228 branches, 1 partial). Ruff, MyPy, Bandit, pip-audit, and fresh wheel/sdist verification passed. Pull-request CI and merge status are recorded after they complete; no claim of remote verification is made here.
+
+PyPI remains at `1.0.0`; `v1.0.0` remains unchanged. Source metadata still identifies the unpublished candidate as `1.0.1`; this follow-up does not publish it or create a `v1.0.1` tag.
 
 ## Historical execution records
 
