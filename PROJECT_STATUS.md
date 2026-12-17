@@ -1,6 +1,6 @@
 # AzText project status
 
-**Status date:** 2026-12-18. The published-release and documentation-merge sections below are historical records; reliability hardening is tracked separately from the published release.
+**Status date:** 2026-12-18. Release records below are historical; reliability hardening is merged into `main` and remains separate from the published release.
 
 ## Published release
 
@@ -30,13 +30,13 @@ Local verification on CPython 3.12.3/Linux aarch64 passed 937 tests. Coverage wa
 
 This preparation does not alter the historical PyPI `1.0.0` release or tag `v1.0.0`. The follow-up does not publish a new release.
 
-## Reliability-hardening follow-up
+## Reliability hardening merged
 
-The current follow-up is being performed on branch `engineering/reliability-hardening-2026-12`, based on approved commit `584905e8f323b29e2abcd28305c47e245773319d`. Confirmed fixes cover quadratic comparison limits in the CLI, reinitialization of the read-only frequency mapping, and reassignment of immutable pipeline steps. Regression tests now assert exact example output and equal-length disjoint-character similarity results.
+Reliability hardening was merged through [PR #5](https://github.com/azzam-mutlaq-dev/aztext/pull/5) at commit `06baba2e319f29739063705153743588b4b899be`, based on approved commit `584905e8f323b29e2abcd28305c47e245773319d`. The fixes add algorithm-aware CLI limits, prevent reinitialization of the frequency mapping, and prevent reassignment/deletion of pipeline steps. Regression tests assert exact example output and equal-length disjoint-character similarity results.
 
-Local verification in a clean CPython 3.12.3 / Linux aarch64 virtual environment passed 942 tests. Coverage is 99% (830 statements, 1 missed; 228 branches, 1 partial). Ruff, MyPy, Bandit, pip-audit, and fresh wheel/sdist verification passed. Pull-request CI and merge status are recorded after they complete; no claim of remote verification is made here.
+Local verification in a clean CPython 3.12.3 / Linux aarch64 virtual environment passed 942 tests. Coverage is 99% (830 statements, 1 missed; 228 branches, 1 partial). Ruff, MyPy, Bandit, pip-audit, and fresh wheel/sdist verification passed. PR CI run [50164164347](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347) passed all 12 Python/OS jobs, the security audit, and distribution build. Post-merge CI run [50170884357](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357) passed all 12 matrix jobs, the security audit, and distribution build on merge commit `06baba2e319f29739063705153743588b4b899be`.
 
-PyPI remains at `1.0.0`; `v1.0.0` remains unchanged. Source metadata still identifies the unpublished candidate as `1.0.1`; this follow-up does not publish it or create a `v1.0.1` tag.
+PyPI remains at `1.0.0`; `v1.0.0` remains unchanged. Source metadata still identifies the unpublished candidate as `1.0.1`; this work did not publish it or create a `v1.0.1` tag.
 
 ## Historical execution records
 

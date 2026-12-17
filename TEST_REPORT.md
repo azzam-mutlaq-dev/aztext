@@ -2,7 +2,7 @@
 
 ## Reliability-hardening verification (2026-12-18)
 
-This current follow-up is based on approved commit `584905e8f323b29e2abcd28305c47e245773319d` and is isolated on branch `engineering/reliability-hardening-2026-12`. This is a local verification record; remote PR CI and post-merge CI are added only after they complete. PyPI remains at `1.0.0`, and the existing `v1.0.0` tag is unchanged. No release or tag was created.
+This follow-up is based on approved commit `584905e8f323b29e2abcd28305c47e245773319d` and was merged through [PR #5](https://github.com/azzam-mutlaq-dev/aztext/pull/5) at `06baba2e319f29739063705153743588b4b899be`. Local verification is recorded above; PR CI and post-merge CI are recorded separately below. PyPI remains at `1.0.0`, and the existing `v1.0.0` tag is unchanged. No release or tag was created.
 
 | Check | Result |
 |---|---|
@@ -18,6 +18,48 @@ This current follow-up is based on approved commit `584905e8f323b29e2abcd28305c4
 | Performance sample | CPython 3.12.3 / Linux aarch64: Levenshtein 256 chars 0.0227 s, 512 chars 0.1092 s, 1,024 chars 0.4526 s |
 
 The CLI and example tests ran in a clean virtual environment with the unpublished source candidate installed. The complete test suite ran on CPython 3.12.3 / Linux aarch64 with the `ci` Hypothesis profile. The distribution check built the current source candidate version `1.0.1` only into a fresh `/tmp` directory; no PyPI upload was performed. The previous 2026-12-16 candidate record and the older release/merge history below remain historical snapshots.
+
+## PR CI results
+
+Run [50164164347](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347) passed on PR head `44ed7a4ba384df6611d63239a84c97bdbb4bf3ee`. The first attempt cancelled the Python 3.12 / macOS job after the runner did not start; the distribution build was skipped as a dependent job. The workflow was rerun. Every job then completed successfully.
+
+| Job | Result |
+|---|---|
+| [Python 3.10 / macos-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709885757) | Success |
+| [Python 3.10 / ubuntu-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709886124) | Success |
+| [Python 3.10 / windows-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709885936) | Success |
+| [Python 3.11 / macos-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709885781) | Success |
+| [Python 3.11 / ubuntu-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709886121) | Success |
+| [Python 3.11 / windows-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709885806) | Success |
+| [Python 3.12 / macos-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709886063) | Success |
+| [Python 3.12 / ubuntu-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709885873) | Success |
+| [Python 3.12 / windows-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709886160) | Success |
+| [Python 3.13 / macos-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709886014) | Success |
+| [Python 3.13 / ubuntu-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709885848) | Success |
+| [Python 3.13 / windows-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709886004) | Success |
+| [Bandit and dependency audit](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154709885449) | Success |
+| [Build and verify distributions](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50164164347/job/154717455319) | Success |
+
+## Post-merge CI results
+
+Run [50170884357](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357) completed successfully on merge commit `06baba2e319f29739063705153743588b4b899be`. Two earlier attempts cancelled the Python 3.10 / macOS job before it received a runner; the build job was skipped because it depends on the test matrix. The cancelled job was rerun successfully, and the distribution build then passed.
+
+| Job | Result |
+|---|---|
+| [Python 3.10 / macos-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747621634) | Success on rerun |
+| [Python 3.10 / ubuntu-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747622140) | Success |
+| [Python 3.10 / windows-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747623540) | Success |
+| [Python 3.11 / macos-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747624874) | Success |
+| [Python 3.11 / ubuntu-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747623781) | Success |
+| [Python 3.11 / windows-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747623756) | Success |
+| [Python 3.12 / macos-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747716286) | Success |
+| [Python 3.12 / ubuntu-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747708318) | Success |
+| [Python 3.12 / windows-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747624519) | Success |
+| [Python 3.13 / macos-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747623508) | Success |
+| [Python 3.13 / ubuntu-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747623314) | Success |
+| [Python 3.13 / windows-latest](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747625349) | Success |
+| [Bandit and dependency audit](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154747623899) | Success |
+| [Build and verify distributions](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50170884357/job/154748998717) | Success |
 
 ## Quality-hardening candidate verification (2026-12-16)
 
