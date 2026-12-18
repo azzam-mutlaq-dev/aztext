@@ -1,6 +1,23 @@
 # AzText project status
 
-**Status date:** 2026-12-18. Release records below are historical; reliability hardening is merged into `main` and remains separate from the published release.
+**Status date:** 2026-12-19. Release records below are historical; engineering follow-ups are merged into `main` and remain separate from the published release.
+
+## Final engineering follow-up
+
+The final quality follow-up started from `764a95bcebdcc55518d642383fedc19d` and was
+merged through [PR #7](https://github.com/azzam-mutlaq-dev/aztext/pull/7) at
+`f5ae53394960a3c6c713e25929b1f3eb21bdec0e`. It closes `dict` base-method mutation
+bypasses in `TextStatistics.frequency_distribution`, documents the shallow immutability
+of pipeline callables, and adds repeatable regex scaling measurements. Local verification
+passed 942 tests at 99% coverage, Ruff, MyPy, Bandit, pip-audit and distribution checks.
+Post-merge [CI run 50398673703](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50398673703)
+passed all 14 matrix, security and distribution jobs. Details are in [TEST_REPORT.md](TEST_REPORT.md)
+and [the final engineering report](docs/reports/final-engineering-review-2026-12-19.md).
+
+The published PyPI version remains `1.0.0`, and `v1.0.0` remains unchanged. The source
+candidate remains `1.0.1` and unpublished. No release or tag was created. An independent
+post-implementation reviewer could not finish because the review session exhausted its
+available credits; this limitation is recorded in the report.
 
 ## Published release
 

@@ -1,12 +1,15 @@
 # AzText test report: 1.0.0 release and 1.0.1 candidate
 
-## Final engineering follow-up (2026-12-19; PR pending)
+## Final engineering follow-up (2026-12-19; merged)
 
-This work is based on `main` at `764a95bcebdcc55518d642383fedc19d`. It changes the
-frequency-distribution mapping to prevent `dict` base-class mutation bypasses, clarifies
-that pipeline immutability is structural rather than deep, and adds a reproducible regex
-scaling harness. It does not change the candidate package version, publish a release, or
-create a tag. The published PyPI version remains `1.0.0`; `v1.0.0` remains unchanged.
+This work is based on `main` at `764a95bcebdcc55518d642383fedc19d`. It was merged through
+[PR #7](https://github.com/azzam-mutlaq-dev/aztext/pull/7) at
+`f5ae53394960a3c6c713e25929b1f3eb21bdec0e`. It changes the frequency-distribution mapping
+to prevent `dict` base-class mutation bypasses, clarifies that pipeline immutability is
+structural rather than deep, and adds a reproducible regex scaling harness. Post-merge CI
+[run 50398673703](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50398673703)
+passed all 14 jobs on the merge commit. It does not change the candidate package version,
+publish a release, or create a tag. PyPI remains at `1.0.0`; `v1.0.0` remains unchanged.
 
 | Check | Result |
 |---|---|
@@ -19,7 +22,7 @@ create a tag. The published PyPI version remains `1.0.0`; `v1.0.0` remains uncha
 | Wheel/sdist build and verification | Built candidate `1.0.1` locally in `/tmp`; Twine, metadata/content checks, clean install, API and CLI smoke checks passed; no upload |
 | Regex scaling run | CPython 3.12.3 / Linux 6.18.38+ aarch64; 432 records, three samples per case; 400k/100k median ratio 3.18×–4.30× (median 4.00×), across 144 case/operation pairs |
 
-The raw scaling samples are in [`benchmarks/results/regex_scaling_py3.12.json`](benchmarks/results/regex_scaling_py3.12.json); the harness is [`benchmarks/regex_scaling.py`](benchmarks/regex_scaling.py). These single-machine measurements are observations, not proof of asymptotic complexity or CI thresholds. The independent external review did not finish because the reviewer session exhausted its available credits; no approval from that review is claimed. GitHub PR checks and post-merge CI are pending.
+The raw scaling samples are in [`benchmarks/results/regex_scaling_py3.12.json`](benchmarks/results/regex_scaling_py3.12.json); the harness is [`benchmarks/regex_scaling.py`](benchmarks/regex_scaling.py). These single-machine measurements are observations, not proof of asymptotic complexity or CI thresholds. A separate external review of the final diff did not finish because that reviewer session exhausted its available credits; no approval from that review is claimed. The code changes were merged after all CI checks succeeded.
 
 ## Reliability-hardening verification (2026-12-18)
 
