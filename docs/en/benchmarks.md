@@ -71,8 +71,26 @@ extra complexity. No optimization was made in 1.0.0.
 
 ## Scaling check of the regular expressions
 
-As part of the security review (see the [security audit](https://github.com/azzam-mutlaq-dev/aztext/blob/main/SECURITY_AUDIT.md)), eight adversarial input shapes
-were run through cleaning (all removals), Arabic normalization, tokenization and
-statistics at 100k, 200k and 400k characters. Quadrupling the input increased the time by
-2.8x-4.9x for every shape (for example, `"a" + "." * n + "b"`: 0.029 s, 0.056 s, 0.141 s),
-which is consistent with linear scaling and shows no super-linear (ReDoS-style) growth.
+The [security audit](https://github.com/azzam-mutlaq-dev/aztext/blob/main/SECURITY_AUDIT.md)
+records historical measurements at 100k, 200k and 400k characters. The original harness
+and raw samples were not retained, so those exact figures cannot be reproduced from the
+repository. For a repeatable future check, run the deterministic workloads in
+[`benchmarks/regex_scaling.py`](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/regex_scaling.py):
+
+```bash
+PYTHONPATH=src python benchmarks/regex_scaling.py --repeat 3 \
+  --json /tmp/aztext-regex-scaling.json
+```
+
+The script records per-operation samples, medians and the environment. Its results are
+new measurements and must not be substituted for the historical figures above.
+
+### Reproduced run (2026-12-19)
+
+On CPython 3.12.3 / Linux 6.18.38+ (aarch64, glibc 2.39), `--repeat 3` produced 432
+records (24 input shapes × 6 operations × 3 sizes). Across the 144 shape/operation pairs,
+the 400k-to-100k median-time ratio ranged from 3.18× to 4.30× (median 4.00×). For
+`dots_then_letter` through `clean_text_all_removals`, medians were 0.0263 s, 0.0524 s and
+0.1051 s at 100k, 200k and 400k code points. The [raw JSON results](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/results/regex_scaling_py3.12.json)
+contain every sample and the exact command/environment. This run is one machine-specific
+observation, not a proof of asymptotic complexity or a CI performance threshold.

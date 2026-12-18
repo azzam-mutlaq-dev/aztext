@@ -38,8 +38,9 @@ invalid types raise `AzTextTypeError` (a subclass of `TypeError`).
 - `TextStatistics` — frozen dataclass: `char_count`, `non_whitespace_char_count`,
   `word_count`, `sentence_count`, `paragraph_count`, `average_token_length`,
   `unique_word_count`, `vocabulary_diversity`, `frequency_distribution`;
-  its `frequency_distribution` is a read-only mapping. `to_dict()` returns a
-  JSON-serializable `dict` with an independent mutable copy of that mapping.
+  its `frequency_distribution` is an immutable `Mapping`, not a `dict` subclass.
+  Use `to_dict()` for JSON serialization; it returns a plain `dict` with an
+  independent mutable copy of the frequency mapping.
 - `Keyword` — `NamedTuple(word: str, frequency: int)`.
 - `TextPipeline(steps=None)` — see below. `Step(name, func)` — frozen dataclass.
 - `SIMILARITY_METHODS` — tuple of valid `method` names.
@@ -65,6 +66,8 @@ invalid types raise `AzTextTypeError` (a subclass of `TypeError`).
 - `.pipe(func, *, name=None, **options)` → **new** pipeline with `func` (options bound) appended.
 - `.process(text)`, `.process_many(texts)`, `pipeline(text)`; `.steps`, `.step_names`, `len(pipeline)`.
 - A failing step raises `PipelineError` naming the step; input type errors are raised directly.
+- The step sequence is structurally immutable, not deeply immutable. Callables,
+  their bound options, and external state they capture may be mutable.
 
 ## Low-level modules
 

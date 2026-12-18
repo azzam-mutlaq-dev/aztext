@@ -1,0 +1,6065 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "implementation": "CPython",
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "machine": "aarch64",
+    "repeat": 3,
+    "sizes_codepoints": [
+      100000,
+      200000,
+      400000
+    ],
+    "command": "/tmp/aztext-final-venv/bin/python benchmarks/regex_scaling.py --repeat 3 --json benchmarks/results/regex_scaling_py3.12.json"
+  },
+  "results": [
+    {
+      "size_requested": 100000,
+      "case": "plain_run",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.03133487300510751,
+        0.031218340001942124,
+        0.031222498997522052
+      ],
+      "median_seconds": 0.031222498997522052,
+      "min_seconds": 0.031218340001942124,
+      "max_seconds": 0.03133487300510751
+    },
+    {
+      "size_requested": 100000,
+      "case": "plain_run",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.00549847399815917,
+        0.0054630039958283305,
+        0.005465712005388923
+      ],
+      "median_seconds": 0.005465712005388923,
+      "min_seconds": 0.0054630039958283305,
+      "max_seconds": 0.00549847399815917
+    },
+    {
+      "size_requested": 100000,
+      "case": "plain_run",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.00020681999740190804,
+        0.00016549100109841675,
+        0.00016340799629688263
+      ],
+      "median_seconds": 0.00016549100109841675,
+      "min_seconds": 0.00016340799629688263,
+      "max_seconds": 0.00020681999740190804
+    },
+    {
+      "size_requested": 100000,
+      "case": "plain_run",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.06537872499757214,
+        0.06530240300344303,
+        0.06525161599711282
+      ],
+      "median_seconds": 0.06530240300344303,
+      "min_seconds": 0.06525161599711282,
+      "max_seconds": 0.06537872499757214
+    },
+    {
+      "size_requested": 100000,
+      "case": "plain_run",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.0008344249945366755,
+        0.0008177940035238862,
+        0.0008061519984039478
+      ],
+      "median_seconds": 0.0008177940035238862,
+      "min_seconds": 0.0008061519984039478,
+      "max_seconds": 0.0008344249945366755
+    },
+    {
+      "size_requested": 100000,
+      "case": "plain_run",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.01074717599840369,
+        0.011108361002698075,
+        0.011098433002189267
+      ],
+      "median_seconds": 0.011098433002189267,
+      "min_seconds": 0.01074717599840369,
+      "max_seconds": 0.011108361002698075
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_then_letter",
+      "operation": "clean_text_all_removals",
+      "chars": 100002,
+      "samples_seconds": [
+        0.026286927997716703,
+        0.026287084001523908,
+        0.02650945999630494
+      ],
+      "median_seconds": 0.026287084001523908,
+      "min_seconds": 0.026286927997716703,
+      "max_seconds": 0.02650945999630494
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_then_letter",
+      "operation": "clean_text_defaults",
+      "chars": 100002,
+      "samples_seconds": [
+        0.005498843005625531,
+        0.005475484002090525,
+        0.005483959001139738
+      ],
+      "median_seconds": 0.005483959001139738,
+      "min_seconds": 0.005475484002090525,
+      "max_seconds": 0.005498843005625531
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_then_letter",
+      "operation": "normalize_arabic",
+      "chars": 100002,
+      "samples_seconds": [
+        0.00017420599760953337,
+        0.00016386799688916653,
+        0.00016809299995657057
+      ],
+      "median_seconds": 0.00016809299995657057,
+      "min_seconds": 0.00016386799688916653,
+      "max_seconds": 0.00017420599760953337
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_then_letter",
+      "operation": "normalize_english",
+      "chars": 100002,
+      "samples_seconds": [
+        0.017504756993730552,
+        0.017547347997606266,
+        0.017504543997347355
+      ],
+      "median_seconds": 0.017504756993730552,
+      "min_seconds": 0.017504543997347355,
+      "max_seconds": 0.017547347997606266
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_then_letter",
+      "operation": "tokenize",
+      "chars": 100002,
+      "samples_seconds": [
+        0.030668801999127027,
+        0.03099237000424182,
+        0.03075447800074471
+      ],
+      "median_seconds": 0.03075447800074471,
+      "min_seconds": 0.030668801999127027,
+      "max_seconds": 0.03099237000424182
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_then_letter",
+      "operation": "analyze_text",
+      "chars": 100002,
+      "samples_seconds": [
+        0.02022040700103389,
+        0.0201121689970023,
+        0.020102906004467513
+      ],
+      "median_seconds": 0.0201121689970023,
+      "min_seconds": 0.020102906004467513,
+      "max_seconds": 0.02022040700103389
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_pairs",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.03028446300595533,
+        0.0300452099982067,
+        0.030019388999789953
+      ],
+      "median_seconds": 0.0300452099982067,
+      "min_seconds": 0.030019388999789953,
+      "max_seconds": 0.03028446300595533
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_pairs",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.005511149996891618,
+        0.005478421000589151,
+        0.005485797002620529
+      ],
+      "median_seconds": 0.005485797002620529,
+      "min_seconds": 0.005478421000589151,
+      "max_seconds": 0.005511149996891618
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_pairs",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.0001757889986038208,
+        0.00016344100004062057,
+        0.00016298099944833666
+      ],
+      "median_seconds": 0.00016344100004062057,
+      "min_seconds": 0.00016298099944833666,
+      "max_seconds": 0.0001757889986038208
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_pairs",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.04272864000085974,
+        0.04278912500012666,
+        0.04291452799952822
+      ],
+      "median_seconds": 0.04278912500012666,
+      "min_seconds": 0.04272864000085974,
+      "max_seconds": 0.04291452799952822
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_pairs",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.031952402998285834,
+        0.03207784699770855,
+        0.03203686400229344
+      ],
+      "median_seconds": 0.03203686400229344,
+      "min_seconds": 0.031952402998285834,
+      "max_seconds": 0.03207784699770855
+    },
+    {
+      "size_requested": 100000,
+      "case": "dots_pairs",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.04554327300138539,
+        0.04563820300245425,
+        0.045289472000149544
+      ],
+      "median_seconds": 0.04554327300138539,
+      "min_seconds": 0.045289472000149544,
+      "max_seconds": 0.04563820300245425
+    },
+    {
+      "size_requested": 100000,
+      "case": "closers_after_dot",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.028970644998480566,
+        0.02901528700022027,
+        0.02870367500145221
+      ],
+      "median_seconds": 0.028970644998480566,
+      "min_seconds": 0.02870367500145221,
+      "max_seconds": 0.02901528700022027
+    },
+    {
+      "size_requested": 100000,
+      "case": "closers_after_dot",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.005474819001392461,
+        0.00546516999747837,
+        0.00545071299711708
+      ],
+      "median_seconds": 0.00546516999747837,
+      "min_seconds": 0.00545071299711708,
+      "max_seconds": 0.005474819001392461
+    },
+    {
+      "size_requested": 100000,
+      "case": "closers_after_dot",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.00017455800116294995,
+        0.0001633749998291023,
+        0.00016344100004062057
+      ],
+      "median_seconds": 0.00016344100004062057,
+      "min_seconds": 0.0001633749998291023,
+      "max_seconds": 0.00017455800116294995
+    },
+    {
+      "size_requested": 100000,
+      "case": "closers_after_dot",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.017887513000459876,
+        0.017764243995770812,
+        0.017746471996360924
+      ],
+      "median_seconds": 0.017764243995770812,
+      "min_seconds": 0.017746471996360924,
+      "max_seconds": 0.017887513000459876
+    },
+    {
+      "size_requested": 100000,
+      "case": "closers_after_dot",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.030304416999570094,
+        0.030654082998808008,
+        0.030559694998373743
+      ],
+      "median_seconds": 0.030559694998373743,
+      "min_seconds": 0.030304416999570094,
+      "max_seconds": 0.030654082998808008
+    },
+    {
+      "size_requested": 100000,
+      "case": "closers_after_dot",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.028373150002153125,
+        0.02855554399866378,
+        0.02828218300419394
+      ],
+      "median_seconds": 0.028373150002153125,
+      "min_seconds": 0.02828218300419394,
+      "max_seconds": 0.02855554399866378
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 99995,
+      "samples_seconds": [
+        0.001392050995491445,
+        0.0013680769989150576,
+        0.0013680120027856901
+      ],
+      "median_seconds": 0.0013680769989150576,
+      "min_seconds": 0.0013680120027856901,
+      "max_seconds": 0.001392050995491445
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 99995,
+      "samples_seconds": [
+        0.005473031000292394,
+        0.005470479001814965,
+        0.005485254994709976
+      ],
+      "median_seconds": 0.005473031000292394,
+      "min_seconds": 0.005470479001814965,
+      "max_seconds": 0.005485254994709976
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_repeat",
+      "operation": "normalize_arabic",
+      "chars": 99995,
+      "samples_seconds": [
+        0.0001722369997878559,
+        0.000163621996762231,
+        0.00016332599625457078
+      ],
+      "median_seconds": 0.000163621996762231,
+      "min_seconds": 0.00016332599625457078,
+      "max_seconds": 0.0001722369997878559
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_repeat",
+      "operation": "normalize_english",
+      "chars": 99995,
+      "samples_seconds": [
+        0.04591046499990625,
+        0.04615382899646647,
+        0.04605472199909855
+      ],
+      "median_seconds": 0.04605472199909855,
+      "min_seconds": 0.04591046499990625,
+      "max_seconds": 0.04615382899646647
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_repeat",
+      "operation": "tokenize",
+      "chars": 99995,
+      "samples_seconds": [
+        0.018636092005181126,
+        0.01850904699676903,
+        0.018439084000419825
+      ],
+      "median_seconds": 0.01850904699676903,
+      "min_seconds": 0.018439084000419825,
+      "max_seconds": 0.018636092005181126
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_repeat",
+      "operation": "analyze_text",
+      "chars": 99995,
+      "samples_seconds": [
+        0.021722051002143417,
+        0.02191491400299128,
+        0.0219559639954241
+      ],
+      "median_seconds": 0.02191491400299128,
+      "min_seconds": 0.021722051002143417,
+      "max_seconds": 0.0219559639954241
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_then_punct",
+      "operation": "clean_text_all_removals",
+      "chars": 100007,
+      "samples_seconds": [
+        0.02482986899849493,
+        0.023703063998254947,
+        0.02376503499544924
+      ],
+      "median_seconds": 0.02376503499544924,
+      "min_seconds": 0.023703063998254947,
+      "max_seconds": 0.02482986899849493
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_then_punct",
+      "operation": "clean_text_defaults",
+      "chars": 100007,
+      "samples_seconds": [
+        0.005480003994307481,
+        0.005475179998029489,
+        0.005455373000586405
+      ],
+      "median_seconds": 0.005475179998029489,
+      "min_seconds": 0.005455373000586405,
+      "max_seconds": 0.005480003994307481
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_then_punct",
+      "operation": "normalize_arabic",
+      "chars": 100007,
+      "samples_seconds": [
+        0.00017775799642549828,
+        0.00016404799680458382,
+        0.00016355599655071273
+      ],
+      "median_seconds": 0.00016404799680458382,
+      "min_seconds": 0.00016355599655071273,
+      "max_seconds": 0.00017775799642549828
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_then_punct",
+      "operation": "normalize_english",
+      "chars": 100007,
+      "samples_seconds": [
+        0.017690161999780685,
+        0.017766828001185786,
+        0.01776394800253911
+      ],
+      "median_seconds": 0.01776394800253911,
+      "min_seconds": 0.017690161999780685,
+      "max_seconds": 0.017766828001185786
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_then_punct",
+      "operation": "tokenize",
+      "chars": 100007,
+      "samples_seconds": [
+        0.030665660997328814,
+        0.030685516001540236,
+        0.030712043000676204
+      ],
+      "median_seconds": 0.030685516001540236,
+      "min_seconds": 0.030665660997328814,
+      "max_seconds": 0.030712043000676204
+    },
+    {
+      "size_requested": 100000,
+      "case": "scheme_then_punct",
+      "operation": "analyze_text",
+      "chars": 100007,
+      "samples_seconds": [
+        0.011883063998539,
+        0.012009049001790117,
+        0.012047800002619624
+      ],
+      "median_seconds": 0.012009049001790117,
+      "min_seconds": 0.011883063998539,
+      "max_seconds": 0.012047800002619624
+    },
+    {
+      "size_requested": 100000,
+      "case": "www_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.0014355210005305707,
+        0.001372705002722796,
+        0.0013686999955098145
+      ],
+      "median_seconds": 0.001372705002722796,
+      "min_seconds": 0.0013686999955098145,
+      "max_seconds": 0.0014355210005305707
+    },
+    {
+      "size_requested": 100000,
+      "case": "www_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.005481398999108933,
+        0.005463275003421586,
+        0.005464202004077379
+      ],
+      "median_seconds": 0.005464202004077379,
+      "min_seconds": 0.005463275003421586,
+      "max_seconds": 0.005481398999108933
+    },
+    {
+      "size_requested": 100000,
+      "case": "www_repeat",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.0001717689956421964,
+        0.00016344900359399617,
+        0.00016354800027329475
+      ],
+      "median_seconds": 0.00016354800027329475,
+      "min_seconds": 0.00016344900359399617,
+      "max_seconds": 0.0001717689956421964
+    },
+    {
+      "size_requested": 100000,
+      "case": "www_repeat",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.054340942995622754,
+        0.05444446400360903,
+        0.05442679700354347
+      ],
+      "median_seconds": 0.05442679700354347,
+      "min_seconds": 0.054340942995622754,
+      "max_seconds": 0.05444446400360903
+    },
+    {
+      "size_requested": 100000,
+      "case": "www_repeat",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.01710770000499906,
+        0.016869480001332704,
+        0.016936259002250154
+      ],
+      "median_seconds": 0.016936259002250154,
+      "min_seconds": 0.016869480001332704,
+      "max_seconds": 0.01710770000499906
+    },
+    {
+      "size_requested": 100000,
+      "case": "www_repeat",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.02930531200399855,
+        0.029270146995258983,
+        0.02912610999919707
+      ],
+      "median_seconds": 0.029270146995258983,
+      "min_seconds": 0.02912610999919707,
+      "max_seconds": 0.02930531200399855
+    },
+    {
+      "size_requested": 100000,
+      "case": "at_signs",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.030165221003699116,
+        0.030398461000004318,
+        0.03047964899451472
+      ],
+      "median_seconds": 0.030398461000004318,
+      "min_seconds": 0.030165221003699116,
+      "max_seconds": 0.03047964899451472
+    },
+    {
+      "size_requested": 100000,
+      "case": "at_signs",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.005491959003848024,
+        0.005458163002913352,
+        0.005484895002155099
+      ],
+      "median_seconds": 0.005484895002155099,
+      "min_seconds": 0.005458163002913352,
+      "max_seconds": 0.005491959003848024
+    },
+    {
+      "size_requested": 100000,
+      "case": "at_signs",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.0001745589979691431,
+        0.0001631780032766983,
+        0.00016280900308629498
+      ],
+      "median_seconds": 0.0001631780032766983,
+      "min_seconds": 0.00016280900308629498,
+      "max_seconds": 0.0001745589979691431
+    },
+    {
+      "size_requested": 100000,
+      "case": "at_signs",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.01773496099485783,
+        0.01775230600469513,
+        0.01762488500389736
+      ],
+      "median_seconds": 0.01773496099485783,
+      "min_seconds": 0.01762488500389736,
+      "max_seconds": 0.01775230600469513
+    },
+    {
+      "size_requested": 100000,
+      "case": "at_signs",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.030684408004162833,
+        0.030837429003440775,
+        0.03082964299392188
+      ],
+      "median_seconds": 0.03082964299392188,
+      "min_seconds": 0.030684408004162833,
+      "max_seconds": 0.030837429003440775
+    },
+    {
+      "size_requested": 100000,
+      "case": "at_signs",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.02317810000386089,
+        0.023442320998583455,
+        0.02306868899904657
+      ],
+      "median_seconds": 0.02317810000386089,
+      "min_seconds": 0.02306868899904657,
+      "max_seconds": 0.023442320998583455
+    },
+    {
+      "size_requested": 100000,
+      "case": "a_at_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.0364187720042537,
+        0.036513627994281705,
+        0.03607039299822645
+      ],
+      "median_seconds": 0.0364187720042537,
+      "min_seconds": 0.03607039299822645,
+      "max_seconds": 0.036513627994281705
+    },
+    {
+      "size_requested": 100000,
+      "case": "a_at_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.00550130400370108,
+        0.005464078996737953,
+        0.005465037997055333
+      ],
+      "median_seconds": 0.005465037997055333,
+      "min_seconds": 0.005464078996737953,
+      "max_seconds": 0.00550130400370108
+    },
+    {
+      "size_requested": 100000,
+      "case": "a_at_repeat",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.00017634699906921014,
+        0.00016329299978679046,
+        0.0001638670000829734
+      ],
+      "median_seconds": 0.0001638670000829734,
+      "min_seconds": 0.00016329299978679046,
+      "max_seconds": 0.00017634699906921014
+    },
+    {
+      "size_requested": 100000,
+      "case": "a_at_repeat",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.042407649001688696,
+        0.04236561600555433,
+        0.04232916199543979
+      ],
+      "median_seconds": 0.04236561600555433,
+      "min_seconds": 0.04232916199543979,
+      "max_seconds": 0.042407649001688696
+    },
+    {
+      "size_requested": 100000,
+      "case": "a_at_repeat",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.03193209600431146,
+        0.03214435500558466,
+        0.03204107999772532
+      ],
+      "median_seconds": 0.03204107999772532,
+      "min_seconds": 0.03193209600431146,
+      "max_seconds": 0.03214435500558466
+    },
+    {
+      "size_requested": 100000,
+      "case": "a_at_repeat",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.04253248600434745,
+        0.042536621003819164,
+        0.04242534699733369
+      ],
+      "median_seconds": 0.04253248600434745,
+      "min_seconds": 0.04242534699733369,
+      "max_seconds": 0.042536621003819164
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_like_run",
+      "operation": "clean_text_all_removals",
+      "chars": 100001,
+      "samples_seconds": [
+        0.031582142000843305,
+        0.03136341699428158,
+        0.031587295001372695
+      ],
+      "median_seconds": 0.031582142000843305,
+      "min_seconds": 0.03136341699428158,
+      "max_seconds": 0.031587295001372695
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_like_run",
+      "operation": "clean_text_defaults",
+      "chars": 100001,
+      "samples_seconds": [
+        0.005492648000654299,
+        0.005457638006191701,
+        0.005463923000206705
+      ],
+      "median_seconds": 0.005463923000206705,
+      "min_seconds": 0.005457638006191701,
+      "max_seconds": 0.005492648000654299
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_like_run",
+      "operation": "normalize_arabic",
+      "chars": 100001,
+      "samples_seconds": [
+        0.00017453399777878076,
+        0.00016332599625457078,
+        0.00016693599900463596
+      ],
+      "median_seconds": 0.00016693599900463596,
+      "min_seconds": 0.00016332599625457078,
+      "max_seconds": 0.00017453399777878076
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_like_run",
+      "operation": "normalize_english",
+      "chars": 100001,
+      "samples_seconds": [
+        0.06601584799500415,
+        0.06597749899810879,
+        0.06578048300434602
+      ],
+      "median_seconds": 0.06597749899810879,
+      "min_seconds": 0.06578048300434602,
+      "max_seconds": 0.06601584799500415
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_like_run",
+      "operation": "tokenize",
+      "chars": 100001,
+      "samples_seconds": [
+        0.0008398740028496832,
+        0.000825777999125421,
+        0.0008498660026816651
+      ],
+      "median_seconds": 0.0008398740028496832,
+      "min_seconds": 0.000825777999125421,
+      "max_seconds": 0.0008498660026816651
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_like_run",
+      "operation": "analyze_text",
+      "chars": 100001,
+      "samples_seconds": [
+        0.011133500003779773,
+        0.01108405800187029,
+        0.011087242004578002
+      ],
+      "median_seconds": 0.011087242004578002,
+      "min_seconds": 0.01108405800187029,
+      "max_seconds": 0.011133500003779773
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_domain_run",
+      "operation": "clean_text_all_removals",
+      "chars": 100002,
+      "samples_seconds": [
+        0.008938537997892126,
+        0.008431362999544945,
+        0.006529963997309096
+      ],
+      "median_seconds": 0.008431362999544945,
+      "min_seconds": 0.006529963997309096,
+      "max_seconds": 0.008938537997892126
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_domain_run",
+      "operation": "clean_text_defaults",
+      "chars": 100002,
+      "samples_seconds": [
+        0.005494830998941325,
+        0.005506769004568923,
+        0.005483458000526298
+      ],
+      "median_seconds": 0.005494830998941325,
+      "min_seconds": 0.005483458000526298,
+      "max_seconds": 0.005506769004568923
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_domain_run",
+      "operation": "normalize_arabic",
+      "chars": 100002,
+      "samples_seconds": [
+        0.00017535399820189923,
+        0.00016396499995607883,
+        0.00016362899623345584
+      ],
+      "median_seconds": 0.00016396499995607883,
+      "min_seconds": 0.00016362899623345584,
+      "max_seconds": 0.00017535399820189923
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_domain_run",
+      "operation": "normalize_english",
+      "chars": 100002,
+      "samples_seconds": [
+        0.04227446799632162,
+        0.04214922900428064,
+        0.04214341199985938
+      ],
+      "median_seconds": 0.04214922900428064,
+      "min_seconds": 0.04214341199985938,
+      "max_seconds": 0.04227446799632162
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_domain_run",
+      "operation": "tokenize",
+      "chars": 100002,
+      "samples_seconds": [
+        0.031605149000824895,
+        0.03158806700230343,
+        0.03161950800131308
+      ],
+      "median_seconds": 0.031605149000824895,
+      "min_seconds": 0.03158806700230343,
+      "max_seconds": 0.03161950800131308
+    },
+    {
+      "size_requested": 100000,
+      "case": "email_domain_run",
+      "operation": "analyze_text",
+      "chars": 100002,
+      "samples_seconds": [
+        0.04661489200225333,
+        0.04665108400513418,
+        0.046693092001078185
+      ],
+      "median_seconds": 0.04665108400513418,
+      "min_seconds": 0.04661489200225333,
+      "max_seconds": 0.046693092001078185
+    },
+    {
+      "size_requested": 100000,
+      "case": "lt_run",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.04019183800119208,
+        0.04039089599973522,
+        0.040356731005886104
+      ],
+      "median_seconds": 0.040356731005886104,
+      "min_seconds": 0.04019183800119208,
+      "max_seconds": 0.04039089599973522
+    },
+    {
+      "size_requested": 100000,
+      "case": "lt_run",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.005509428003279027,
+        0.005493935997947119,
+        0.005478158003825229
+      ],
+      "median_seconds": 0.005493935997947119,
+      "min_seconds": 0.005478158003825229,
+      "max_seconds": 0.005509428003279027
+    },
+    {
+      "size_requested": 100000,
+      "case": "lt_run",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.00017409800057066604,
+        0.0001630870028748177,
+        0.00016276799578918144
+      ],
+      "median_seconds": 0.0001630870028748177,
+      "min_seconds": 0.00016276799578918144,
+      "max_seconds": 0.00017409800057066604
+    },
+    {
+      "size_requested": 100000,
+      "case": "lt_run",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.06682973600254627,
+        0.06669400400278391,
+        0.06682488799560815
+      ],
+      "median_seconds": 0.06682488799560815,
+      "min_seconds": 0.06669400400278391,
+      "max_seconds": 0.06682973600254627
+    },
+    {
+      "size_requested": 100000,
+      "case": "lt_run",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.030232886994781438,
+        0.030303711995657068,
+        0.030353080001077615
+      ],
+      "median_seconds": 0.030303711995657068,
+      "min_seconds": 0.030232886994781438,
+      "max_seconds": 0.030353080001077615
+    },
+    {
+      "size_requested": 100000,
+      "case": "lt_run",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.023865306000516284,
+        0.024011730994971003,
+        0.023953351999807637
+      ],
+      "median_seconds": 0.023953351999807637,
+      "min_seconds": 0.023865306000516284,
+      "max_seconds": 0.024011730994971003
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_open_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.03747325899894349,
+        0.03773219600407174,
+        0.03773731600085739
+      ],
+      "median_seconds": 0.03773219600407174,
+      "min_seconds": 0.03747325899894349,
+      "max_seconds": 0.03773731600085739
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_open_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.005490850999194663,
+        0.005475984005897772,
+        0.005489357994520105
+      ],
+      "median_seconds": 0.005489357994520105,
+      "min_seconds": 0.005475984005897772,
+      "max_seconds": 0.005490850999194663
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_open_repeat",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.0001753129981807433,
+        0.00016379300359403715,
+        0.0001671330028329976
+      ],
+      "median_seconds": 0.0001671330028329976,
+      "min_seconds": 0.00016379300359403715,
+      "max_seconds": 0.0001753129981807433
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_open_repeat",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.10249398199812276,
+        0.10195872199983569,
+        0.10199860600550892
+      ],
+      "median_seconds": 0.10199860600550892,
+      "min_seconds": 0.10195872199983569,
+      "max_seconds": 0.10249398199812276
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_open_repeat",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.031441011000424623,
+        0.03142565100279171,
+        0.03140792899648659
+      ],
+      "median_seconds": 0.03142565100279171,
+      "min_seconds": 0.03140792899648659,
+      "max_seconds": 0.031441011000424623
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_open_repeat",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.04228318999957992,
+        0.04211369399854448,
+        0.04211500700330362
+      ],
+      "median_seconds": 0.04211500700330362,
+      "min_seconds": 0.04211369399854448,
+      "max_seconds": 0.04228318999957992
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_no_close",
+      "operation": "clean_text_all_removals",
+      "chars": 100003,
+      "samples_seconds": [
+        0.03236582100362284,
+        0.03237525599979563,
+        0.03236225900036516
+      ],
+      "median_seconds": 0.03236582100362284,
+      "min_seconds": 0.03236225900036516,
+      "max_seconds": 0.03237525599979563
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_no_close",
+      "operation": "clean_text_defaults",
+      "chars": 100003,
+      "samples_seconds": [
+        0.005489670002134517,
+        0.005474876998050604,
+        0.0054769850030425005
+      ],
+      "median_seconds": 0.0054769850030425005,
+      "min_seconds": 0.005474876998050604,
+      "max_seconds": 0.005489670002134517
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_no_close",
+      "operation": "normalize_arabic",
+      "chars": 100003,
+      "samples_seconds": [
+        0.000177906003955286,
+        0.00016415400023106486,
+        0.00016323599993484095
+      ],
+      "median_seconds": 0.00016415400023106486,
+      "min_seconds": 0.00016323599993484095,
+      "max_seconds": 0.000177906003955286
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_no_close",
+      "operation": "normalize_english",
+      "chars": 100003,
+      "samples_seconds": [
+        0.06625888399867108,
+        0.06625342000188539,
+        0.06615300099656451
+      ],
+      "median_seconds": 0.06625342000188539,
+      "min_seconds": 0.06615300099656451,
+      "max_seconds": 0.06625888399867108
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_no_close",
+      "operation": "tokenize",
+      "chars": 100003,
+      "samples_seconds": [
+        0.0008286410011351109,
+        0.0008118699988699518,
+        0.0008099580009002239
+      ],
+      "median_seconds": 0.0008118699988699518,
+      "min_seconds": 0.0008099580009002239,
+      "max_seconds": 0.0008286410011351109
+    },
+    {
+      "size_requested": 100000,
+      "case": "tag_no_close",
+      "operation": "analyze_text",
+      "chars": 100003,
+      "samples_seconds": [
+        0.01098526299756486,
+        0.010969839000608772,
+        0.010955339996144176
+      ],
+      "median_seconds": 0.010969839000608772,
+      "min_seconds": 0.010955339996144176,
+      "max_seconds": 0.01098526299756486
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_open_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.03175125299458159,
+        0.03177612899889937,
+        0.03215174000069965
+      ],
+      "median_seconds": 0.03177612899889937,
+      "min_seconds": 0.03175125299458159,
+      "max_seconds": 0.03215174000069965
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_open_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.005472316006489564,
+        0.005513972995686345,
+        0.005459460000565741
+      ],
+      "median_seconds": 0.005472316006489564,
+      "min_seconds": 0.005459460000565741,
+      "max_seconds": 0.005513972995686345
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_open_repeat",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.00018256700423080474,
+        0.00016394099657190964,
+        0.0001700450011412613
+      ],
+      "median_seconds": 0.0001700450011412613,
+      "min_seconds": 0.00016394099657190964,
+      "max_seconds": 0.00018256700423080474
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_open_repeat",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.030416551999223884,
+        0.030518227998982184,
+        0.03049641099642031
+      ],
+      "median_seconds": 0.03049641099642031,
+      "min_seconds": 0.030416551999223884,
+      "max_seconds": 0.030518227998982184
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_open_repeat",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.030060617995331995,
+        0.030084222998993937,
+        0.03006658399681328
+      ],
+      "median_seconds": 0.03006658399681328,
+      "min_seconds": 0.030060617995331995,
+      "max_seconds": 0.030084222998993937
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_open_repeat",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.02551075700466754,
+        0.02545664599892916,
+        0.02560170800279593
+      ],
+      "median_seconds": 0.02551075700466754,
+      "min_seconds": 0.02545664599892916,
+      "max_seconds": 0.02560170800279593
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_unterminated",
+      "operation": "clean_text_all_removals",
+      "chars": 100004,
+      "samples_seconds": [
+        0.031374714999401476,
+        0.03137195100134704,
+        0.0311568030010676
+      ],
+      "median_seconds": 0.03137195100134704,
+      "min_seconds": 0.0311568030010676,
+      "max_seconds": 0.031374714999401476
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_unterminated",
+      "operation": "clean_text_defaults",
+      "chars": 100004,
+      "samples_seconds": [
+        0.005471643999044318,
+        0.0054854199988767505,
+        0.0054734069999540225
+      ],
+      "median_seconds": 0.0054734069999540225,
+      "min_seconds": 0.005471643999044318,
+      "max_seconds": 0.0054854199988767505
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_unterminated",
+      "operation": "normalize_arabic",
+      "chars": 100004,
+      "samples_seconds": [
+        0.00017370500427205116,
+        0.00016821600002003834,
+        0.00016361299640266225
+      ],
+      "median_seconds": 0.00016821600002003834,
+      "min_seconds": 0.00016361299640266225,
+      "max_seconds": 0.00017370500427205116
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_unterminated",
+      "operation": "normalize_english",
+      "chars": 100004,
+      "samples_seconds": [
+        0.06575979899935191,
+        0.06589650000387337,
+        0.06565937999403104
+      ],
+      "median_seconds": 0.06575979899935191,
+      "min_seconds": 0.06565937999403104,
+      "max_seconds": 0.06589650000387337
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_unterminated",
+      "operation": "tokenize",
+      "chars": 100004,
+      "samples_seconds": [
+        0.0008384620014112443,
+        0.0008249079983215779,
+        0.0008219289957196452
+      ],
+      "median_seconds": 0.0008249079983215779,
+      "min_seconds": 0.0008219289957196452,
+      "max_seconds": 0.0008384620014112443
+    },
+    {
+      "size_requested": 100000,
+      "case": "comment_unterminated",
+      "operation": "analyze_text",
+      "chars": 100004,
+      "samples_seconds": [
+        0.011064227001043037,
+        0.01096416100335773,
+        0.010955512996588368
+      ],
+      "median_seconds": 0.01096416100335773,
+      "min_seconds": 0.010955512996588368,
+      "max_seconds": 0.011064227001043037
+    },
+    {
+      "size_requested": 100000,
+      "case": "digits_run",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.007497963997593615,
+        0.007519459999457467,
+        0.0077774780002073385
+      ],
+      "median_seconds": 0.007519459999457467,
+      "min_seconds": 0.007497963997593615,
+      "max_seconds": 0.0077774780002073385
+    },
+    {
+      "size_requested": 100000,
+      "case": "digits_run",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.005613054003333673,
+        0.005747195005824324,
+        0.0054746309979236685
+      ],
+      "median_seconds": 0.005613054003333673,
+      "min_seconds": 0.0054746309979236685,
+      "max_seconds": 0.005747195005824324
+    },
+    {
+      "size_requested": 100000,
+      "case": "digits_run",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.00017358100012643263,
+        0.00016727999900467694,
+        0.00016309599595842883
+      ],
+      "median_seconds": 0.00016727999900467694,
+      "min_seconds": 0.00016309599595842883,
+      "max_seconds": 0.00017358100012643263
+    },
+    {
+      "size_requested": 100000,
+      "case": "digits_run",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.0655097319977358,
+        0.06566993999877013,
+        0.06559353700140491
+      ],
+      "median_seconds": 0.06559353700140491,
+      "min_seconds": 0.0655097319977358,
+      "max_seconds": 0.06566993999877013
+    },
+    {
+      "size_requested": 100000,
+      "case": "digits_run",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.005841485995915718,
+        0.005782230000477284,
+        0.00573281200195197
+      ],
+      "median_seconds": 0.005782230000477284,
+      "min_seconds": 0.00573281200195197,
+      "max_seconds": 0.005841485995915718
+    },
+    {
+      "size_requested": 100000,
+      "case": "digits_run",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.01596224500099197,
+        0.015909405999991577,
+        0.01596848100598436
+      ],
+      "median_seconds": 0.01596224500099197,
+      "min_seconds": 0.015909405999991577,
+      "max_seconds": 0.01596848100598436
+    },
+    {
+      "size_requested": 100000,
+      "case": "digit_dot_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.009916638999129646,
+        0.009950722000212409,
+        0.00996765599848004
+      ],
+      "median_seconds": 0.009950722000212409,
+      "min_seconds": 0.009916638999129646,
+      "max_seconds": 0.00996765599848004
+    },
+    {
+      "size_requested": 100000,
+      "case": "digit_dot_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.005471217002195772,
+        0.005490818999533076,
+        0.005462798995722551
+      ],
+      "median_seconds": 0.005471217002195772,
+      "min_seconds": 0.005462798995722551,
+      "max_seconds": 0.005490818999533076
+    },
+    {
+      "size_requested": 100000,
+      "case": "digit_dot_repeat",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.00017551900236867368,
+        0.00016352999955415726,
+        0.00016722299915272743
+      ],
+      "median_seconds": 0.00016722299915272743,
+      "min_seconds": 0.00016352999955415726,
+      "max_seconds": 0.00017551900236867368
+    },
+    {
+      "size_requested": 100000,
+      "case": "digit_dot_repeat",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.042986911998013966,
+        0.04297604900057195,
+        0.04272406900417991
+      ],
+      "median_seconds": 0.04297604900057195,
+      "min_seconds": 0.04272406900417991,
+      "max_seconds": 0.042986911998013966
+    },
+    {
+      "size_requested": 100000,
+      "case": "digit_dot_repeat",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.0023307360024773516,
+        0.002286716000526212,
+        0.002277257000969257
+      ],
+      "median_seconds": 0.002286716000526212,
+      "min_seconds": 0.002277257000969257,
+      "max_seconds": 0.0023307360024773516
+    },
+    {
+      "size_requested": 100000,
+      "case": "digit_dot_repeat",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.01577144100156147,
+        0.015534329002548475,
+        0.01565429999754997
+      ],
+      "median_seconds": 0.01565429999754997,
+      "min_seconds": 0.015534329002548475,
+      "max_seconds": 0.01577144100156147
+    },
+    {
+      "size_requested": 100000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "clean_text_all_removals",
+      "chars": 99999,
+      "samples_seconds": [
+        0.030283428997790907,
+        0.030449069003225304,
+        0.030446050004684366
+      ],
+      "median_seconds": 0.030446050004684366,
+      "min_seconds": 0.030283428997790907,
+      "max_seconds": 0.030449069003225304
+    },
+    {
+      "size_requested": 100000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "clean_text_defaults",
+      "chars": 99999,
+      "samples_seconds": [
+        0.005483761997311376,
+        0.005460649997985456,
+        0.005469436997373123
+      ],
+      "median_seconds": 0.005469436997373123,
+      "min_seconds": 0.005460649997985456,
+      "max_seconds": 0.005483761997311376
+    },
+    {
+      "size_requested": 100000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "normalize_arabic",
+      "chars": 99999,
+      "samples_seconds": [
+        0.00017411599401384592,
+        0.00016330100334016606,
+        0.00016311200306518003
+      ],
+      "median_seconds": 0.00016330100334016606,
+      "min_seconds": 0.00016311200306518003,
+      "max_seconds": 0.00017411599401384592
+    },
+    {
+      "size_requested": 100000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "normalize_english",
+      "chars": 99999,
+      "samples_seconds": [
+        0.03427181600272888,
+        0.034377921001578216,
+        0.03400203199998941
+      ],
+      "median_seconds": 0.03427181600272888,
+      "min_seconds": 0.03400203199998941,
+      "max_seconds": 0.034377921001578216
+    },
+    {
+      "size_requested": 100000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "tokenize",
+      "chars": 99999,
+      "samples_seconds": [
+        0.031337316999270115,
+        0.03131462400051532,
+        0.03130424399569165
+      ],
+      "median_seconds": 0.03131462400051532,
+      "min_seconds": 0.03130424399569165,
+      "max_seconds": 0.031337316999270115
+    },
+    {
+      "size_requested": 100000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "analyze_text",
+      "chars": 99999,
+      "samples_seconds": [
+        0.033911712998815347,
+        0.033840461997897364,
+        0.033783003003918566
+      ],
+      "median_seconds": 0.033840461997897364,
+      "min_seconds": 0.033783003003918566,
+      "max_seconds": 0.033911712998815347
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_marks",
+      "operation": "clean_text_all_removals",
+      "chars": 100001,
+      "samples_seconds": [
+        0.058079254005861,
+        0.05801608399633551,
+        0.05773538799985545
+      ],
+      "median_seconds": 0.05801608399633551,
+      "min_seconds": 0.05773538799985545,
+      "max_seconds": 0.058079254005861
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_marks",
+      "operation": "clean_text_defaults",
+      "chars": 100001,
+      "samples_seconds": [
+        0.02152641499560559,
+        0.021457748996908776,
+        0.02143508700100938
+      ],
+      "median_seconds": 0.021457748996908776,
+      "min_seconds": 0.02143508700100938,
+      "max_seconds": 0.02152641499560559
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_marks",
+      "operation": "normalize_arabic",
+      "chars": 100001,
+      "samples_seconds": [
+        0.0165760340023553,
+        0.01656439100042917,
+        0.016551353000977542
+      ],
+      "median_seconds": 0.01656439100042917,
+      "min_seconds": 0.016551353000977542,
+      "max_seconds": 0.0165760340023553
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_marks",
+      "operation": "normalize_english",
+      "chars": 100001,
+      "samples_seconds": [
+        0.08625799100263976,
+        0.0859493649986689,
+        0.08692115599842509
+      ],
+      "median_seconds": 0.08625799100263976,
+      "min_seconds": 0.0859493649986689,
+      "max_seconds": 0.08692115599842509
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_marks",
+      "operation": "tokenize",
+      "chars": 100001,
+      "samples_seconds": [
+        0.0006254649997572415,
+        0.0006097360019339249,
+        0.0006037450002622791
+      ],
+      "median_seconds": 0.0006097360019339249,
+      "min_seconds": 0.0006037450002622791,
+      "max_seconds": 0.0006254649997572415
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_marks",
+      "operation": "analyze_text",
+      "chars": 100001,
+      "samples_seconds": [
+        0.04606800599867711,
+        0.04641004199947929,
+        0.046086884998658206
+      ],
+      "median_seconds": 0.046086884998658206,
+      "min_seconds": 0.04606800599867711,
+      "max_seconds": 0.04641004199947929
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_tatweel_marks",
+      "operation": "clean_text_all_removals",
+      "chars": 99999,
+      "samples_seconds": [
+        0.055534765000629704,
+        0.0555991399960476,
+        0.05565723000472644
+      ],
+      "median_seconds": 0.0555991399960476,
+      "min_seconds": 0.055534765000629704,
+      "max_seconds": 0.05565723000472644
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_tatweel_marks",
+      "operation": "clean_text_defaults",
+      "chars": 99999,
+      "samples_seconds": [
+        0.02191448799567297,
+        0.02191009799571475,
+        0.02190030199562898
+      ],
+      "median_seconds": 0.02191009799571475,
+      "min_seconds": 0.02190030199562898,
+      "max_seconds": 0.02191448799567297
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_tatweel_marks",
+      "operation": "normalize_arabic",
+      "chars": 99999,
+      "samples_seconds": [
+        0.02419738200114807,
+        0.02415062199725071,
+        0.024145609000697732
+      ],
+      "median_seconds": 0.02415062199725071,
+      "min_seconds": 0.024145609000697732,
+      "max_seconds": 0.02419738200114807
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_tatweel_marks",
+      "operation": "normalize_english",
+      "chars": 99999,
+      "samples_seconds": [
+        0.08025488600105746,
+        0.09599583000090206,
+        0.08042283900431357
+      ],
+      "median_seconds": 0.08042283900431357,
+      "min_seconds": 0.08025488600105746,
+      "max_seconds": 0.09599583000090206
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_tatweel_marks",
+      "operation": "tokenize",
+      "chars": 99999,
+      "samples_seconds": [
+        0.0010793570036184974,
+        0.0009088769947993569,
+        0.000905159002286382
+      ],
+      "median_seconds": 0.0009088769947993569,
+      "min_seconds": 0.000905159002286382,
+      "max_seconds": 0.0010793570036184974
+    },
+    {
+      "size_requested": 100000,
+      "case": "alef_tatweel_marks",
+      "operation": "analyze_text",
+      "chars": 99999,
+      "samples_seconds": [
+        0.047680128998763394,
+        0.04748426200239919,
+        0.04753975100175012
+      ],
+      "median_seconds": 0.04753975100175012,
+      "min_seconds": 0.04748426200239919,
+      "max_seconds": 0.047680128998763394
+    },
+    {
+      "size_requested": 100000,
+      "case": "newlines",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.04850608600099804,
+        0.04874239400669467,
+        0.048665556001651566
+      ],
+      "median_seconds": 0.048665556001651566,
+      "min_seconds": 0.04850608600099804,
+      "max_seconds": 0.04874239400669467
+    },
+    {
+      "size_requested": 100000,
+      "case": "newlines",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.01821386200026609,
+        0.01824947899876861,
+        0.01819243899808498
+      ],
+      "median_seconds": 0.01821386200026609,
+      "min_seconds": 0.01819243899808498,
+      "max_seconds": 0.01824947899876861
+    },
+    {
+      "size_requested": 100000,
+      "case": "newlines",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.0002278809988638386,
+        0.0001701520013739355,
+        0.00016325199976563454
+      ],
+      "median_seconds": 0.0001701520013739355,
+      "min_seconds": 0.00016325199976563454,
+      "max_seconds": 0.0002278809988638386
+    },
+    {
+      "size_requested": 100000,
+      "case": "newlines",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.06517995399917709,
+        0.06509003700193716,
+        0.06520081100461539
+      ],
+      "median_seconds": 0.06517995399917709,
+      "min_seconds": 0.06509003700193716,
+      "max_seconds": 0.06520081100461539
+    },
+    {
+      "size_requested": 100000,
+      "case": "newlines",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.007347158003540244,
+        0.007341604003158864,
+        0.007327334998990409
+      ],
+      "median_seconds": 0.007341604003158864,
+      "min_seconds": 0.007327334998990409,
+      "max_seconds": 0.007347158003540244
+    },
+    {
+      "size_requested": 100000,
+      "case": "newlines",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.02068676300405059,
+        0.020298098999774083,
+        0.02022105600190116
+      ],
+      "median_seconds": 0.020298098999774083,
+      "min_seconds": 0.02022105600190116,
+      "max_seconds": 0.02068676300405059
+    },
+    {
+      "size_requested": 100000,
+      "case": "spaces_newlines",
+      "operation": "clean_text_all_removals",
+      "chars": 100000,
+      "samples_seconds": [
+        0.0505517929996131,
+        0.049885782005731016,
+        0.04988633099856088
+      ],
+      "median_seconds": 0.04988633099856088,
+      "min_seconds": 0.049885782005731016,
+      "max_seconds": 0.0505517929996131
+    },
+    {
+      "size_requested": 100000,
+      "case": "spaces_newlines",
+      "operation": "clean_text_defaults",
+      "chars": 100000,
+      "samples_seconds": [
+        0.019680823003000114,
+        0.019745034995139576,
+        0.019731324005988427
+      ],
+      "median_seconds": 0.019731324005988427,
+      "min_seconds": 0.019680823003000114,
+      "max_seconds": 0.019745034995139576
+    },
+    {
+      "size_requested": 100000,
+      "case": "spaces_newlines",
+      "operation": "normalize_arabic",
+      "chars": 100000,
+      "samples_seconds": [
+        0.000184780998097267,
+        0.00016346500342478976,
+        0.00016853600391186774
+      ],
+      "median_seconds": 0.00016853600391186774,
+      "min_seconds": 0.00016346500342478976,
+      "max_seconds": 0.000184780998097267
+    },
+    {
+      "size_requested": 100000,
+      "case": "spaces_newlines",
+      "operation": "normalize_english",
+      "chars": 100000,
+      "samples_seconds": [
+        0.06269207099830965,
+        0.0635364319969085,
+        0.06263462900096783
+      ],
+      "median_seconds": 0.06269207099830965,
+      "min_seconds": 0.06263462900096783,
+      "max_seconds": 0.0635364319969085
+    },
+    {
+      "size_requested": 100000,
+      "case": "spaces_newlines",
+      "operation": "tokenize",
+      "chars": 100000,
+      "samples_seconds": [
+        0.007344475001445971,
+        0.007321140998101328,
+        0.00734117699903436
+      ],
+      "median_seconds": 0.00734117699903436,
+      "min_seconds": 0.007321140998101328,
+      "max_seconds": 0.007344475001445971
+    },
+    {
+      "size_requested": 100000,
+      "case": "spaces_newlines",
+      "operation": "analyze_text",
+      "chars": 100000,
+      "samples_seconds": [
+        0.013931994995800778,
+        0.013853687996743247,
+        0.013844999004504643
+      ],
+      "median_seconds": 0.013853687996743247,
+      "min_seconds": 0.013844999004504643,
+      "max_seconds": 0.013931994995800778
+    },
+    {
+      "size_requested": 100000,
+      "case": "mixed_junk",
+      "operation": "clean_text_all_removals",
+      "chars": 108000,
+      "samples_seconds": [
+        0.04549599700112594,
+        0.04552102099842159,
+        0.045422743998642545
+      ],
+      "median_seconds": 0.04549599700112594,
+      "min_seconds": 0.045422743998642545,
+      "max_seconds": 0.04552102099842159
+    },
+    {
+      "size_requested": 100000,
+      "case": "mixed_junk",
+      "operation": "clean_text_defaults",
+      "chars": 108000,
+      "samples_seconds": [
+        0.028191634999529924,
+        0.028205476002767682,
+        0.028088614999433048
+      ],
+      "median_seconds": 0.028191634999529924,
+      "min_seconds": 0.028088614999433048,
+      "max_seconds": 0.028205476002767682
+    },
+    {
+      "size_requested": 100000,
+      "case": "mixed_junk",
+      "operation": "normalize_arabic",
+      "chars": 108000,
+      "samples_seconds": [
+        0.017287114998907782,
+        0.017316235003818292,
+        0.01743852700019488
+      ],
+      "median_seconds": 0.017316235003818292,
+      "min_seconds": 0.017287114998907782,
+      "max_seconds": 0.01743852700019488
+    },
+    {
+      "size_requested": 100000,
+      "case": "mixed_junk",
+      "operation": "normalize_english",
+      "chars": 108000,
+      "samples_seconds": [
+        0.07915788899845211,
+        0.0792690969974501,
+        0.07939138199435547
+      ],
+      "median_seconds": 0.0792690969974501,
+      "min_seconds": 0.07915788899845211,
+      "max_seconds": 0.07939138199435547
+    },
+    {
+      "size_requested": 100000,
+      "case": "mixed_junk",
+      "operation": "tokenize",
+      "chars": 108000,
+      "samples_seconds": [
+        0.021633652002492454,
+        0.021595705002255272,
+        0.021610907999274787
+      ],
+      "median_seconds": 0.021610907999274787,
+      "min_seconds": 0.021595705002255272,
+      "max_seconds": 0.021633652002492454
+    },
+    {
+      "size_requested": 100000,
+      "case": "mixed_junk",
+      "operation": "analyze_text",
+      "chars": 108000,
+      "samples_seconds": [
+        0.06368827200640226,
+        0.06364240599941695,
+        0.0636019480007235
+      ],
+      "median_seconds": 0.06364240599941695,
+      "min_seconds": 0.0636019480007235,
+      "max_seconds": 0.06368827200640226
+    },
+    {
+      "size_requested": 200000,
+      "case": "plain_run",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.06224165799358161,
+        0.06233160699775908,
+        0.06230109299940523
+      ],
+      "median_seconds": 0.06230109299940523,
+      "min_seconds": 0.06224165799358161,
+      "max_seconds": 0.06233160699775908
+    },
+    {
+      "size_requested": 200000,
+      "case": "plain_run",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.01099008800520096,
+        0.010945731999527197,
+        0.010935336998954881
+      ],
+      "median_seconds": 0.010945731999527197,
+      "min_seconds": 0.010935336998954881,
+      "max_seconds": 0.01099008800520096
+    },
+    {
+      "size_requested": 200000,
+      "case": "plain_run",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.00033597199944779277,
+        0.00032750499667599797,
+        0.0003235420008422807
+      ],
+      "median_seconds": 0.00032750499667599797,
+      "min_seconds": 0.0003235420008422807,
+      "max_seconds": 0.00033597199944779277
+    },
+    {
+      "size_requested": 200000,
+      "case": "plain_run",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.13373640200006776,
+        0.13436412299779477,
+        0.13294809700164478
+      ],
+      "median_seconds": 0.13373640200006776,
+      "min_seconds": 0.13294809700164478,
+      "max_seconds": 0.13436412299779477
+    },
+    {
+      "size_requested": 200000,
+      "case": "plain_run",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.0016467959940200672,
+        0.0016492490030941553,
+        0.0016199739984585904
+      ],
+      "median_seconds": 0.0016467959940200672,
+      "min_seconds": 0.0016199739984585904,
+      "max_seconds": 0.0016492490030941553
+    },
+    {
+      "size_requested": 200000,
+      "case": "plain_run",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.021123465994605795,
+        0.02154074900317937,
+        0.021898726001381874
+      ],
+      "median_seconds": 0.02154074900317937,
+      "min_seconds": 0.021123465994605795,
+      "max_seconds": 0.021898726001381874
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_then_letter",
+      "operation": "clean_text_all_removals",
+      "chars": 200002,
+      "samples_seconds": [
+        0.05269774000043981,
+        0.0524405999967712,
+        0.05226518899871735
+      ],
+      "median_seconds": 0.0524405999967712,
+      "min_seconds": 0.05226518899871735,
+      "max_seconds": 0.05269774000043981
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_then_letter",
+      "operation": "clean_text_defaults",
+      "chars": 200002,
+      "samples_seconds": [
+        0.010939537998638116,
+        0.010972791998938192,
+        0.010942262000753544
+      ],
+      "median_seconds": 0.010942262000753544,
+      "min_seconds": 0.010939537998638116,
+      "max_seconds": 0.010972791998938192
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_then_letter",
+      "operation": "normalize_arabic",
+      "chars": 200002,
+      "samples_seconds": [
+        0.000336457000230439,
+        0.00032499400549568236,
+        0.00032857199403224513
+      ],
+      "median_seconds": 0.00032857199403224513,
+      "min_seconds": 0.00032499400549568236,
+      "max_seconds": 0.000336457000230439
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_then_letter",
+      "operation": "normalize_english",
+      "chars": 200002,
+      "samples_seconds": [
+        0.0350983640018967,
+        0.035462685002130456,
+        0.03509397499874467
+      ],
+      "median_seconds": 0.0350983640018967,
+      "min_seconds": 0.03509397499874467,
+      "max_seconds": 0.035462685002130456
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_then_letter",
+      "operation": "tokenize",
+      "chars": 200002,
+      "samples_seconds": [
+        0.059463115998369176,
+        0.059447970998007804,
+        0.059510885999770835
+      ],
+      "median_seconds": 0.059463115998369176,
+      "min_seconds": 0.059447970998007804,
+      "max_seconds": 0.059510885999770835
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_then_letter",
+      "operation": "analyze_text",
+      "chars": 200002,
+      "samples_seconds": [
+        0.03970422499696724,
+        0.039560516001074575,
+        0.03957561299466761
+      ],
+      "median_seconds": 0.03957561299466761,
+      "min_seconds": 0.039560516001074575,
+      "max_seconds": 0.03970422499696724
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_pairs",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.06014909200166585,
+        0.059659811995516066,
+        0.06015646799642127
+      ],
+      "median_seconds": 0.06014909200166585,
+      "min_seconds": 0.059659811995516066,
+      "max_seconds": 0.06015646799642127
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_pairs",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.010957522994431201,
+        0.010964629000227433,
+        0.010967548994813114
+      ],
+      "median_seconds": 0.010964629000227433,
+      "min_seconds": 0.010957522994431201,
+      "max_seconds": 0.010967548994813114
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_pairs",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.0003374410007381812,
+        0.0003251829984947108,
+        0.0003270289962529205
+      ],
+      "median_seconds": 0.0003270289962529205,
+      "min_seconds": 0.0003251829984947108,
+      "max_seconds": 0.0003374410007381812
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_pairs",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.08480879200214986,
+        0.08507321000070078,
+        0.08476291799888713
+      ],
+      "median_seconds": 0.08480879200214986,
+      "min_seconds": 0.08476291799888713,
+      "max_seconds": 0.08507321000070078
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_pairs",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.06184542000119109,
+        0.06197501600399846,
+        0.06187773199781077
+      ],
+      "median_seconds": 0.06187773199781077,
+      "min_seconds": 0.06184542000119109,
+      "max_seconds": 0.06197501600399846
+    },
+    {
+      "size_requested": 200000,
+      "case": "dots_pairs",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.0907240800006548,
+        0.08993049799755681,
+        0.08994183699542191
+      ],
+      "median_seconds": 0.08994183699542191,
+      "min_seconds": 0.08993049799755681,
+      "max_seconds": 0.0907240800006548
+    },
+    {
+      "size_requested": 200000,
+      "case": "closers_after_dot",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.05739308200281812,
+        0.05735699700016994,
+        0.05735117999574868
+      ],
+      "median_seconds": 0.05735699700016994,
+      "min_seconds": 0.05735117999574868,
+      "max_seconds": 0.05739308200281812
+    },
+    {
+      "size_requested": 200000,
+      "case": "closers_after_dot",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.01095531500322977,
+        0.01093781400413718,
+        0.010972948002745397
+      ],
+      "median_seconds": 0.01095531500322977,
+      "min_seconds": 0.01093781400413718,
+      "max_seconds": 0.010972948002745397
+    },
+    {
+      "size_requested": 200000,
+      "case": "closers_after_dot",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.0003358980029588565,
+        0.00032402599754277617,
+        0.0003270379966124892
+      ],
+      "median_seconds": 0.0003270379966124892,
+      "min_seconds": 0.00032402599754277617,
+      "max_seconds": 0.0003358980029588565
+    },
+    {
+      "size_requested": 200000,
+      "case": "closers_after_dot",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.035358654997253325,
+        0.03549895800097147,
+        0.03534234400285641
+      ],
+      "median_seconds": 0.035358654997253325,
+      "min_seconds": 0.03534234400285641,
+      "max_seconds": 0.03549895800097147
+    },
+    {
+      "size_requested": 200000,
+      "case": "closers_after_dot",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.05968736400245689,
+        0.059588864001852926,
+        0.059597594998194836
+      ],
+      "median_seconds": 0.059597594998194836,
+      "min_seconds": 0.059588864001852926,
+      "max_seconds": 0.05968736400245689
+    },
+    {
+      "size_requested": 200000,
+      "case": "closers_after_dot",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.05779742500453722,
+        0.05767450099665439,
+        0.05742216799990274
+      ],
+      "median_seconds": 0.05767450099665439,
+      "min_seconds": 0.05742216799990274,
+      "max_seconds": 0.05779742500453722
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 199997,
+      "samples_seconds": [
+        0.0027672919968608767,
+        0.0027340460001141764,
+        0.0027271369981463067
+      ],
+      "median_seconds": 0.0027340460001141764,
+      "min_seconds": 0.0027271369981463067,
+      "max_seconds": 0.0027672919968608767
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 199997,
+      "samples_seconds": [
+        0.010950006995699368,
+        0.010922159999608994,
+        0.010946084999886807
+      ],
+      "median_seconds": 0.010946084999886807,
+      "min_seconds": 0.010922159999608994,
+      "max_seconds": 0.010950006995699368
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_repeat",
+      "operation": "normalize_arabic",
+      "chars": 199997,
+      "samples_seconds": [
+        0.00033568600338185206,
+        0.0003252809983678162,
+        0.0003290800013928674
+      ],
+      "median_seconds": 0.0003290800013928674,
+      "min_seconds": 0.0003252809983678162,
+      "max_seconds": 0.00033568600338185206
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_repeat",
+      "operation": "normalize_english",
+      "chars": 199997,
+      "samples_seconds": [
+        0.09177625399752287,
+        0.09198432999983197,
+        0.09203480599535396
+      ],
+      "median_seconds": 0.09198432999983197,
+      "min_seconds": 0.09177625399752287,
+      "max_seconds": 0.09203480599535396
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_repeat",
+      "operation": "tokenize",
+      "chars": 199997,
+      "samples_seconds": [
+        0.03657294099684805,
+        0.03638290800154209,
+        0.036328264002804644
+      ],
+      "median_seconds": 0.03638290800154209,
+      "min_seconds": 0.036328264002804644,
+      "max_seconds": 0.03657294099684805
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_repeat",
+      "operation": "analyze_text",
+      "chars": 199997,
+      "samples_seconds": [
+        0.04366474699781975,
+        0.04328758599876892,
+        0.04329950099781854
+      ],
+      "median_seconds": 0.04329950099781854,
+      "min_seconds": 0.04328758599876892,
+      "max_seconds": 0.04366474699781975
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_then_punct",
+      "operation": "clean_text_all_removals",
+      "chars": 200007,
+      "samples_seconds": [
+        0.04954396699758945,
+        0.04954514899873175,
+        0.049593344003369566
+      ],
+      "median_seconds": 0.04954514899873175,
+      "min_seconds": 0.04954396699758945,
+      "max_seconds": 0.049593344003369566
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_then_punct",
+      "operation": "clean_text_defaults",
+      "chars": 200007,
+      "samples_seconds": [
+        0.010958138002024498,
+        0.010951476004265714,
+        0.01093326100090053
+      ],
+      "median_seconds": 0.010951476004265714,
+      "min_seconds": 0.01093326100090053,
+      "max_seconds": 0.010958138002024498
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_then_punct",
+      "operation": "normalize_arabic",
+      "chars": 200007,
+      "samples_seconds": [
+        0.0003367429962963797,
+        0.00032565899891778827,
+        0.0003278740041423589
+      ],
+      "median_seconds": 0.0003278740041423589,
+      "min_seconds": 0.00032565899891778827,
+      "max_seconds": 0.0003367429962963797
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_then_punct",
+      "operation": "normalize_english",
+      "chars": 200007,
+      "samples_seconds": [
+        0.03552363000198966,
+        0.03564733499661088,
+        0.03563568400568329
+      ],
+      "median_seconds": 0.03563568400568329,
+      "min_seconds": 0.03552363000198966,
+      "max_seconds": 0.03564733499661088
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_then_punct",
+      "operation": "tokenize",
+      "chars": 200007,
+      "samples_seconds": [
+        0.059597767001832835,
+        0.05958504100271966,
+        0.059656275996530894
+      ],
+      "median_seconds": 0.059597767001832835,
+      "min_seconds": 0.05958504100271966,
+      "max_seconds": 0.059656275996530894
+    },
+    {
+      "size_requested": 200000,
+      "case": "scheme_then_punct",
+      "operation": "analyze_text",
+      "chars": 200007,
+      "samples_seconds": [
+        0.02346207099617459,
+        0.023757067996484693,
+        0.02362613400327973
+      ],
+      "median_seconds": 0.02362613400327973,
+      "min_seconds": 0.02346207099617459,
+      "max_seconds": 0.023757067996484693
+    },
+    {
+      "size_requested": 200000,
+      "case": "www_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.002759956994850654,
+        0.002747247999650426,
+        0.002732462002313696
+      ],
+      "median_seconds": 0.002747247999650426,
+      "min_seconds": 0.002732462002313696,
+      "max_seconds": 0.002759956994850654
+    },
+    {
+      "size_requested": 200000,
+      "case": "www_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.010986772998876404,
+        0.010926164002739824,
+        0.010922405999735929
+      ],
+      "median_seconds": 0.010926164002739824,
+      "min_seconds": 0.010922405999735929,
+      "max_seconds": 0.010986772998876404
+    },
+    {
+      "size_requested": 200000,
+      "case": "www_repeat",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.0003382779977982864,
+        0.0003245020052418113,
+        0.00032297600409947336
+      ],
+      "median_seconds": 0.0003245020052418113,
+      "min_seconds": 0.00032297600409947336,
+      "max_seconds": 0.0003382779977982864
+    },
+    {
+      "size_requested": 200000,
+      "case": "www_repeat",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.10770774700358743,
+        0.1076530130012543,
+        0.10795863500243286
+      ],
+      "median_seconds": 0.10770774700358743,
+      "min_seconds": 0.1076530130012543,
+      "max_seconds": 0.10795863500243286
+    },
+    {
+      "size_requested": 200000,
+      "case": "www_repeat",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.033700700994813815,
+        0.03340911700070137,
+        0.03338939300010679
+      ],
+      "median_seconds": 0.03340911700070137,
+      "min_seconds": 0.03338939300010679,
+      "max_seconds": 0.033700700994813815
+    },
+    {
+      "size_requested": 200000,
+      "case": "www_repeat",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.05804315299610607,
+        0.058396273001562804,
+        0.057825650001177564
+      ],
+      "median_seconds": 0.05804315299610607,
+      "min_seconds": 0.057825650001177564,
+      "max_seconds": 0.058396273001562804
+    },
+    {
+      "size_requested": 200000,
+      "case": "at_signs",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.06081660599738825,
+        0.060639725998044014,
+        0.06033060699701309
+      ],
+      "median_seconds": 0.060639725998044014,
+      "min_seconds": 0.06033060699701309,
+      "max_seconds": 0.06081660599738825
+    },
+    {
+      "size_requested": 200000,
+      "case": "at_signs",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.010950902003969532,
+        0.010918968000623863,
+        0.010952148993965238
+      ],
+      "median_seconds": 0.010950902003969532,
+      "min_seconds": 0.010918968000623863,
+      "max_seconds": 0.010952148993965238
+    },
+    {
+      "size_requested": 200000,
+      "case": "at_signs",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.00033761299710022286,
+        0.00032858000486157835,
+        0.0003237389973946847
+      ],
+      "median_seconds": 0.00032858000486157835,
+      "min_seconds": 0.0003237389973946847,
+      "max_seconds": 0.00033761299710022286
+    },
+    {
+      "size_requested": 200000,
+      "case": "at_signs",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.03539908100356115,
+        0.03546902699599741,
+        0.035491517002810724
+      ],
+      "median_seconds": 0.03546902699599741,
+      "min_seconds": 0.03539908100356115,
+      "max_seconds": 0.035491517002810724
+    },
+    {
+      "size_requested": 200000,
+      "case": "at_signs",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.05917730900546303,
+        0.05960348500229884,
+        0.059595568003715016
+      ],
+      "median_seconds": 0.059595568003715016,
+      "min_seconds": 0.05917730900546303,
+      "max_seconds": 0.05960348500229884
+    },
+    {
+      "size_requested": 200000,
+      "case": "at_signs",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.047432318002393004,
+        0.04709932400146499,
+        0.04701416500029154
+      ],
+      "median_seconds": 0.04709932400146499,
+      "min_seconds": 0.04701416500029154,
+      "max_seconds": 0.047432318002393004
+    },
+    {
+      "size_requested": 200000,
+      "case": "a_at_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.07300536500406452,
+        0.07265267099865014,
+        0.07304725099675125
+      ],
+      "median_seconds": 0.07300536500406452,
+      "min_seconds": 0.07265267099865014,
+      "max_seconds": 0.07304725099675125
+    },
+    {
+      "size_requested": 200000,
+      "case": "a_at_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.010967843998514581,
+        0.010938733998045791,
+        0.010923383000772446
+      ],
+      "median_seconds": 0.010938733998045791,
+      "min_seconds": 0.010923383000772446,
+      "max_seconds": 0.010967843998514581
+    },
+    {
+      "size_requested": 200000,
+      "case": "a_at_repeat",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.00035476199991535395,
+        0.0003288750012870878,
+        0.00032366500090574846
+      ],
+      "median_seconds": 0.0003288750012870878,
+      "min_seconds": 0.00032366500090574846,
+      "max_seconds": 0.00035476199991535395
+    },
+    {
+      "size_requested": 200000,
+      "case": "a_at_repeat",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.08548817799601238,
+        0.08445058399956906,
+        0.08526426799653564
+      ],
+      "median_seconds": 0.08526426799653564,
+      "min_seconds": 0.08445058399956906,
+      "max_seconds": 0.08548817799601238
+    },
+    {
+      "size_requested": 200000,
+      "case": "a_at_repeat",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.061888922995422035,
+        0.06200388899742393,
+        0.061995527998078614
+      ],
+      "median_seconds": 0.061995527998078614,
+      "min_seconds": 0.061888922995422035,
+      "max_seconds": 0.06200388899742393
+    },
+    {
+      "size_requested": 200000,
+      "case": "a_at_repeat",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.08450926500518108,
+        0.0841521910042502,
+        0.08373124100035056
+      ],
+      "median_seconds": 0.0841521910042502,
+      "min_seconds": 0.08373124100035056,
+      "max_seconds": 0.08450926500518108
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_like_run",
+      "operation": "clean_text_all_removals",
+      "chars": 200001,
+      "samples_seconds": [
+        0.06313337699975818,
+        0.06283921699650818,
+        0.06269124199752696
+      ],
+      "median_seconds": 0.06283921699650818,
+      "min_seconds": 0.06269124199752696,
+      "max_seconds": 0.06313337699975818
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_like_run",
+      "operation": "clean_text_defaults",
+      "chars": 200001,
+      "samples_seconds": [
+        0.010949703995720483,
+        0.010925877002591733,
+        0.010924900001555216
+      ],
+      "median_seconds": 0.010925877002591733,
+      "min_seconds": 0.010924900001555216,
+      "max_seconds": 0.010949703995720483
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_like_run",
+      "operation": "normalize_arabic",
+      "chars": 200001,
+      "samples_seconds": [
+        0.00033661999623291194,
+        0.000328563000948634,
+        0.0003236239936086349
+      ],
+      "median_seconds": 0.000328563000948634,
+      "min_seconds": 0.0003236239936086349,
+      "max_seconds": 0.00033661999623291194
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_like_run",
+      "operation": "normalize_english",
+      "chars": 200001,
+      "samples_seconds": [
+        0.1302515800052788,
+        0.13063797100039665,
+        0.13065161599661224
+      ],
+      "median_seconds": 0.13063797100039665,
+      "min_seconds": 0.1302515800052788,
+      "max_seconds": 0.13065161599661224
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_like_run",
+      "operation": "tokenize",
+      "chars": 200001,
+      "samples_seconds": [
+        0.0016838649971759878,
+        0.0016549270003451966,
+        0.001627612997253891
+      ],
+      "median_seconds": 0.0016549270003451966,
+      "min_seconds": 0.001627612997253891,
+      "max_seconds": 0.0016838649971759878
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_like_run",
+      "operation": "analyze_text",
+      "chars": 200001,
+      "samples_seconds": [
+        0.02199855400249362,
+        0.021931914998276625,
+        0.021584980000625364
+      ],
+      "median_seconds": 0.021931914998276625,
+      "min_seconds": 0.021584980000625364,
+      "max_seconds": 0.02199855400249362
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_domain_run",
+      "operation": "clean_text_all_removals",
+      "chars": 200002,
+      "samples_seconds": [
+        0.018491103997803293,
+        0.013332925998838618,
+        0.013089266001770739
+      ],
+      "median_seconds": 0.013332925998838618,
+      "min_seconds": 0.013089266001770739,
+      "max_seconds": 0.018491103997803293
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_domain_run",
+      "operation": "clean_text_defaults",
+      "chars": 200002,
+      "samples_seconds": [
+        0.011051813002268318,
+        0.011001074002706446,
+        0.01099272099963855
+      ],
+      "median_seconds": 0.011001074002706446,
+      "min_seconds": 0.01099272099963855,
+      "max_seconds": 0.011051813002268318
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_domain_run",
+      "operation": "normalize_arabic",
+      "chars": 200002,
+      "samples_seconds": [
+        0.0003373760046088137,
+        0.000329515001794789,
+        0.0003257080024923198
+      ],
+      "median_seconds": 0.000329515001794789,
+      "min_seconds": 0.0003257080024923198,
+      "max_seconds": 0.0003373760046088137
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_domain_run",
+      "operation": "normalize_english",
+      "chars": 200002,
+      "samples_seconds": [
+        0.08418262300256174,
+        0.08401274099742295,
+        0.08414602899574675
+      ],
+      "median_seconds": 0.08414602899574675,
+      "min_seconds": 0.08401274099742295,
+      "max_seconds": 0.08418262300256174
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_domain_run",
+      "operation": "tokenize",
+      "chars": 200002,
+      "samples_seconds": [
+        0.061773020002874546,
+        0.06181866400584113,
+        0.061745075006911065
+      ],
+      "median_seconds": 0.061773020002874546,
+      "min_seconds": 0.061745075006911065,
+      "max_seconds": 0.06181866400584113
+    },
+    {
+      "size_requested": 200000,
+      "case": "email_domain_run",
+      "operation": "analyze_text",
+      "chars": 200002,
+      "samples_seconds": [
+        0.0926184660056606,
+        0.09209740000369493,
+        0.0918574500028626
+      ],
+      "median_seconds": 0.09209740000369493,
+      "min_seconds": 0.0918574500028626,
+      "max_seconds": 0.0926184660056606
+    },
+    {
+      "size_requested": 200000,
+      "case": "lt_run",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.08022648900077911,
+        0.08065817100577988,
+        0.08021734099747846
+      ],
+      "median_seconds": 0.08022648900077911,
+      "min_seconds": 0.08021734099747846,
+      "max_seconds": 0.08065817100577988
+    },
+    {
+      "size_requested": 200000,
+      "case": "lt_run",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.0109531580019393,
+        0.010921560999122448,
+        0.01092434299789602
+      ],
+      "median_seconds": 0.01092434299789602,
+      "min_seconds": 0.010921560999122448,
+      "max_seconds": 0.0109531580019393
+    },
+    {
+      "size_requested": 200000,
+      "case": "lt_run",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.0003388519980944693,
+        0.0003244110048399307,
+        0.00032379700132878497
+      ],
+      "median_seconds": 0.0003244110048399307,
+      "min_seconds": 0.00032379700132878497,
+      "max_seconds": 0.0003388519980944693
+    },
+    {
+      "size_requested": 200000,
+      "case": "lt_run",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.13192150599934394,
+        0.13242288900073618,
+        0.1326269429991953
+      ],
+      "median_seconds": 0.13242288900073618,
+      "min_seconds": 0.13192150599934394,
+      "max_seconds": 0.1326269429991953
+    },
+    {
+      "size_requested": 200000,
+      "case": "lt_run",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.059438864002004266,
+        0.05960052299633389,
+        0.05943250499694841
+      ],
+      "median_seconds": 0.059438864002004266,
+      "min_seconds": 0.05943250499694841,
+      "max_seconds": 0.05960052299633389
+    },
+    {
+      "size_requested": 200000,
+      "case": "lt_run",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.04599193099420518,
+        0.045643372999620624,
+        0.04590386099880561
+      ],
+      "median_seconds": 0.04590386099880561,
+      "min_seconds": 0.045643372999620624,
+      "max_seconds": 0.04599193099420518
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_open_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.07534849100193242,
+        0.07490830100141466,
+        0.0747851050036843
+      ],
+      "median_seconds": 0.07490830100141466,
+      "min_seconds": 0.0747851050036843,
+      "max_seconds": 0.07534849100193242
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_open_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.010984294996887911,
+        0.010952559001452755,
+        0.010954806995869149
+      ],
+      "median_seconds": 0.010954806995869149,
+      "min_seconds": 0.010952559001452755,
+      "max_seconds": 0.010984294996887911
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_open_repeat",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.00033886900200741366,
+        0.00032583899883320555,
+        0.0003238120043533854
+      ],
+      "median_seconds": 0.00032583899883320555,
+      "min_seconds": 0.0003238120043533854,
+      "max_seconds": 0.00033886900200741366
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_open_repeat",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.21457826600089902,
+        0.1996175710009993,
+        0.19956215500133112
+      ],
+      "median_seconds": 0.1996175710009993,
+      "min_seconds": 0.19956215500133112,
+      "max_seconds": 0.21457826600089902
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_open_repeat",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.06215080500260228,
+        0.0620486970001366,
+        0.06184635600220645
+      ],
+      "median_seconds": 0.0620486970001366,
+      "min_seconds": 0.06184635600220645,
+      "max_seconds": 0.06215080500260228
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_open_repeat",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.08373639400087995,
+        0.08374761800223496,
+        0.08378166100010276
+      ],
+      "median_seconds": 0.08374761800223496,
+      "min_seconds": 0.08373639400087995,
+      "max_seconds": 0.08378166100010276
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_no_close",
+      "operation": "clean_text_all_removals",
+      "chars": 200003,
+      "samples_seconds": [
+        0.06441745399934007,
+        0.06402234900451731,
+        0.06421455500094453
+      ],
+      "median_seconds": 0.06421455500094453,
+      "min_seconds": 0.06402234900451731,
+      "max_seconds": 0.06441745399934007
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_no_close",
+      "operation": "clean_text_defaults",
+      "chars": 200003,
+      "samples_seconds": [
+        0.010952912001812365,
+        0.010950745003356133,
+        0.010945543996058404
+      ],
+      "median_seconds": 0.010950745003356133,
+      "min_seconds": 0.010945543996058404,
+      "max_seconds": 0.010952912001812365
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_no_close",
+      "operation": "normalize_arabic",
+      "chars": 200003,
+      "samples_seconds": [
+        0.0003850450011668727,
+        0.00033076200634241104,
+        0.000325059998431243
+      ],
+      "median_seconds": 0.00033076200634241104,
+      "min_seconds": 0.000325059998431243,
+      "max_seconds": 0.0003850450011668727
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_no_close",
+      "operation": "normalize_english",
+      "chars": 200003,
+      "samples_seconds": [
+        0.1305166800011648,
+        0.13118562199815642,
+        0.13056332399719395
+      ],
+      "median_seconds": 0.13056332399719395,
+      "min_seconds": 0.1305166800011648,
+      "max_seconds": 0.13118562199815642
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_no_close",
+      "operation": "tokenize",
+      "chars": 200003,
+      "samples_seconds": [
+        0.0016733059965190478,
+        0.0016396659993915819,
+        0.0016260460033663549
+      ],
+      "median_seconds": 0.0016396659993915819,
+      "min_seconds": 0.0016260460033663549,
+      "max_seconds": 0.0016733059965190478
+    },
+    {
+      "size_requested": 200000,
+      "case": "tag_no_close",
+      "operation": "analyze_text",
+      "chars": 200003,
+      "samples_seconds": [
+        0.021532567996473517,
+        0.021946265005681198,
+        0.02182508799887728
+      ],
+      "median_seconds": 0.02182508799887728,
+      "min_seconds": 0.021532567996473517,
+      "max_seconds": 0.021946265005681198
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_open_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.06326932400406804,
+        0.06350729700352531,
+        0.0628325709985802
+      ],
+      "median_seconds": 0.06326932400406804,
+      "min_seconds": 0.0628325709985802,
+      "max_seconds": 0.06350729700352531
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_open_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.010953944998618681,
+        0.01091494000138482,
+        0.010929322997981217
+      ],
+      "median_seconds": 0.010929322997981217,
+      "min_seconds": 0.01091494000138482,
+      "max_seconds": 0.010953944998618681
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_open_repeat",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.00034024699561996385,
+        0.0003291219982202165,
+        0.0003247889981139451
+      ],
+      "median_seconds": 0.0003291219982202165,
+      "min_seconds": 0.0003247889981139451,
+      "max_seconds": 0.00034024699561996385
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_open_repeat",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.060509408001962584,
+        0.06051983700308483,
+        0.06049580400576815
+      ],
+      "median_seconds": 0.060509408001962584,
+      "min_seconds": 0.06049580400576815,
+      "max_seconds": 0.06051983700308483
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_open_repeat",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.059425760999147315,
+        0.05944303100113757,
+        0.059238287998596206
+      ],
+      "median_seconds": 0.059425760999147315,
+      "min_seconds": 0.059238287998596206,
+      "max_seconds": 0.05944303100113757
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_open_repeat",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.05073034000088228,
+        0.04998273000092013,
+        0.05084331299440237
+      ],
+      "median_seconds": 0.05073034000088228,
+      "min_seconds": 0.04998273000092013,
+      "max_seconds": 0.05084331299440237
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_unterminated",
+      "operation": "clean_text_all_removals",
+      "chars": 200004,
+      "samples_seconds": [
+        0.061597364001499955,
+        0.06221732999983942,
+        0.0623242309957277
+      ],
+      "median_seconds": 0.06221732999983942,
+      "min_seconds": 0.061597364001499955,
+      "max_seconds": 0.0623242309957277
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_unterminated",
+      "operation": "clean_text_defaults",
+      "chars": 200004,
+      "samples_seconds": [
+        0.010959163999359589,
+        0.010952296994219068,
+        0.010965169996779878
+      ],
+      "median_seconds": 0.010959163999359589,
+      "min_seconds": 0.010952296994219068,
+      "max_seconds": 0.010965169996779878
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_unterminated",
+      "operation": "normalize_arabic",
+      "chars": 200004,
+      "samples_seconds": [
+        0.0003432580051594414,
+        0.00032481399830430746,
+        0.0003235340045648627
+      ],
+      "median_seconds": 0.00032481399830430746,
+      "min_seconds": 0.0003235340045648627,
+      "max_seconds": 0.0003432580051594414
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_unterminated",
+      "operation": "normalize_english",
+      "chars": 200004,
+      "samples_seconds": [
+        0.1301236750005046,
+        0.12975057699804893,
+        0.12962116199923912
+      ],
+      "median_seconds": 0.12975057699804893,
+      "min_seconds": 0.12962116199923912,
+      "max_seconds": 0.1301236750005046
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_unterminated",
+      "operation": "tokenize",
+      "chars": 200004,
+      "samples_seconds": [
+        0.001656970001931768,
+        0.0016298210030072369,
+        0.001621860996237956
+      ],
+      "median_seconds": 0.0016298210030072369,
+      "min_seconds": 0.001621860996237956,
+      "max_seconds": 0.001656970001931768
+    },
+    {
+      "size_requested": 200000,
+      "case": "comment_unterminated",
+      "operation": "analyze_text",
+      "chars": 200004,
+      "samples_seconds": [
+        0.0214748559956206,
+        0.021947619003185537,
+        0.02185841600294225
+      ],
+      "median_seconds": 0.02185841600294225,
+      "min_seconds": 0.0214748559956206,
+      "max_seconds": 0.021947619003185537
+    },
+    {
+      "size_requested": 200000,
+      "case": "digits_run",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.015049593996081967,
+        0.014968160998250823,
+        0.014961278000555467
+      ],
+      "median_seconds": 0.014968160998250823,
+      "min_seconds": 0.014961278000555467,
+      "max_seconds": 0.015049593996081967
+    },
+    {
+      "size_requested": 200000,
+      "case": "digits_run",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.010961084000882693,
+        0.011003298001014628,
+        0.010940046005998738
+      ],
+      "median_seconds": 0.010961084000882693,
+      "min_seconds": 0.010940046005998738,
+      "max_seconds": 0.011003298001014628
+    },
+    {
+      "size_requested": 200000,
+      "case": "digits_run",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.0003361689960001968,
+        0.0003288909938419238,
+        0.00032371399720432237
+      ],
+      "median_seconds": 0.0003288909938419238,
+      "min_seconds": 0.00032371399720432237,
+      "max_seconds": 0.0003361689960001968
+    },
+    {
+      "size_requested": 200000,
+      "case": "digits_run",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.13130916200316278,
+        0.1312614750058856,
+        0.13024453300022287
+      ],
+      "median_seconds": 0.1312614750058856,
+      "min_seconds": 0.13024453300022287,
+      "max_seconds": 0.13130916200316278
+    },
+    {
+      "size_requested": 200000,
+      "case": "digits_run",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.011502505003591068,
+        0.011518119004904293,
+        0.011542651998752262
+      ],
+      "median_seconds": 0.011518119004904293,
+      "min_seconds": 0.011502505003591068,
+      "max_seconds": 0.011542651998752262
+    },
+    {
+      "size_requested": 200000,
+      "case": "digits_run",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.031920232002448756,
+        0.031779772994923405,
+        0.03180424000311177
+      ],
+      "median_seconds": 0.03180424000311177,
+      "min_seconds": 0.031779772994923405,
+      "max_seconds": 0.031920232002448756
+    },
+    {
+      "size_requested": 200000,
+      "case": "digit_dot_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.020076715998584405,
+        0.019755725996219553,
+        0.01964768399921013
+      ],
+      "median_seconds": 0.019755725996219553,
+      "min_seconds": 0.01964768399921013,
+      "max_seconds": 0.020076715998584405
+    },
+    {
+      "size_requested": 200000,
+      "case": "digit_dot_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.010968984999635722,
+        0.010926155999186449,
+        0.010996880999300629
+      ],
+      "median_seconds": 0.010968984999635722,
+      "min_seconds": 0.010926155999186449,
+      "max_seconds": 0.010996880999300629
+    },
+    {
+      "size_requested": 200000,
+      "case": "digit_dot_repeat",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.00034021399915218353,
+        0.0003243959945393726,
+        0.00032314800046151504
+      ],
+      "median_seconds": 0.0003243959945393726,
+      "min_seconds": 0.00032314800046151504,
+      "max_seconds": 0.00034021399915218353
+    },
+    {
+      "size_requested": 200000,
+      "case": "digit_dot_repeat",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.08578127299551852,
+        0.08555504799733171,
+        0.08524729200144066
+      ],
+      "median_seconds": 0.08555504799733171,
+      "min_seconds": 0.08524729200144066,
+      "max_seconds": 0.08578127299551852
+    },
+    {
+      "size_requested": 200000,
+      "case": "digit_dot_repeat",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.004747466999106109,
+        0.004590384996845387,
+        0.004560108995065093
+      ],
+      "median_seconds": 0.004590384996845387,
+      "min_seconds": 0.004560108995065093,
+      "max_seconds": 0.004747466999106109
+    },
+    {
+      "size_requested": 200000,
+      "case": "digit_dot_repeat",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.03128325600118842,
+        0.03131544400093844,
+        0.03129252699727658
+      ],
+      "median_seconds": 0.03129252699727658,
+      "min_seconds": 0.03128325600118842,
+      "max_seconds": 0.03131544400093844
+    },
+    {
+      "size_requested": 200000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "clean_text_all_removals",
+      "chars": 199998,
+      "samples_seconds": [
+        0.060427262003940996,
+        0.06092766800429672,
+        0.06099118899874156
+      ],
+      "median_seconds": 0.06092766800429672,
+      "min_seconds": 0.060427262003940996,
+      "max_seconds": 0.06099118899874156
+    },
+    {
+      "size_requested": 200000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "clean_text_defaults",
+      "chars": 199998,
+      "samples_seconds": [
+        0.010955840996757615,
+        0.010980554005072918,
+        0.010963864995574113
+      ],
+      "median_seconds": 0.010963864995574113,
+      "min_seconds": 0.010955840996757615,
+      "max_seconds": 0.010980554005072918
+    },
+    {
+      "size_requested": 200000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "normalize_arabic",
+      "chars": 199998,
+      "samples_seconds": [
+        0.00033656299638096243,
+        0.00032846500107552856,
+        0.00032347600063076243
+      ],
+      "median_seconds": 0.00032846500107552856,
+      "min_seconds": 0.00032347600063076243,
+      "max_seconds": 0.00033656299638096243
+    },
+    {
+      "size_requested": 200000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "normalize_english",
+      "chars": 199998,
+      "samples_seconds": [
+        0.06858043100510258,
+        0.06817795900133206,
+        0.06878317300288472
+      ],
+      "median_seconds": 0.06858043100510258,
+      "min_seconds": 0.06817795900133206,
+      "max_seconds": 0.06878317300288472
+    },
+    {
+      "size_requested": 200000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "tokenize",
+      "chars": 199998,
+      "samples_seconds": [
+        0.06249425200076075,
+        0.06279385199741228,
+        0.0626135259954026
+      ],
+      "median_seconds": 0.0626135259954026,
+      "min_seconds": 0.06249425200076075,
+      "max_seconds": 0.06279385199741228
+    },
+    {
+      "size_requested": 200000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "analyze_text",
+      "chars": 199998,
+      "samples_seconds": [
+        0.06696487099543447,
+        0.06630593199952273,
+        0.06646625400026096
+      ],
+      "median_seconds": 0.06646625400026096,
+      "min_seconds": 0.06630593199952273,
+      "max_seconds": 0.06696487099543447
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_marks",
+      "operation": "clean_text_all_removals",
+      "chars": 200001,
+      "samples_seconds": [
+        0.11592823899991345,
+        0.11630132100253832,
+        0.11595061399566475
+      ],
+      "median_seconds": 0.11595061399566475,
+      "min_seconds": 0.11592823899991345,
+      "max_seconds": 0.11630132100253832
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_marks",
+      "operation": "clean_text_defaults",
+      "chars": 200001,
+      "samples_seconds": [
+        0.042982678998669144,
+        0.04286389699700521,
+        0.04296344600152224
+      ],
+      "median_seconds": 0.04296344600152224,
+      "min_seconds": 0.04286389699700521,
+      "max_seconds": 0.042982678998669144
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_marks",
+      "operation": "normalize_arabic",
+      "chars": 200001,
+      "samples_seconds": [
+        0.03316080500371754,
+        0.033123408000392374,
+        0.03311744300299324
+      ],
+      "median_seconds": 0.033123408000392374,
+      "min_seconds": 0.03311744300299324,
+      "max_seconds": 0.03316080500371754
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_marks",
+      "operation": "normalize_english",
+      "chars": 200001,
+      "samples_seconds": [
+        0.17205595200357493,
+        0.16995988300186582,
+        0.17223576200194657
+      ],
+      "median_seconds": 0.17205595200357493,
+      "min_seconds": 0.16995988300186582,
+      "max_seconds": 0.17223576200194657
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_marks",
+      "operation": "tokenize",
+      "chars": 200001,
+      "samples_seconds": [
+        0.0012383170032990165,
+        0.0012146959998062812,
+        0.0012097729995730333
+      ],
+      "median_seconds": 0.0012146959998062812,
+      "min_seconds": 0.0012097729995730333,
+      "max_seconds": 0.0012383170032990165
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_marks",
+      "operation": "analyze_text",
+      "chars": 200001,
+      "samples_seconds": [
+        0.09275761200115085,
+        0.09245857899804832,
+        0.09230764200037811
+      ],
+      "median_seconds": 0.09245857899804832,
+      "min_seconds": 0.09230764200037811,
+      "max_seconds": 0.09275761200115085
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_tatweel_marks",
+      "operation": "clean_text_all_removals",
+      "chars": 199998,
+      "samples_seconds": [
+        0.111307356004545,
+        0.11136206599621801,
+        0.110885258000053
+      ],
+      "median_seconds": 0.111307356004545,
+      "min_seconds": 0.110885258000053,
+      "max_seconds": 0.11136206599621801
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_tatweel_marks",
+      "operation": "clean_text_defaults",
+      "chars": 199998,
+      "samples_seconds": [
+        0.04370971000025747,
+        0.043484609996085055,
+        0.04361247399356216
+      ],
+      "median_seconds": 0.04361247399356216,
+      "min_seconds": 0.043484609996085055,
+      "max_seconds": 0.04370971000025747
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_tatweel_marks",
+      "operation": "normalize_arabic",
+      "chars": 199998,
+      "samples_seconds": [
+        0.04831303500395734,
+        0.04834668300463818,
+        0.048395329002232756
+      ],
+      "median_seconds": 0.04834668300463818,
+      "min_seconds": 0.04831303500395734,
+      "max_seconds": 0.048395329002232756
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_tatweel_marks",
+      "operation": "normalize_english",
+      "chars": 199998,
+      "samples_seconds": [
+        0.16158258100040257,
+        0.1611460670028464,
+        0.1606385799968848
+      ],
+      "median_seconds": 0.1611460670028464,
+      "min_seconds": 0.1606385799968848,
+      "max_seconds": 0.16158258100040257
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_tatweel_marks",
+      "operation": "tokenize",
+      "chars": 199998,
+      "samples_seconds": [
+        0.0018353019986534491,
+        0.0018299040020792745,
+        0.001812090995372273
+      ],
+      "median_seconds": 0.0018299040020792745,
+      "min_seconds": 0.001812090995372273,
+      "max_seconds": 0.0018353019986534491
+    },
+    {
+      "size_requested": 200000,
+      "case": "alef_tatweel_marks",
+      "operation": "analyze_text",
+      "chars": 199998,
+      "samples_seconds": [
+        0.09473357899696566,
+        0.09432619099970907,
+        0.09441710900136968
+      ],
+      "median_seconds": 0.09441710900136968,
+      "min_seconds": 0.09432619099970907,
+      "max_seconds": 0.09473357899696566
+    },
+    {
+      "size_requested": 200000,
+      "case": "newlines",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.09648814599495381,
+        0.09650165899802232,
+        0.09667867900134297
+      ],
+      "median_seconds": 0.09650165899802232,
+      "min_seconds": 0.09648814599495381,
+      "max_seconds": 0.09667867900134297
+    },
+    {
+      "size_requested": 200000,
+      "case": "newlines",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.0363112889972399,
+        0.036358409000968095,
+        0.03630746500130044
+      ],
+      "median_seconds": 0.0363112889972399,
+      "min_seconds": 0.03630746500130044,
+      "max_seconds": 0.036358409000968095
+    },
+    {
+      "size_requested": 200000,
+      "case": "newlines",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.0003467540009296499,
+        0.00032399300107499585,
+        0.0003293920017313212
+      ],
+      "median_seconds": 0.0003293920017313212,
+      "min_seconds": 0.00032399300107499585,
+      "max_seconds": 0.0003467540009296499
+    },
+    {
+      "size_requested": 200000,
+      "case": "newlines",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.12727409699436976,
+        0.12756002000242006,
+        0.12763524999900255
+      ],
+      "median_seconds": 0.12756002000242006,
+      "min_seconds": 0.12727409699436976,
+      "max_seconds": 0.12763524999900255
+    },
+    {
+      "size_requested": 200000,
+      "case": "newlines",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.014709905997733586,
+        0.014663515001302585,
+        0.014638145999924745
+      ],
+      "median_seconds": 0.014663515001302585,
+      "min_seconds": 0.014638145999924745,
+      "max_seconds": 0.014709905997733586
+    },
+    {
+      "size_requested": 200000,
+      "case": "newlines",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.04129213399573928,
+        0.042489213999942876,
+        0.04177627799799666
+      ],
+      "median_seconds": 0.04177627799799666,
+      "min_seconds": 0.04129213399573928,
+      "max_seconds": 0.042489213999942876
+    },
+    {
+      "size_requested": 200000,
+      "case": "spaces_newlines",
+      "operation": "clean_text_all_removals",
+      "chars": 200000,
+      "samples_seconds": [
+        0.10049180200439878,
+        0.10038342399639077,
+        0.1006599360043765
+      ],
+      "median_seconds": 0.10049180200439878,
+      "min_seconds": 0.10038342399639077,
+      "max_seconds": 0.1006599360043765
+    },
+    {
+      "size_requested": 200000,
+      "case": "spaces_newlines",
+      "operation": "clean_text_defaults",
+      "chars": 200000,
+      "samples_seconds": [
+        0.03944690400385298,
+        0.03957818199705798,
+        0.039514470998256
+      ],
+      "median_seconds": 0.039514470998256,
+      "min_seconds": 0.03944690400385298,
+      "max_seconds": 0.03957818199705798
+    },
+    {
+      "size_requested": 200000,
+      "case": "spaces_newlines",
+      "operation": "normalize_arabic",
+      "chars": 200000,
+      "samples_seconds": [
+        0.000349075002304744,
+        0.0003344549986650236,
+        0.0003279730008216575
+      ],
+      "median_seconds": 0.0003344549986650236,
+      "min_seconds": 0.0003279730008216575,
+      "max_seconds": 0.000349075002304744
+    },
+    {
+      "size_requested": 200000,
+      "case": "spaces_newlines",
+      "operation": "normalize_english",
+      "chars": 200000,
+      "samples_seconds": [
+        0.12807649099704577,
+        0.12709395199635765,
+        0.12760774699563626
+      ],
+      "median_seconds": 0.12760774699563626,
+      "min_seconds": 0.12709395199635765,
+      "max_seconds": 0.12807649099704577
+    },
+    {
+      "size_requested": 200000,
+      "case": "spaces_newlines",
+      "operation": "tokenize",
+      "chars": 200000,
+      "samples_seconds": [
+        0.014862474999972619,
+        0.014792864996707067,
+        0.014775675001146737
+      ],
+      "median_seconds": 0.014792864996707067,
+      "min_seconds": 0.014775675001146737,
+      "max_seconds": 0.014862474999972619
+    },
+    {
+      "size_requested": 200000,
+      "case": "spaces_newlines",
+      "operation": "analyze_text",
+      "chars": 200000,
+      "samples_seconds": [
+        0.028222747998370323,
+        0.027935339996474795,
+        0.028239420003956184
+      ],
+      "median_seconds": 0.028222747998370323,
+      "min_seconds": 0.027935339996474795,
+      "max_seconds": 0.028239420003956184
+    },
+    {
+      "size_requested": 200000,
+      "case": "mixed_junk",
+      "operation": "clean_text_all_removals",
+      "chars": 216000,
+      "samples_seconds": [
+        0.09124486799555598,
+        0.09161920599581208,
+        0.09148307899886277
+      ],
+      "median_seconds": 0.09148307899886277,
+      "min_seconds": 0.09124486799555598,
+      "max_seconds": 0.09161920599581208
+    },
+    {
+      "size_requested": 200000,
+      "case": "mixed_junk",
+      "operation": "clean_text_defaults",
+      "chars": 216000,
+      "samples_seconds": [
+        0.05644164700061083,
+        0.056353692001721356,
+        0.05640153399872361
+      ],
+      "median_seconds": 0.05640153399872361,
+      "min_seconds": 0.056353692001721356,
+      "max_seconds": 0.05644164700061083
+    },
+    {
+      "size_requested": 200000,
+      "case": "mixed_junk",
+      "operation": "normalize_arabic",
+      "chars": 216000,
+      "samples_seconds": [
+        0.034677406001719646,
+        0.03443849799805321,
+        0.03436139700352214
+      ],
+      "median_seconds": 0.03443849799805321,
+      "min_seconds": 0.03436139700352214,
+      "max_seconds": 0.034677406001719646
+    },
+    {
+      "size_requested": 200000,
+      "case": "mixed_junk",
+      "operation": "normalize_english",
+      "chars": 216000,
+      "samples_seconds": [
+        0.15793330100132152,
+        0.1583095099995262,
+        0.15812013300455874
+      ],
+      "median_seconds": 0.15812013300455874,
+      "min_seconds": 0.15793330100132152,
+      "max_seconds": 0.1583095099995262
+    },
+    {
+      "size_requested": 200000,
+      "case": "mixed_junk",
+      "operation": "tokenize",
+      "chars": 216000,
+      "samples_seconds": [
+        0.04327194100187626,
+        0.043383994001487736,
+        0.04303937299846439
+      ],
+      "median_seconds": 0.04327194100187626,
+      "min_seconds": 0.04303937299846439,
+      "max_seconds": 0.043383994001487736
+    },
+    {
+      "size_requested": 200000,
+      "case": "mixed_junk",
+      "operation": "analyze_text",
+      "chars": 216000,
+      "samples_seconds": [
+        0.12632470600510715,
+        0.1267169799975818,
+        0.12676822699722834
+      ],
+      "median_seconds": 0.1267169799975818,
+      "min_seconds": 0.12632470600510715,
+      "max_seconds": 0.12676822699722834
+    },
+    {
+      "size_requested": 400000,
+      "case": "plain_run",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.12364724899816792,
+        0.1233744220007793,
+        0.12375409300148021
+      ],
+      "median_seconds": 0.12364724899816792,
+      "min_seconds": 0.1233744220007793,
+      "max_seconds": 0.12375409300148021
+    },
+    {
+      "size_requested": 400000,
+      "case": "plain_run",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.022007416002452374,
+        0.02203884099435527,
+        0.022013323999999557
+      ],
+      "median_seconds": 0.022013323999999557,
+      "min_seconds": 0.022007416002452374,
+      "max_seconds": 0.02203884099435527
+    },
+    {
+      "size_requested": 400000,
+      "case": "plain_run",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0006718789954902604,
+        0.0006562980051967315,
+        0.0006466490012826398
+      ],
+      "median_seconds": 0.0006562980051967315,
+      "min_seconds": 0.0006466490012826398,
+      "max_seconds": 0.0006718789954902604
+    },
+    {
+      "size_requested": 400000,
+      "case": "plain_run",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.2655833519966109,
+        0.26434886600327445,
+        0.263362939003855
+      ],
+      "median_seconds": 0.26434886600327445,
+      "min_seconds": 0.263362939003855,
+      "max_seconds": 0.2655833519966109
+    },
+    {
+      "size_requested": 400000,
+      "case": "plain_run",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0033116919948952273,
+        0.0033007220044964924,
+        0.0032629380002617836
+      ],
+      "median_seconds": 0.0033007220044964924,
+      "min_seconds": 0.0032629380002617836,
+      "max_seconds": 0.0033116919948952273
+    },
+    {
+      "size_requested": 400000,
+      "case": "plain_run",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.04269321099855006,
+        0.04307730499567697,
+        0.042834925996430684
+      ],
+      "median_seconds": 0.042834925996430684,
+      "min_seconds": 0.04269321099855006,
+      "max_seconds": 0.04307730499567697
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_then_letter",
+      "operation": "clean_text_all_removals",
+      "chars": 400002,
+      "samples_seconds": [
+        0.10514671000419185,
+        0.10506454600545112,
+        0.10457688300084556
+      ],
+      "median_seconds": 0.10506454600545112,
+      "min_seconds": 0.10457688300084556,
+      "max_seconds": 0.10514671000419185
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_then_letter",
+      "operation": "clean_text_defaults",
+      "chars": 400002,
+      "samples_seconds": [
+        0.02201380800397601,
+        0.02195663699967554,
+        0.02202469499752624
+      ],
+      "median_seconds": 0.02201380800397601,
+      "min_seconds": 0.02195663699967554,
+      "max_seconds": 0.02202469499752624
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_then_letter",
+      "operation": "normalize_arabic",
+      "chars": 400002,
+      "samples_seconds": [
+        0.0006768100065528415,
+        0.0006475029949797317,
+        0.000654378003673628
+      ],
+      "median_seconds": 0.000654378003673628,
+      "min_seconds": 0.0006475029949797317,
+      "max_seconds": 0.0006768100065528415
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_then_letter",
+      "operation": "normalize_english",
+      "chars": 400002,
+      "samples_seconds": [
+        0.06958186699921498,
+        0.06902187699597562,
+        0.07013160799397156
+      ],
+      "median_seconds": 0.06958186699921498,
+      "min_seconds": 0.06902187699597562,
+      "max_seconds": 0.07013160799397156
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_then_letter",
+      "operation": "tokenize",
+      "chars": 400002,
+      "samples_seconds": [
+        0.12281892800092464,
+        0.12289762900036294,
+        0.12293985200085444
+      ],
+      "median_seconds": 0.12289762900036294,
+      "min_seconds": 0.12281892800092464,
+      "max_seconds": 0.12293985200085444
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_then_letter",
+      "operation": "analyze_text",
+      "chars": 400002,
+      "samples_seconds": [
+        0.07840639899950475,
+        0.07814844699896639,
+        0.07909746900259051
+      ],
+      "median_seconds": 0.07840639899950475,
+      "min_seconds": 0.07814844699896639,
+      "max_seconds": 0.07909746900259051
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_pairs",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.11865991300146561,
+        0.11921398700360442,
+        0.11924798000109149
+      ],
+      "median_seconds": 0.11921398700360442,
+      "min_seconds": 0.11865991300146561,
+      "max_seconds": 0.11924798000109149
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_pairs",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.021986739993735682,
+        0.021956226002657786,
+        0.021972825001284946
+      ],
+      "median_seconds": 0.021972825001284946,
+      "min_seconds": 0.021956226002657786,
+      "max_seconds": 0.021986739993735682
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_pairs",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0006753490015398711,
+        0.000647107997792773,
+        0.0006536400032928213
+      ],
+      "median_seconds": 0.0006536400032928213,
+      "min_seconds": 0.000647107997792773,
+      "max_seconds": 0.0006753490015398711
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_pairs",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.16940899199835258,
+        0.16975070800253889,
+        0.16963218899763888
+      ],
+      "median_seconds": 0.16963218899763888,
+      "min_seconds": 0.16940899199835258,
+      "max_seconds": 0.16975070800253889
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_pairs",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.12790924200089648,
+        0.12821790099405916,
+        0.1283019430047716
+      ],
+      "median_seconds": 0.12821790099405916,
+      "min_seconds": 0.12790924200089648,
+      "max_seconds": 0.1283019430047716
+    },
+    {
+      "size_requested": 400000,
+      "case": "dots_pairs",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.18256258399924263,
+        0.18184507900150493,
+        0.18178214699582895
+      ],
+      "median_seconds": 0.18184507900150493,
+      "min_seconds": 0.18178214699582895,
+      "max_seconds": 0.18256258399924263
+    },
+    {
+      "size_requested": 400000,
+      "case": "closers_after_dot",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.1133798270020634,
+        0.1144500429945765,
+        0.11265851400094107
+      ],
+      "median_seconds": 0.1133798270020634,
+      "min_seconds": 0.11265851400094107,
+      "max_seconds": 0.1144500429945765
+    },
+    {
+      "size_requested": 400000,
+      "case": "closers_after_dot",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.022001441997417714,
+        0.022005397993780207,
+        0.022042410004360136
+      ],
+      "median_seconds": 0.022005397993780207,
+      "min_seconds": 0.022001441997417714,
+      "max_seconds": 0.022042410004360136
+    },
+    {
+      "size_requested": 400000,
+      "case": "closers_after_dot",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0006750950051355176,
+        0.0006464679972850718,
+        0.0006529340025736019
+      ],
+      "median_seconds": 0.0006529340025736019,
+      "min_seconds": 0.0006464679972850718,
+      "max_seconds": 0.0006750950051355176
+    },
+    {
+      "size_requested": 400000,
+      "case": "closers_after_dot",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.06911416500224732,
+        0.07110656500299228,
+        0.07036475599306868
+      ],
+      "median_seconds": 0.07036475599306868,
+      "min_seconds": 0.06911416500224732,
+      "max_seconds": 0.07110656500299228
+    },
+    {
+      "size_requested": 400000,
+      "case": "closers_after_dot",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.12082543499855092,
+        0.12066890200367197,
+        0.12146380500053056
+      ],
+      "median_seconds": 0.12082543499855092,
+      "min_seconds": 0.12066890200367197,
+      "max_seconds": 0.12146380500053056
+    },
+    {
+      "size_requested": 400000,
+      "case": "closers_after_dot",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.11265077600546647,
+        0.1128011789987795,
+        0.11266624999552732
+      ],
+      "median_seconds": 0.11266624999552732,
+      "min_seconds": 0.11265077600546647,
+      "max_seconds": 0.1128011789987795
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 399994,
+      "samples_seconds": [
+        0.005528634996153414,
+        0.0054882429976714775,
+        0.005486600995936897
+      ],
+      "median_seconds": 0.0054882429976714775,
+      "min_seconds": 0.005486600995936897,
+      "max_seconds": 0.005528634996153414
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 399994,
+      "samples_seconds": [
+        0.022109418001491576,
+        0.022051566003938206,
+        0.022116720996564254
+      ],
+      "median_seconds": 0.022109418001491576,
+      "min_seconds": 0.022051566003938206,
+      "max_seconds": 0.022116720996564254
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_repeat",
+      "operation": "normalize_arabic",
+      "chars": 399994,
+      "samples_seconds": [
+        0.0006678090066998266,
+        0.0006639199928031303,
+        0.000658456003293395
+      ],
+      "median_seconds": 0.0006639199928031303,
+      "min_seconds": 0.000658456003293395,
+      "max_seconds": 0.0006678090066998266
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_repeat",
+      "operation": "normalize_english",
+      "chars": 399994,
+      "samples_seconds": [
+        0.18857203800143907,
+        0.18658790799963754,
+        0.18913800099835498
+      ],
+      "median_seconds": 0.18857203800143907,
+      "min_seconds": 0.18658790799963754,
+      "max_seconds": 0.18913800099835498
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_repeat",
+      "operation": "tokenize",
+      "chars": 399994,
+      "samples_seconds": [
+        0.07763693799643079,
+        0.07771871599834412,
+        0.07748267900024075
+      ],
+      "median_seconds": 0.07763693799643079,
+      "min_seconds": 0.07748267900024075,
+      "max_seconds": 0.07771871599834412
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_repeat",
+      "operation": "analyze_text",
+      "chars": 399994,
+      "samples_seconds": [
+        0.08540443899983075,
+        0.08534308300295379,
+        0.08525825299875578
+      ],
+      "median_seconds": 0.08534308300295379,
+      "min_seconds": 0.08525825299875578,
+      "max_seconds": 0.08540443899983075
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_then_punct",
+      "operation": "clean_text_all_removals",
+      "chars": 400007,
+      "samples_seconds": [
+        0.09790480299852788,
+        0.09776516400597757,
+        0.09690623899950879
+      ],
+      "median_seconds": 0.09776516400597757,
+      "min_seconds": 0.09690623899950879,
+      "max_seconds": 0.09790480299852788
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_then_punct",
+      "operation": "clean_text_defaults",
+      "chars": 400007,
+      "samples_seconds": [
+        0.022023210003681015,
+        0.021953543000563513,
+        0.022042885000701062
+      ],
+      "median_seconds": 0.022023210003681015,
+      "min_seconds": 0.021953543000563513,
+      "max_seconds": 0.022042885000701062
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_then_punct",
+      "operation": "normalize_arabic",
+      "chars": 400007,
+      "samples_seconds": [
+        0.0006679409998469055,
+        0.0006582419955520891,
+        0.0006493480032077059
+      ],
+      "median_seconds": 0.0006582419955520891,
+      "min_seconds": 0.0006493480032077059,
+      "max_seconds": 0.0006679409998469055
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_then_punct",
+      "operation": "normalize_english",
+      "chars": 400007,
+      "samples_seconds": [
+        0.06935000500379829,
+        0.06950804599910043,
+        0.06911496799875749
+      ],
+      "median_seconds": 0.06935000500379829,
+      "min_seconds": 0.06911496799875749,
+      "max_seconds": 0.06950804599910043
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_then_punct",
+      "operation": "tokenize",
+      "chars": 400007,
+      "samples_seconds": [
+        0.12733523800125113,
+        0.12731680200522533,
+        0.12694750999798998
+      ],
+      "median_seconds": 0.12731680200522533,
+      "min_seconds": 0.12694750999798998,
+      "max_seconds": 0.12733523800125113
+    },
+    {
+      "size_requested": 400000,
+      "case": "scheme_then_punct",
+      "operation": "analyze_text",
+      "chars": 400007,
+      "samples_seconds": [
+        0.0461318570014555,
+        0.0462292640004307,
+        0.04622927200398408
+      ],
+      "median_seconds": 0.0462292640004307,
+      "min_seconds": 0.0461318570014555,
+      "max_seconds": 0.04622927200398408
+    },
+    {
+      "size_requested": 400000,
+      "case": "www_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.005522053994354792,
+        0.005517041005077772,
+        0.00549411699466873
+      ],
+      "median_seconds": 0.005517041005077772,
+      "min_seconds": 0.00549411699466873,
+      "max_seconds": 0.005522053994354792
+    },
+    {
+      "size_requested": 400000,
+      "case": "www_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.022004167003615294,
+        0.022104454998043366,
+        0.022140942004625686
+      ],
+      "median_seconds": 0.022104454998043366,
+      "min_seconds": 0.022004167003615294,
+      "max_seconds": 0.022140942004625686
+    },
+    {
+      "size_requested": 400000,
+      "case": "www_repeat",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0006654210010310635,
+        0.0006564699942828156,
+        0.0006543039999087341
+      ],
+      "median_seconds": 0.0006564699942828156,
+      "min_seconds": 0.0006543039999087341,
+      "max_seconds": 0.0006654210010310635
+    },
+    {
+      "size_requested": 400000,
+      "case": "www_repeat",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.22241455299808877,
+        0.22272880699892994,
+        0.22280174800107488
+      ],
+      "median_seconds": 0.22272880699892994,
+      "min_seconds": 0.22241455299808877,
+      "max_seconds": 0.22280174800107488
+    },
+    {
+      "size_requested": 400000,
+      "case": "www_repeat",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.07396305900329025,
+        0.0718843030044809,
+        0.0721987210054067
+      ],
+      "median_seconds": 0.0721987210054067,
+      "min_seconds": 0.0718843030044809,
+      "max_seconds": 0.07396305900329025
+    },
+    {
+      "size_requested": 400000,
+      "case": "www_repeat",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.11748126900056377,
+        0.11848659299721476,
+        0.11943995500041638
+      ],
+      "median_seconds": 0.11848659299721476,
+      "min_seconds": 0.11748126900056377,
+      "max_seconds": 0.11943995500041638
+    },
+    {
+      "size_requested": 400000,
+      "case": "at_signs",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.11989778599672718,
+        0.12008209199848352,
+        0.1200327480037231
+      ],
+      "median_seconds": 0.1200327480037231,
+      "min_seconds": 0.11989778599672718,
+      "max_seconds": 0.12008209199848352
+    },
+    {
+      "size_requested": 400000,
+      "case": "at_signs",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.022059655995690264,
+        0.021909852999669965,
+        0.02212433500244515
+      ],
+      "median_seconds": 0.022059655995690264,
+      "min_seconds": 0.021909852999669965,
+      "max_seconds": 0.02212433500244515
+    },
+    {
+      "size_requested": 400000,
+      "case": "at_signs",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0006823889998486266,
+        0.0006529340025736019,
+        0.0006517940055346116
+      ],
+      "median_seconds": 0.0006529340025736019,
+      "min_seconds": 0.0006517940055346116,
+      "max_seconds": 0.0006823889998486266
+    },
+    {
+      "size_requested": 400000,
+      "case": "at_signs",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.06948240600468125,
+        0.06988976900174748,
+        0.07002925199776655
+      ],
+      "median_seconds": 0.06988976900174748,
+      "min_seconds": 0.06948240600468125,
+      "max_seconds": 0.07002925199776655
+    },
+    {
+      "size_requested": 400000,
+      "case": "at_signs",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.12663181999960216,
+        0.12642037300247466,
+        0.12687902399920858
+      ],
+      "median_seconds": 0.12663181999960216,
+      "min_seconds": 0.12642037300247466,
+      "max_seconds": 0.12687902399920858
+    },
+    {
+      "size_requested": 400000,
+      "case": "at_signs",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.09213051499682479,
+        0.09175999199942453,
+        0.09184831700258655
+      ],
+      "median_seconds": 0.09184831700258655,
+      "min_seconds": 0.09175999199942453,
+      "max_seconds": 0.09213051499682479
+    },
+    {
+      "size_requested": 400000,
+      "case": "a_at_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.1445822899986524,
+        0.1463046930002747,
+        0.14399450199562125
+      ],
+      "median_seconds": 0.1445822899986524,
+      "min_seconds": 0.14399450199562125,
+      "max_seconds": 0.1463046930002747
+    },
+    {
+      "size_requested": 400000,
+      "case": "a_at_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.02194217099895468,
+        0.02199173700500978,
+        0.021991112000250723
+      ],
+      "median_seconds": 0.021991112000250723,
+      "min_seconds": 0.02194217099895468,
+      "max_seconds": 0.02199173700500978
+    },
+    {
+      "size_requested": 400000,
+      "case": "a_at_repeat",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0006737500007147901,
+        0.0006485690028057434,
+        0.0006504970006062649
+      ],
+      "median_seconds": 0.0006504970006062649,
+      "min_seconds": 0.0006485690028057434,
+      "max_seconds": 0.0006737500007147901
+    },
+    {
+      "size_requested": 400000,
+      "case": "a_at_repeat",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.17013523499917937,
+        0.1712674149966915,
+        0.17061601499881363
+      ],
+      "median_seconds": 0.17061601499881363,
+      "min_seconds": 0.17013523499917937,
+      "max_seconds": 0.1712674149966915
+    },
+    {
+      "size_requested": 400000,
+      "case": "a_at_repeat",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.13158312100131297,
+        0.13155602000188082,
+        0.13179270499676932
+      ],
+      "median_seconds": 0.13158312100131297,
+      "min_seconds": 0.13155602000188082,
+      "max_seconds": 0.13179270499676932
+    },
+    {
+      "size_requested": 400000,
+      "case": "a_at_repeat",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.16993825400277274,
+        0.1703218469992862,
+        0.17105263600387843
+      ],
+      "median_seconds": 0.1703218469992862,
+      "min_seconds": 0.16993825400277274,
+      "max_seconds": 0.17105263600387843
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_like_run",
+      "operation": "clean_text_all_removals",
+      "chars": 400001,
+      "samples_seconds": [
+        0.12258082199696219,
+        0.1237145609993604,
+        0.12549448799836682
+      ],
+      "median_seconds": 0.1237145609993604,
+      "min_seconds": 0.12258082199696219,
+      "max_seconds": 0.12549448799836682
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_like_run",
+      "operation": "clean_text_defaults",
+      "chars": 400001,
+      "samples_seconds": [
+        0.021929042995907366,
+        0.02186040100059472,
+        0.021865775001060683
+      ],
+      "median_seconds": 0.021865775001060683,
+      "min_seconds": 0.02186040100059472,
+      "max_seconds": 0.021929042995907366
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_like_run",
+      "operation": "normalize_arabic",
+      "chars": 400001,
+      "samples_seconds": [
+        0.0006751109976903535,
+        0.0006525319986394607,
+        0.0006541150069097057
+      ],
+      "median_seconds": 0.0006541150069097057,
+      "min_seconds": 0.0006525319986394607,
+      "max_seconds": 0.0006751109976903535
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_like_run",
+      "operation": "normalize_english",
+      "chars": 400001,
+      "samples_seconds": [
+        0.27061185800266685,
+        0.27161457200418226,
+        0.2701161860022694
+      ],
+      "median_seconds": 0.27061185800266685,
+      "min_seconds": 0.2701161860022694,
+      "max_seconds": 0.27161457200418226
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_like_run",
+      "operation": "tokenize",
+      "chars": 400001,
+      "samples_seconds": [
+        0.003308450999611523,
+        0.0032830650015966967,
+        0.003290226995886769
+      ],
+      "median_seconds": 0.003290226995886769,
+      "min_seconds": 0.0032830650015966967,
+      "max_seconds": 0.003308450999611523
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_like_run",
+      "operation": "analyze_text",
+      "chars": 400001,
+      "samples_seconds": [
+        0.043112979001307394,
+        0.04316265099623706,
+        0.043194395999307744
+      ],
+      "median_seconds": 0.04316265099623706,
+      "min_seconds": 0.043112979001307394,
+      "max_seconds": 0.043194395999307744
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_domain_run",
+      "operation": "clean_text_all_removals",
+      "chars": 400002,
+      "samples_seconds": [
+        0.03581714200117858,
+        0.026832139999896754,
+        0.026042185003461782
+      ],
+      "median_seconds": 0.026832139999896754,
+      "min_seconds": 0.026042185003461782,
+      "max_seconds": 0.03581714200117858
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_domain_run",
+      "operation": "clean_text_defaults",
+      "chars": 400002,
+      "samples_seconds": [
+        0.02198047099955147,
+        0.022032112996384967,
+        0.021933637995971367
+      ],
+      "median_seconds": 0.02198047099955147,
+      "min_seconds": 0.021933637995971367,
+      "max_seconds": 0.022032112996384967
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_domain_run",
+      "operation": "normalize_arabic",
+      "chars": 400002,
+      "samples_seconds": [
+        0.0006674409960396588,
+        0.0006512030013254844,
+        0.0006635099998675287
+      ],
+      "median_seconds": 0.0006635099998675287,
+      "min_seconds": 0.0006512030013254844,
+      "max_seconds": 0.0006674409960396588
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_domain_run",
+      "operation": "normalize_english",
+      "chars": 400002,
+      "samples_seconds": [
+        0.17091082399565494,
+        0.16935948299942538,
+        0.16906768600165378
+      ],
+      "median_seconds": 0.16935948299942538,
+      "min_seconds": 0.16906768600165378,
+      "max_seconds": 0.17091082399565494
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_domain_run",
+      "operation": "tokenize",
+      "chars": 400002,
+      "samples_seconds": [
+        0.13218259200220928,
+        0.13207553499523783,
+        0.13199910699768225
+      ],
+      "median_seconds": 0.13207553499523783,
+      "min_seconds": 0.13199910699768225,
+      "max_seconds": 0.13218259200220928
+    },
+    {
+      "size_requested": 400000,
+      "case": "email_domain_run",
+      "operation": "analyze_text",
+      "chars": 400002,
+      "samples_seconds": [
+        0.18732157899648882,
+        0.18752866899740184,
+        0.18729339499986963
+      ],
+      "median_seconds": 0.18732157899648882,
+      "min_seconds": 0.18729339499986963,
+      "max_seconds": 0.18752866899740184
+    },
+    {
+      "size_requested": 400000,
+      "case": "lt_run",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.15802095899562119,
+        0.15874000800249632,
+        0.1720596259983722
+      ],
+      "median_seconds": 0.15874000800249632,
+      "min_seconds": 0.15802095899562119,
+      "max_seconds": 0.1720596259983722
+    },
+    {
+      "size_requested": 400000,
+      "case": "lt_run",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.022157720995892305,
+        0.021919312006502878,
+        0.021986009000102058
+      ],
+      "median_seconds": 0.021986009000102058,
+      "min_seconds": 0.021919312006502878,
+      "max_seconds": 0.022157720995892305
+    },
+    {
+      "size_requested": 400000,
+      "case": "lt_run",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0007797889993526042,
+        0.000656052005069796,
+        0.0006519169983221218
+      ],
+      "median_seconds": 0.000656052005069796,
+      "min_seconds": 0.0006519169983221218,
+      "max_seconds": 0.0007797889993526042
+    },
+    {
+      "size_requested": 400000,
+      "case": "lt_run",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.26527431399881607,
+        0.26690846600104123,
+        0.2663998879943392
+      ],
+      "median_seconds": 0.2663998879943392,
+      "min_seconds": 0.26527431399881607,
+      "max_seconds": 0.26690846600104123
+    },
+    {
+      "size_requested": 400000,
+      "case": "lt_run",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.12613591000263114,
+        0.1258562980001443,
+        0.12530933000380173
+      ],
+      "median_seconds": 0.1258562980001443,
+      "min_seconds": 0.12530933000380173,
+      "max_seconds": 0.12613591000263114
+    },
+    {
+      "size_requested": 400000,
+      "case": "lt_run",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.09140850399853662,
+        0.09157406099984655,
+        0.09139664800022729
+      ],
+      "median_seconds": 0.09140850399853662,
+      "min_seconds": 0.09139664800022729,
+      "max_seconds": 0.09157406099984655
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_open_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.1484218410041649,
+        0.14774237299570814,
+        0.14699480399576714
+      ],
+      "median_seconds": 0.14774237299570814,
+      "min_seconds": 0.14699480399576714,
+      "max_seconds": 0.1484218410041649
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_open_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.021872470999369398,
+        0.02194263799901819,
+        0.02194281099946238
+      ],
+      "median_seconds": 0.02194263799901819,
+      "min_seconds": 0.021872470999369398,
+      "max_seconds": 0.02194281099946238
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_open_repeat",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0006721829995512962,
+        0.0006529500024043955,
+        0.0006534750064020045
+      ],
+      "median_seconds": 0.0006534750064020045,
+      "min_seconds": 0.0006529500024043955,
+      "max_seconds": 0.0006721829995512962
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_open_repeat",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.4142107460065745,
+        0.4166720709981746,
+        0.41111630399973365
+      ],
+      "median_seconds": 0.4142107460065745,
+      "min_seconds": 0.41111630399973365,
+      "max_seconds": 0.4166720709981746
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_open_repeat",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.13165606199618196,
+        0.1320298099963111,
+        0.13190296300308546
+      ],
+      "median_seconds": 0.13190296300308546,
+      "min_seconds": 0.13165606199618196,
+      "max_seconds": 0.1320298099963111
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_open_repeat",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.17006262399809202,
+        0.16865012599737383,
+        0.16745344900118653
+      ],
+      "median_seconds": 0.16865012599737383,
+      "min_seconds": 0.16745344900118653,
+      "max_seconds": 0.17006262399809202
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_no_close",
+      "operation": "clean_text_all_removals",
+      "chars": 400003,
+      "samples_seconds": [
+        0.12687434800318442,
+        0.12759124799777055,
+        0.12848120400303742
+      ],
+      "median_seconds": 0.12759124799777055,
+      "min_seconds": 0.12687434800318442,
+      "max_seconds": 0.12848120400303742
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_no_close",
+      "operation": "clean_text_defaults",
+      "chars": 400003,
+      "samples_seconds": [
+        0.021976574003929272,
+        0.02199713599839015,
+        0.02206235600169748
+      ],
+      "median_seconds": 0.02199713599839015,
+      "min_seconds": 0.021976574003929272,
+      "max_seconds": 0.02206235600169748
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_no_close",
+      "operation": "normalize_arabic",
+      "chars": 400003,
+      "samples_seconds": [
+        0.0006889450014568865,
+        0.0006575200022780336,
+        0.0006514900014735758
+      ],
+      "median_seconds": 0.0006575200022780336,
+      "min_seconds": 0.0006514900014735758,
+      "max_seconds": 0.0006889450014568865
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_no_close",
+      "operation": "normalize_english",
+      "chars": 400003,
+      "samples_seconds": [
+        0.2663772119994974,
+        0.26791138899716316,
+        0.26723634300287813
+      ],
+      "median_seconds": 0.26723634300287813,
+      "min_seconds": 0.2663772119994974,
+      "max_seconds": 0.26791138899716316
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_no_close",
+      "operation": "tokenize",
+      "chars": 400003,
+      "samples_seconds": [
+        0.0032992939959513023,
+        0.0032729320009821095,
+        0.003280037999502383
+      ],
+      "median_seconds": 0.003280037999502383,
+      "min_seconds": 0.0032729320009821095,
+      "max_seconds": 0.0032992939959513023
+    },
+    {
+      "size_requested": 400000,
+      "case": "tag_no_close",
+      "operation": "analyze_text",
+      "chars": 400003,
+      "samples_seconds": [
+        0.04373518600186799,
+        0.042932062002364546,
+        0.043067532998975366
+      ],
+      "median_seconds": 0.043067532998975366,
+      "min_seconds": 0.042932062002364546,
+      "max_seconds": 0.04373518600186799
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_open_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.12616055200487608,
+        0.1231939070057706,
+        0.12354628100001719
+      ],
+      "median_seconds": 0.12354628100001719,
+      "min_seconds": 0.1231939070057706,
+      "max_seconds": 0.12616055200487608
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_open_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.021835917999851517,
+        0.021845287999894936,
+        0.021988093001709785
+      ],
+      "median_seconds": 0.021845287999894936,
+      "min_seconds": 0.021835917999851517,
+      "max_seconds": 0.021988093001709785
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_open_repeat",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0006716739953844808,
+        0.0006521210016217083,
+        0.000646155996946618
+      ],
+      "median_seconds": 0.0006521210016217083,
+      "min_seconds": 0.000646155996946618,
+      "max_seconds": 0.0006716739953844808
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_open_repeat",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.12154072699922835,
+        0.12203361000138102,
+        0.1214399640011834
+      ],
+      "median_seconds": 0.12154072699922835,
+      "min_seconds": 0.1214399640011834,
+      "max_seconds": 0.12203361000138102
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_open_repeat",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.12653018799755955,
+        0.1266315350003424,
+        0.12655135699606035
+      ],
+      "median_seconds": 0.12655135699606035,
+      "min_seconds": 0.12653018799755955,
+      "max_seconds": 0.1266315350003424
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_open_repeat",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.09961855100118555,
+        0.09970636000070954,
+        0.10034218700457131
+      ],
+      "median_seconds": 0.09970636000070954,
+      "min_seconds": 0.09961855100118555,
+      "max_seconds": 0.10034218700457131
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_unterminated",
+      "operation": "clean_text_all_removals",
+      "chars": 400004,
+      "samples_seconds": [
+        0.12218452099477872,
+        0.1219040709984256,
+        0.12212518299929798
+      ],
+      "median_seconds": 0.12212518299929798,
+      "min_seconds": 0.1219040709984256,
+      "max_seconds": 0.12218452099477872
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_unterminated",
+      "operation": "clean_text_defaults",
+      "chars": 400004,
+      "samples_seconds": [
+        0.021911837997322436,
+        0.02189091500622453,
+        0.021881438995478675
+      ],
+      "median_seconds": 0.02189091500622453,
+      "min_seconds": 0.021881438995478675,
+      "max_seconds": 0.021911837997322436
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_unterminated",
+      "operation": "normalize_arabic",
+      "chars": 400004,
+      "samples_seconds": [
+        0.0006747999941580929,
+        0.0006491269959951751,
+        0.000654960997053422
+      ],
+      "median_seconds": 0.000654960997053422,
+      "min_seconds": 0.0006491269959951751,
+      "max_seconds": 0.0006747999941580929
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_unterminated",
+      "operation": "normalize_english",
+      "chars": 400004,
+      "samples_seconds": [
+        0.27209005400072783,
+        0.2726752000016859,
+        0.26305059600417735
+      ],
+      "median_seconds": 0.27209005400072783,
+      "min_seconds": 0.26305059600417735,
+      "max_seconds": 0.2726752000016859
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_unterminated",
+      "operation": "tokenize",
+      "chars": 400004,
+      "samples_seconds": [
+        0.0033510590001242235,
+        0.00331074000132503,
+        0.003315588997793384
+      ],
+      "median_seconds": 0.003315588997793384,
+      "min_seconds": 0.00331074000132503,
+      "max_seconds": 0.0033510590001242235
+    },
+    {
+      "size_requested": 400000,
+      "case": "comment_unterminated",
+      "operation": "analyze_text",
+      "chars": 400004,
+      "samples_seconds": [
+        0.04404362300556386,
+        0.04208520599786425,
+        0.043467134004458785
+      ],
+      "median_seconds": 0.043467134004458785,
+      "min_seconds": 0.04208520599786425,
+      "max_seconds": 0.04404362300556386
+    },
+    {
+      "size_requested": 400000,
+      "case": "digits_run",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.030225806003727484,
+        0.030155786997056566,
+        0.03034080599900335
+      ],
+      "median_seconds": 0.030225806003727484,
+      "min_seconds": 0.030155786997056566,
+      "max_seconds": 0.03034080599900335
+    },
+    {
+      "size_requested": 400000,
+      "case": "digits_run",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.02205505399615504,
+        0.02205828599835513,
+        0.022095002997957636
+      ],
+      "median_seconds": 0.02205828599835513,
+      "min_seconds": 0.02205505399615504,
+      "max_seconds": 0.022095002997957636
+    },
+    {
+      "size_requested": 400000,
+      "case": "digits_run",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0006697539938613772,
+        0.0006562650014529936,
+        0.0006461810044129379
+      ],
+      "median_seconds": 0.0006562650014529936,
+      "min_seconds": 0.0006461810044129379,
+      "max_seconds": 0.0006697539938613772
+    },
+    {
+      "size_requested": 400000,
+      "case": "digits_run",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.27381168700230774,
+        0.27496537899423856,
+        0.27440141799888806
+      ],
+      "median_seconds": 0.27440141799888806,
+      "min_seconds": 0.27381168700230774,
+      "max_seconds": 0.27496537899423856
+    },
+    {
+      "size_requested": 400000,
+      "case": "digits_run",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.02315469200402731,
+        0.023190269006590825,
+        0.02318182599992724
+      ],
+      "median_seconds": 0.02318182599992724,
+      "min_seconds": 0.02315469200402731,
+      "max_seconds": 0.023190269006590825
+    },
+    {
+      "size_requested": 400000,
+      "case": "digits_run",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.06320877200050745,
+        0.06311435799580067,
+        0.06314793299679877
+      ],
+      "median_seconds": 0.06314793299679877,
+      "min_seconds": 0.06311435799580067,
+      "max_seconds": 0.06320877200050745
+    },
+    {
+      "size_requested": 400000,
+      "case": "digit_dot_repeat",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.03977668099832954,
+        0.039378902001772076,
+        0.039458382001612335
+      ],
+      "median_seconds": 0.039458382001612335,
+      "min_seconds": 0.039378902001772076,
+      "max_seconds": 0.03977668099832954
+    },
+    {
+      "size_requested": 400000,
+      "case": "digit_dot_repeat",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.02210411000123713,
+        0.022011068002029788,
+        0.022191738004039507
+      ],
+      "median_seconds": 0.02210411000123713,
+      "min_seconds": 0.022011068002029788,
+      "max_seconds": 0.022191738004039507
+    },
+    {
+      "size_requested": 400000,
+      "case": "digit_dot_repeat",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0006818570036557503,
+        0.000664419996610377,
+        0.0006539349997183308
+      ],
+      "median_seconds": 0.000664419996610377,
+      "min_seconds": 0.0006539349997183308,
+      "max_seconds": 0.0006818570036557503
+    },
+    {
+      "size_requested": 400000,
+      "case": "digit_dot_repeat",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.172509876996628,
+        0.17367781299981289,
+        0.1732464350061491
+      ],
+      "median_seconds": 0.1732464350061491,
+      "min_seconds": 0.172509876996628,
+      "max_seconds": 0.17367781299981289
+    },
+    {
+      "size_requested": 400000,
+      "case": "digit_dot_repeat",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.009301931000663899,
+        0.009209183997882064,
+        0.009235028999682982
+      ],
+      "median_seconds": 0.009235028999682982,
+      "min_seconds": 0.009209183997882064,
+      "max_seconds": 0.009301931000663899
+    },
+    {
+      "size_requested": 400000,
+      "case": "digit_dot_repeat",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.06257934500172269,
+        0.06177699999534525,
+        0.06279998199897818
+      ],
+      "median_seconds": 0.06257934500172269,
+      "min_seconds": 0.06177699999534525,
+      "max_seconds": 0.06279998199897818
+    },
+    {
+      "size_requested": 400000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "clean_text_all_removals",
+      "chars": 399999,
+      "samples_seconds": [
+        0.12039460700179916,
+        0.12055502899602288,
+        0.12168174299586099
+      ],
+      "median_seconds": 0.12055502899602288,
+      "min_seconds": 0.12039460700179916,
+      "max_seconds": 0.12168174299586099
+    },
+    {
+      "size_requested": 400000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "clean_text_defaults",
+      "chars": 399999,
+      "samples_seconds": [
+        0.02209443700121483,
+        0.02198168599716155,
+        0.021998907999659423
+      ],
+      "median_seconds": 0.021998907999659423,
+      "min_seconds": 0.02198168599716155,
+      "max_seconds": 0.02209443700121483
+    },
+    {
+      "size_requested": 400000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "normalize_arabic",
+      "chars": 399999,
+      "samples_seconds": [
+        0.0006699420046061277,
+        0.0006548050005221739,
+        0.0006547310040332377
+      ],
+      "median_seconds": 0.0006548050005221739,
+      "min_seconds": 0.0006547310040332377,
+      "max_seconds": 0.0006699420046061277
+    },
+    {
+      "size_requested": 400000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "normalize_english",
+      "chars": 399999,
+      "samples_seconds": [
+        0.13936964199820068,
+        0.14019049500348046,
+        0.1409543260015198
+      ],
+      "median_seconds": 0.14019049500348046,
+      "min_seconds": 0.13936964199820068,
+      "max_seconds": 0.1409543260015198
+    },
+    {
+      "size_requested": 400000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "tokenize",
+      "chars": 399999,
+      "samples_seconds": [
+        0.13309004899929278,
+        0.13304183799482416,
+        0.13326028300070902
+      ],
+      "median_seconds": 0.13309004899929278,
+      "min_seconds": 0.13304183799482416,
+      "max_seconds": 0.13326028300070902
+    },
+    {
+      "size_requested": 400000,
+      "case": "hyphen_apostrophe_run",
+      "operation": "analyze_text",
+      "chars": 399999,
+      "samples_seconds": [
+        0.1370778380005504,
+        0.1370510650012875,
+        0.13485958199453307
+      ],
+      "median_seconds": 0.1370510650012875,
+      "min_seconds": 0.13485958199453307,
+      "max_seconds": 0.1370778380005504
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_marks",
+      "operation": "clean_text_all_removals",
+      "chars": 400001,
+      "samples_seconds": [
+        0.2336408359988127,
+        0.23443272699660156,
+        0.2323666800002684
+      ],
+      "median_seconds": 0.2336408359988127,
+      "min_seconds": 0.2323666800002684,
+      "max_seconds": 0.23443272699660156
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_marks",
+      "operation": "clean_text_defaults",
+      "chars": 400001,
+      "samples_seconds": [
+        0.08566054599941708,
+        0.08581364100245992,
+        0.08589582100103144
+      ],
+      "median_seconds": 0.08581364100245992,
+      "min_seconds": 0.08566054599941708,
+      "max_seconds": 0.08589582100103144
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_marks",
+      "operation": "normalize_arabic",
+      "chars": 400001,
+      "samples_seconds": [
+        0.0662739569961559,
+        0.06635449600435095,
+        0.06633762599813053
+      ],
+      "median_seconds": 0.06633762599813053,
+      "min_seconds": 0.0662739569961559,
+      "max_seconds": 0.06635449600435095
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_marks",
+      "operation": "normalize_english",
+      "chars": 400001,
+      "samples_seconds": [
+        0.35462259899941273,
+        0.3555659760022536,
+        0.35789111600024626
+      ],
+      "median_seconds": 0.3555659760022536,
+      "min_seconds": 0.35462259899941273,
+      "max_seconds": 0.35789111600024626
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_marks",
+      "operation": "tokenize",
+      "chars": 400001,
+      "samples_seconds": [
+        0.002459452996845357,
+        0.0024295059993164614,
+        0.002438399998936802
+      ],
+      "median_seconds": 0.002438399998936802,
+      "min_seconds": 0.0024295059993164614,
+      "max_seconds": 0.002459452996845357
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_marks",
+      "operation": "analyze_text",
+      "chars": 400001,
+      "samples_seconds": [
+        0.187669859995367,
+        0.18526446000032593,
+        0.1847432709982968
+      ],
+      "median_seconds": 0.18526446000032593,
+      "min_seconds": 0.1847432709982968,
+      "max_seconds": 0.187669859995367
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_tatweel_marks",
+      "operation": "clean_text_all_removals",
+      "chars": 399999,
+      "samples_seconds": [
+        0.2249746240049717,
+        0.22459845699631842,
+        0.22545636400172953
+      ],
+      "median_seconds": 0.2249746240049717,
+      "min_seconds": 0.22459845699631842,
+      "max_seconds": 0.22545636400172953
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_tatweel_marks",
+      "operation": "clean_text_defaults",
+      "chars": 399999,
+      "samples_seconds": [
+        0.08789941299619386,
+        0.08761585300089791,
+        0.08755467700393638
+      ],
+      "median_seconds": 0.08761585300089791,
+      "min_seconds": 0.08755467700393638,
+      "max_seconds": 0.08789941299619386
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_tatweel_marks",
+      "operation": "normalize_arabic",
+      "chars": 399999,
+      "samples_seconds": [
+        0.09859543100174051,
+        0.09842746899812482,
+        0.09821389699936844
+      ],
+      "median_seconds": 0.09842746899812482,
+      "min_seconds": 0.09821389699936844,
+      "max_seconds": 0.09859543100174051
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_tatweel_marks",
+      "operation": "normalize_english",
+      "chars": 399999,
+      "samples_seconds": [
+        0.333097283000825,
+        0.33048678699560696,
+        0.3344623329976457
+      ],
+      "median_seconds": 0.333097283000825,
+      "min_seconds": 0.33048678699560696,
+      "max_seconds": 0.3344623329976457
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_tatweel_marks",
+      "operation": "tokenize",
+      "chars": 399999,
+      "samples_seconds": [
+        0.0036830850003752857,
+        0.003654359003121499,
+        0.0036452269996516407
+      ],
+      "median_seconds": 0.003654359003121499,
+      "min_seconds": 0.0036452269996516407,
+      "max_seconds": 0.0036830850003752857
+    },
+    {
+      "size_requested": 400000,
+      "case": "alef_tatweel_marks",
+      "operation": "analyze_text",
+      "chars": 399999,
+      "samples_seconds": [
+        0.1909360799982096,
+        0.18979239000327652,
+        0.18904235099762445
+      ],
+      "median_seconds": 0.18979239000327652,
+      "min_seconds": 0.18904235099762445,
+      "max_seconds": 0.1909360799982096
+    },
+    {
+      "size_requested": 400000,
+      "case": "newlines",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.20442625299619976,
+        0.20369486400159076,
+        0.20325262199912686
+      ],
+      "median_seconds": 0.20369486400159076,
+      "min_seconds": 0.20325262199912686,
+      "max_seconds": 0.20442625299619976
+    },
+    {
+      "size_requested": 400000,
+      "case": "newlines",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.07839165400218917,
+        0.07845517600071616,
+        0.07801116200425895
+      ],
+      "median_seconds": 0.07839165400218917,
+      "min_seconds": 0.07801116200425895,
+      "max_seconds": 0.07845517600071616
+    },
+    {
+      "size_requested": 400000,
+      "case": "newlines",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0007001279955147766,
+        0.0006486760030384175,
+        0.0006516050052596256
+      ],
+      "median_seconds": 0.0006516050052596256,
+      "min_seconds": 0.0006486760030384175,
+      "max_seconds": 0.0007001279955147766
+    },
+    {
+      "size_requested": 400000,
+      "case": "newlines",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.2636474749961053,
+        0.2621929349988932,
+        0.255520788996364
+      ],
+      "median_seconds": 0.2621929349988932,
+      "min_seconds": 0.255520788996364,
+      "max_seconds": 0.2636474749961053
+    },
+    {
+      "size_requested": 400000,
+      "case": "newlines",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.029242586002510507,
+        0.029197755000495818,
+        0.029212424997240305
+      ],
+      "median_seconds": 0.029212424997240305,
+      "min_seconds": 0.029197755000495818,
+      "max_seconds": 0.029242586002510507
+    },
+    {
+      "size_requested": 400000,
+      "case": "newlines",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.08078000399837038,
+        0.08080551299644867,
+        0.08085690000007162
+      ],
+      "median_seconds": 0.08080551299644867,
+      "min_seconds": 0.08078000399837038,
+      "max_seconds": 0.08085690000007162
+    },
+    {
+      "size_requested": 400000,
+      "case": "spaces_newlines",
+      "operation": "clean_text_all_removals",
+      "chars": 400000,
+      "samples_seconds": [
+        0.20194933699531248,
+        0.20144290100142825,
+        0.2012786720006261
+      ],
+      "median_seconds": 0.20144290100142825,
+      "min_seconds": 0.2012786720006261,
+      "max_seconds": 0.20194933699531248
+    },
+    {
+      "size_requested": 400000,
+      "case": "spaces_newlines",
+      "operation": "clean_text_defaults",
+      "chars": 400000,
+      "samples_seconds": [
+        0.08061562800139654,
+        0.08062257799610961,
+        0.08009671999752754
+      ],
+      "median_seconds": 0.08061562800139654,
+      "min_seconds": 0.08009671999752754,
+      "max_seconds": 0.08062257799610961
+    },
+    {
+      "size_requested": 400000,
+      "case": "spaces_newlines",
+      "operation": "normalize_arabic",
+      "chars": 400000,
+      "samples_seconds": [
+        0.0007022119971225038,
+        0.0006589149998035282,
+        0.0006518590016639791
+      ],
+      "median_seconds": 0.0006589149998035282,
+      "min_seconds": 0.0006518590016639791,
+      "max_seconds": 0.0007022119971225038
+    },
+    {
+      "size_requested": 400000,
+      "case": "spaces_newlines",
+      "operation": "normalize_english",
+      "chars": 400000,
+      "samples_seconds": [
+        0.26046171500638593,
+        0.2575255159972585,
+        0.2588789880028344
+      ],
+      "median_seconds": 0.2588789880028344,
+      "min_seconds": 0.2575255159972585,
+      "max_seconds": 0.26046171500638593
+    },
+    {
+      "size_requested": 400000,
+      "case": "spaces_newlines",
+      "operation": "tokenize",
+      "chars": 400000,
+      "samples_seconds": [
+        0.029328605000046082,
+        0.029320957997697406,
+        0.029241847005323507
+      ],
+      "median_seconds": 0.029320957997697406,
+      "min_seconds": 0.029241847005323507,
+      "max_seconds": 0.029328605000046082
+    },
+    {
+      "size_requested": 400000,
+      "case": "spaces_newlines",
+      "operation": "analyze_text",
+      "chars": 400000,
+      "samples_seconds": [
+        0.05416868899919791,
+        0.054392861005908344,
+        0.054263701000309084
+      ],
+      "median_seconds": 0.054263701000309084,
+      "min_seconds": 0.05416868899919791,
+      "max_seconds": 0.054392861005908344
+    },
+    {
+      "size_requested": 400000,
+      "case": "mixed_junk",
+      "operation": "clean_text_all_removals",
+      "chars": 432000,
+      "samples_seconds": [
+        0.1815330039971741,
+        0.18193551000149455,
+        0.18118603799666744
+      ],
+      "median_seconds": 0.1815330039971741,
+      "min_seconds": 0.18118603799666744,
+      "max_seconds": 0.18193551000149455
+    },
+    {
+      "size_requested": 400000,
+      "case": "mixed_junk",
+      "operation": "clean_text_defaults",
+      "chars": 432000,
+      "samples_seconds": [
+        0.11412986399955116,
+        0.11383690100046806,
+        0.1136347339997883
+      ],
+      "median_seconds": 0.11383690100046806,
+      "min_seconds": 0.1136347339997883,
+      "max_seconds": 0.11412986399955116
+    },
+    {
+      "size_requested": 400000,
+      "case": "mixed_junk",
+      "operation": "normalize_arabic",
+      "chars": 432000,
+      "samples_seconds": [
+        0.06824579599924618,
+        0.06846077099908143,
+        0.06827482399967266
+      ],
+      "median_seconds": 0.06827482399967266,
+      "min_seconds": 0.06824579599924618,
+      "max_seconds": 0.06846077099908143
+    },
+    {
+      "size_requested": 400000,
+      "case": "mixed_junk",
+      "operation": "normalize_english",
+      "chars": 432000,
+      "samples_seconds": [
+        0.3231190379956388,
+        0.3215451659998507,
+        0.32138500800647307
+      ],
+      "median_seconds": 0.3215451659998507,
+      "min_seconds": 0.32138500800647307,
+      "max_seconds": 0.3231190379956388
+    },
+    {
+      "size_requested": 400000,
+      "case": "mixed_junk",
+      "operation": "tokenize",
+      "chars": 432000,
+      "samples_seconds": [
+        0.08847110899660038,
+        0.08827782700245734,
+        0.08872941500158049
+      ],
+      "median_seconds": 0.08847110899660038,
+      "min_seconds": 0.08827782700245734,
+      "max_seconds": 0.08872941500158049
+    },
+    {
+      "size_requested": 400000,
+      "case": "mixed_junk",
+      "operation": "analyze_text",
+      "chars": 432000,
+      "samples_seconds": [
+        0.25543593199836323,
+        0.2541450460048509,
+        0.2521977299984428
+      ],
+      "median_seconds": 0.2541450460048509,
+      "min_seconds": 0.2521977299984428,
+      "max_seconds": 0.25543593199836323
+    }
+  ]
+}

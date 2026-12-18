@@ -38,9 +38,10 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, fields
-from typing import Any, NoReturn
+from types import MappingProxyType
+from typing import NoReturn
 
 from aztext.exceptions import AzTextTypeError
 from aztext.tokenization.tokenizer import word_tokenize
@@ -52,29 +53,27 @@ from aztext.utils.validation import ensure_bool, ensure_str
 _SENTENCE_END = re.compile(r"(?<![.!?…؟۔])[.!?…؟۔]+[\"'’”»)\]]*(?=\s|\Z)")
 
 
-class _FrozenDict(dict[str, int]):
-    """A dict-compatible, read-only frequency mapping."""
+class _FrozenDict(Mapping[str, int]):
+    """A read-only mapping backed by an independent mapping proxy."""
 
-    __slots__ = ("_initialized",)
+    __slots__ = ("_data",)
+    _data: Mapping[str, int]
 
     def __init__(self, values: Mapping[str, int]) -> None:
-        if getattr(self, "_initialized", False):
+        if hasattr(self, "_data"):
             raise TypeError("frequency_distribution is already initialized")
-        dict.__init__(self, values)
-        object.__setattr__(self, "_initialized", True)
+        object.__setattr__(self, "_data", MappingProxyType(dict(values)))
 
-    def __setattr__(self, name: str, value: object) -> None:
+    def __setattr__(self, name: str, value: object) -> NoReturn:
         raise TypeError("frequency_distribution is read-only")
 
-    def __delattr__(self, name: str) -> None:
+    def __delattr__(self, name: str) -> NoReturn:
         raise TypeError("frequency_distribution is read-only")
 
     @staticmethod
-    def _immutable(*args: Any, **kwargs: Any) -> NoReturn:
+    def _immutable(*args: object, **kwargs: object) -> NoReturn:
         raise TypeError("frequency_distribution is read-only")
 
-    __setitem__ = _immutable
-    __delitem__ = _immutable
     clear = _immutable
     pop = _immutable
     popitem = _immutable
@@ -82,14 +81,26 @@ class _FrozenDict(dict[str, int]):
     update = _immutable
     __ior__ = _immutable
 
+    def __getitem__(self, key: str) -> int:
+        return self._data[key]
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._data)
+
+    def __len__(self) -> int:
+        return len(self._data)
+
+    def __repr__(self) -> str:
+        return repr(dict(self._data))
+
     def __copy__(self) -> _FrozenDict:
         return self
 
     def __deepcopy__(self, memo: dict[int, object]) -> _FrozenDict:
-        return _FrozenDict(dict(self))
+        return _FrozenDict(dict(self._data))
 
     def __reduce__(self) -> tuple[type[_FrozenDict], tuple[dict[str, int]]]:
-        return type(self), (dict(self),)
+        return type(self), (dict(self._data),)
 
 
 @dataclass(frozen=True)
