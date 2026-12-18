@@ -30,7 +30,7 @@
 
 ## الأنواع
 
-- `TextStatistics`: dataclass مجمدة تضم `char_count` و`non_whitespace_char_count` و`word_count` و`sentence_count` و`paragraph_count` و`average_token_length` و`unique_word_count` و`vocabulary_diversity` و`frequency_distribution`. خريطة التكرار للقراءة فقط. تعيد `to_dict()` قاموساً قابلاً للتسلسل بصيغة JSON، ونسخة مستقلة قابلة للتعديل من الخريطة.
+- `TextStatistics`: dataclass مجمدة تضم `char_count` و`non_whitespace_char_count` و`word_count` و`sentence_count` و`paragraph_count` و`average_token_length` و`unique_word_count` و`vocabulary_diversity` و`frequency_distribution`. الخاصية خريطة `Mapping` غير قابلة للتغيير وليست `dict`. استخدم `to_dict()` لتسلسل JSON؛ فهو يعيد قاموساً عادياً ونسخة مستقلة قابلة للتعديل من الخريطة.
 - `Keyword`: نوع `NamedTuple` بحقلَي `word: str` و`frequency: int`.
 - `TextPipeline(steps=None)`: خط معالجة؛ انظر أدناه. `Step(name, func)` هو dataclass مجمد.
 - `SIMILARITY_METHODS`: tuple ثابتة بأسماء `method` الصالحة.
@@ -56,6 +56,7 @@
 - `.pipe(func, *, name=None, **options)` يعيد Pipeline جديداً مع ربط الخيارات وإضافة الدالة.
 - `.process(text)` و`.process_many(texts)` و`pipeline(text)`؛ والخصائص `.steps` و`.step_names` و`len(pipeline)`.
 - فشل خطوة يطلق `PipelineError` يتضمن اسمها. أخطاء نوع الإدخال ترفع مباشرة.
+- تسلسل الخطوات ثابت بنيوياً، لكنه ليس ثباتاً عميقاً؛ قد تبقى الدوال وخياراتها المرتبطة والحالة الخارجية التي تلتقطها قابلة للتغيير.
 
 ## الوحدات منخفضة المستوى
 

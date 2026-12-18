@@ -55,4 +55,21 @@ python benchmarks/bench.py --repeat 7 --json benchmarks/results/py3.13.json
 
 ## فحص توسع التعابير النمطية
 
-في مراجعة الأمان، شُغلت ثمانية أشكال مدخلات عدائية عبر التنظيف (جميع عمليات الحذف) والتطبيع العربي والتجزئة والإحصاءات عند 100k و200k و400k محرف. أدى ضرب طول المدخل أربع مرات إلى زيادة الزمن بين 2.8x و4.9x لكل شكل، بما يتسق مع نمو خطي ودون نمو فوق خطي من نوع ReDoS. مثال `"a" + "." * n + "b"`: 0.029 ثم 0.056 ثم 0.141 ثانية. التفاصيل في [تقرير الأمان](https://github.com/azzam-mutlaq-dev/aztext/blob/main/SECURITY_AUDIT.md).
+يسجل [تقرير الأمان](https://github.com/azzam-mutlaq-dev/aztext/blob/main/SECURITY_AUDIT.md) قياسات تاريخية عند 100k و200k و400k محرف. لم يُحفظ برنامج القياس الأصلي أو عيناته الخام؛ لذلك لا يمكن إعادة إنتاج الأرقام نفسها من المستودع. لإجراء قياسات جديدة قابلة للتكرار، شغّل الأحمال الحتمية في [`benchmarks/regex_scaling.py`](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/regex_scaling.py):
+
+```bash
+PYTHONPATH=src python benchmarks/regex_scaling.py --repeat 3 \
+  --json /tmp/aztext-regex-scaling.json
+```
+
+يسجل البرنامج عينات كل عملية والوسيط وبيئة التشغيل. هذه قياسات جديدة ولا تستبدل الأرقام التاريخية.
+
+### تشغيل معاد القياس (2026-12-19)
+
+على CPython 3.12.3 وLinux 6.18.38+ (aarch64، glibc 2.39)، أنتج `--repeat 3` عدد 432
+سجلاً (24 شكل إدخال × 6 عمليات × 3 أحجام). تراوحت نسبة وسيط الزمن عند 400k إلى 100k
+بين 3.18x و4.30x عبر 144 زوجاً من شكل الإدخال والعملية، وكان الوسيط 4.00x. في حالة
+`dots_then_letter` وعملية `clean_text_all_removals`، كانت الأزمنة 0.0263 و0.0524 و0.1051
+ثانية عند 100k و200k و400k نقطة Unicode. يتضمن [ملف JSON الخام](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/results/regex_scaling_py3.12.json)
+كل عينة والأمر وبيئة التشغيل. هذه ملاحظة من جهاز واحد، وليست برهاناً على التعقيد التقاربي
+ولا عتبة أداء في CI.

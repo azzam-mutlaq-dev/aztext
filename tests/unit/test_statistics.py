@@ -1,6 +1,8 @@
 import copy
 import dataclasses
 import json
+import pickle
+from collections.abc import Mapping
 
 import pytest
 
@@ -130,7 +132,7 @@ def test_frequency_distribution_is_a_read_only_independent_copy():
     source = {"one": 1}
     stats = TextStatistics(3, 3, 1, 1, 1, 3.0, 1, 1.0, source)
     source["two"] = 2
-    assert isinstance(stats.frequency_distribution, dict)
+    assert isinstance(stats.frequency_distribution, Mapping)
     assert dict(stats.frequency_distribution) == {"one": 1}
     with pytest.raises(TypeError):
         stats.frequency_distribution["one"] = 10  # type: ignore[index]
@@ -138,6 +140,19 @@ def test_frequency_distribution_is_a_read_only_independent_copy():
         stats.frequency_distribution.update({"two": 2})
     with pytest.raises(TypeError, match="already initialized"):
         stats.frequency_distribution.__init__({"changed": 9})
+    for mutate in (
+        lambda: dict.__setitem__(stats.frequency_distribution, "two", 2),
+        lambda: dict.update(stats.frequency_distribution, {"two": 2}),
+        lambda: dict.__delitem__(stats.frequency_distribution, "one"),
+        lambda: dict.clear(stats.frequency_distribution),
+        lambda: dict.pop(stats.frequency_distribution, "one"),
+        lambda: dict.popitem(stats.frequency_distribution),
+        lambda: dict.setdefault(stats.frequency_distribution, "two", 2),
+        lambda: dict.__ior__(stats.frequency_distribution, {"two": 2}),
+        lambda: dict.__init__(stats.frequency_distribution, {"changed": 9}),
+    ):
+        with pytest.raises(TypeError):
+            mutate()
     with pytest.raises(TypeError, match="read-only"):
         stats.frequency_distribution._initialized = False
     with pytest.raises(TypeError, match="read-only"):
@@ -147,10 +162,14 @@ def test_frequency_distribution_is_a_read_only_independent_copy():
     assert isinstance(exported["frequency_distribution"], dict)
     exported["frequency_distribution"]["one"] = 99  # type: ignore[index]
     assert dict(stats.frequency_distribution) == {"one": 1}
-    assert json.loads(json.dumps(stats.frequency_distribution)) == {"one": 1}
+    assert json.loads(json.dumps(dict(stats.frequency_distribution))) == {"one": 1}
     assert dataclasses.asdict(stats)["frequency_distribution"] == {"one": 1}
     assert copy.copy(stats.frequency_distribution) is stats.frequency_distribution
     assert copy.deepcopy(stats.frequency_distribution) == {"one": 1}
+    restored = pickle.loads(pickle.dumps(stats.frequency_distribution))  # noqa: S301 # nosec B301 — roundtrip uses only local trusted bytes
+    assert restored == stats.frequency_distribution
+    with pytest.raises(TypeError):
+        restored["one"] = 99  # type: ignore[index]
     assert stats.frequency_distribution.__reduce__() == (
         type(stats.frequency_distribution),
         ({"one": 1},),

@@ -1,9 +1,11 @@
-"""Composable, immutable text-processing pipelines.
+"""Composable text-processing pipelines with an immutable step sequence.
 
 A :class:`TextPipeline` is an ordered tuple of named steps.  Each step is a
 callable receiving the previous step's output (the first step receives the input
 string).  Steps run strictly in order; there is no global state and
-``process`` never mutates the pipeline, so one instance can be shared freely.
+``process`` never mutates the pipeline structure.  Callables and objects captured
+by them are not deep-frozen; callers must synchronize mutable callable state when
+sharing a pipeline between threads.
 
 ``TextPipeline()`` with no arguments uses :func:`default_steps`:
 ``clean_text`` -> ``normalize_arabic`` -> ``normalize_english`` -> ``tokenize``
@@ -75,7 +77,11 @@ def default_steps() -> tuple[Step, ...]:
 
 
 class TextPipeline:
-    """An immutable sequence of text-processing steps.
+    """A structurally immutable sequence of text-processing steps.
+
+    The stored step tuple cannot be reassigned through the public interface.
+    This is shallow immutability: callables, bound options, and external state
+    used by those callables may remain mutable.
 
     Example:
         >>> pipe = (

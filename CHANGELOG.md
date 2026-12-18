@@ -9,7 +9,7 @@ this candidate has not been tagged or published.
 
 ### Fixed
 
-- Make `TextStatistics.frequency_distribution` a copied, read-only `dict`-compatible mapping while keeping `to_dict()` independent and JSON-serializable.
+- Store `TextStatistics.frequency_distribution` in a copied immutable `Mapping` that cannot be changed through `dict` base-class mutators; `to_dict()` remains an independent JSON-serializable `dict`.
 - Reject a bare string, non-string token items, and non-boolean `lowercase` values in `word_frequencies`.
 - Enforce the UTF-8 byte limit for text-only CLI stdin streams and reject invalid Unicode input through the CLI error path.
 - Validate directly constructed `Step` instances when they are created.
@@ -32,6 +32,10 @@ this candidate has not been tagged or published.
 ### Tests and documentation
 
 - Strengthen the Levenshtein reference checks, Unicode and emoji cases, and executable CLI documentation checks.
+
+### Compatibility note for the unpublished candidate
+
+`frequency_distribution` remains a read-only mapping with stable iteration order, but it is no longer a `dict` subclass. Code that requires a mutable JSON object should use `stats.to_dict()` or `dict(stats.frequency_distribution)`.
 
 ## [1.0.0] - 2026-12-14
 
