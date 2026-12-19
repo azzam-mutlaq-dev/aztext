@@ -28,9 +28,9 @@ evidence only. The current local re-check after the archive changes produced:
 | Resource-limit regression | Default and explicit `None` remain unbounded for both quadratic methods; explicit exceeded limits raise `AzTextValueError` |
 | Release invariant | Local candidate `1.0.1` only; no upload or tag; published `1.0.0` and `v1.0.0` remain protected |
 
-The following CI run is on PR head `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`; it passed all 14 required jobs. A separate fresh-context independent reviewer approved that reviewed diff with no Critical/High/Medium finding. The review noted the report metadata lagged the PR head; this report-only correction is to be rechecked before merge. PR #9 remains unmerged, and post-merge CI still requires verification.
+The latest fully documented CI checkpoint is `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`; it passed all 14 required jobs. A separate fresh-context independent reviewer approved that reviewed diff with no Critical/High/Medium finding. The review noted report metadata lagged the PR head; this update now distinguishes that completed checkpoint from subsequent report-only commits. Check the live PR for required checks on its latest SHA before merge. PR #9 remains unmerged, and post-merge CI still requires verification.
 
-### Current PR #9 CI on `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`
+### Latest fully documented PR #9 CI checkpoint: `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`
 
 Run [50548843268](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50548843268) completed with conclusion `success` (14/14 jobs):
 

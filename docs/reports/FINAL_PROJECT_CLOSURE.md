@@ -4,15 +4,15 @@
 **Repository:** [azzam-mutlaq-dev/aztext](https://github.com/azzam-mutlaq-dev/aztext)
 **Starting `main` commit:** `5467b98d554635a5b32247e183004780b4c3a59e`
 **Working branch:** `engineering/final-closure-2026-12-19`
-**Current PR head:** `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`
-**PR:** [#9](https://github.com/azzam-mutlaq-dev/aztext/pull/9), open and draft; current-head review and CI passed, merge and post-merge CI remain outstanding.
+**Latest fully reviewed/CI-verified PR checkpoint recorded here:** `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`
+**PR:** [#9](https://github.com/azzam-mutlaq-dev/aztext/pull/9); at the last status check it was open and draft. Review and CI passed on the checkpoint above; check the live PR for any later report-only commit checks. Merge and post-merge CI remain outstanding.
 **Outcome:** **PROJECT NOT FULLY CLOSED** until merge, post-merge CI and final release/repository checks are complete.
 
 ## Executive decision
 
 This report records the remaining closure work authorized by the project owner. The owner approved preserving and archiving the existing Arabic documentation while making current public documentation English-only. The owner also explicitly accepted the resource risk of retaining `max_length=None` as the backward-compatible Python API default. That risk remains a limitation; it is not represented as a fixed vulnerability.
 
-No library algorithm, public signature, package version, release workflow or publishing configuration is changed by the archival and testing work. PR #9 remains the sole change vehicle. An independent review and all 14 CI jobs passed on the current proposed head; do not declare closure until PR #9 is merged and CI succeeds on the actual merge commit.
+No library algorithm, public signature, package version, release workflow or publishing configuration is changed by the archival and testing work. PR #9 remains the sole change vehicle. An independent review and all 14 CI jobs passed on the latest fully verified checkpoint recorded above; do not declare closure until the live PR's latest required checks pass, PR #9 is merged, and CI succeeds on the actual merge commit.
 
 ## Documentation archival and active English-only navigation
 
@@ -38,7 +38,7 @@ The active similarity guide and API docstrings explain the complexity and that `
 
 ## Independent final review
 
-**Status: APPROVED for the reviewed diff at `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`.** A fresh-context independent reviewer (separate from the primary task agent; no files modified) inspected the 40-path diff from base `5467b98d554635a5b32247e183004780b4c3a59e` and ran focused checks (113 tests passed). Decision: **APPROVE**. The reviewer noted that report metadata still named `2f253df…`; this report-only update corrects the SHA and current CI link to match the verified PR head. A final check of this correction will be recorded before merge.
+**Status: APPROVED for the reviewed diff at checkpoint `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`.** A fresh-context independent reviewer (separate from the primary task agent; no files modified) inspected the 40-path diff from base `5467b98d554635a5b32247e183004780b4c3a59e` and ran focused checks (113 tests passed). Decision: **APPROVE**. The reviewer noted that earlier report metadata named `2f253df…`; this report-only correction now distinguishes the last fully verified checkpoint from later PR metadata commits. Verify current checks on the live PR before merge.
 
 | Severity | Finding and evidence | Disposition |
 |---|---|---|
@@ -46,7 +46,7 @@ The active similarity guide and API docstrings explain the complexity and that `
 | High | None | — |
 | Medium | None confirmed. The O(mn) residual risk from `max_length=None` is intentionally retained for compatibility, explicitly accepted by the owner, and documented/tested; it is not described as fixed. | Accepted residual limitation, not a blocker. |
 | Low | `benchmarks/similarity_memory.py` and `benchmarks/results/similarity_memory_py312_aarch64.json`: `size_code_points` denotes target sizes, while some actual input lengths are one code point shorter; both actual lengths are recorded in JSON and docs describe target-size grouping. | Non-blocking; clarify target-size labels in future benchmark presentation. |
-| Low | Review of commit `4b4022f…` found that `FINAL_PROJECT_CLOSURE.md`, `PROJECT_STATUS.md`, and `TEST_REPORT.md` still cited head `2f253df…` and CI run `50547505509` rather than the latest head/run. | Correcting the metadata in this report-only follow-up; the corrected diff will be rechecked before merge. |
+| Low | Review of commit `4b4022f…` found that the reports labeled checkpoint `2f253df…` as current and cited its older CI run. | This report-only update labels `4b4022f…` as the last fully verified checkpoint and directs readers to the live PR for later checks; recheck the wording before merge. |
 
 The reviewer explicitly assessed compatibility/runtime correctness, Unicode and Arabic documentation, benchmarks, packaging, security/dependencies, workflows, and release controls. No runtime/API/version/publishing change or Critical/High/Medium finding was identified. The reviewer did not independently query PyPI or the remote tag in that review; this task separately rechecked both and records the result under Release protection. The Low benchmark-label note remains non-blocking: target sizes are stated, and actual input lengths are in the JSON.
 
@@ -83,7 +83,7 @@ These local results are Linux/aarch64 and CPython 3.12.3 only. They do not subst
 
 PR #9 was initially tested at `0b9cb9e364814724be48c22ff3df55f2fa6a324b` by [run 50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105), with all 14 jobs successful. The status-record commit `9300cc8294841982680cc6213cab9f4c66c92ef6` was then tested separately by [run 50544509803](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50544509803), also 14/14 successful. Those runs predate the currently proposed archive and regression changes.
 
-**Current proposed diff CI:** [run 50548843268](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50548843268), SHA `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`, completed successfully, 14/14 jobs.
+**Latest fully documented PR CI checkpoint:** [run 50548843268](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50548843268), SHA `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`, completed successfully, 14/14 jobs. Confirm checks on the live PR for subsequent report-only commits.
 
 | Job | Result |
 |---|---|
@@ -119,7 +119,7 @@ Scores are engineering estimates, not certification; they reflect evidence curre
 | Arabic and Unicode | 8.5 | 220 checked assertions pass; not exhaustive Unicode or linguistic equivalence. |
 | Security and resource control | 8.0 | Audits show no known issue; accepted unbounded Python default remains a caller-managed risk. |
 | Performance and memory | 8.5 | Reproducible single-host measurements with stated limits and sampling caveats. |
-| Tests and CI | 8.5 | Local suite and 14/14 current-head jobs pass; post-merge CI remains outstanding. |
+| Tests and CI | 8.5 | Local suite and 14/14 jobs on the latest fully documented PR checkpoint pass; verify later PR commits and post-merge CI separately. |
 | Packaging | 9.0 | Current sdist preserves archive; local clean install and current CI build job pass. |
 | Documentation | 9.0 | Current navigation is English-only, Arabic material is preserved, and independent review approved with one non-blocking benchmark-label note. |
 | Release protection | 9.5 | PyPI 1.0.0 and v1.0.0 remain unchanged; this does not imply a review of external account settings. |
