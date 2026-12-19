@@ -4,7 +4,7 @@
 **Repository:** [azzam-mutlaq-dev/aztext](https://github.com/azzam-mutlaq-dev/aztext)
 **Starting `main` commit:** `5467b98d554635a5b32247e183004780b4c3a59e`
 **Working branch:** `engineering/final-closure-2026-12-19`
-**Current PR head:** `2f253df6803d328f81e573ce3f4db90af816f97e`
+**Current PR head:** `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`
 **PR:** [#9](https://github.com/azzam-mutlaq-dev/aztext/pull/9), open and draft; current-head review and CI passed, merge and post-merge CI remain outstanding.
 **Outcome:** **PROJECT NOT FULLY CLOSED** until merge, post-merge CI and final release/repository checks are complete.
 
@@ -38,7 +38,7 @@ The active similarity guide and API docstrings explain the complexity and that `
 
 ## Independent final review
 
-**Status: APPROVED for the reviewed diff at `2f253df6803d328f81e573ce3f4db90af816f97e`.** A fresh-context independent reviewer (separate from the primary task agent; no files modified) inspected the 40-path diff from base `5467b98d554635a5b32247e183004780b4c3a59e`, performed focused checks (113 tests passed), and verified current CI via GitHub Actions. Decision: **APPROVE**.
+**Status: APPROVED for the reviewed diff at `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`.** A fresh-context independent reviewer (separate from the primary task agent; no files modified) inspected the 40-path diff from base `5467b98d554635a5b32247e183004780b4c3a59e` and ran focused checks (113 tests passed). Decision: **APPROVE**. The reviewer noted that report metadata still named `2f253df…`; this report-only update corrects the SHA and current CI link to match the verified PR head. A final check of this correction will be recorded before merge.
 
 | Severity | Finding and evidence | Disposition |
 |---|---|---|
@@ -46,9 +46,9 @@ The active similarity guide and API docstrings explain the complexity and that `
 | High | None | — |
 | Medium | None confirmed. The O(mn) residual risk from `max_length=None` is intentionally retained for compatibility, explicitly accepted by the owner, and documented/tested; it is not described as fixed. | Accepted residual limitation, not a blocker. |
 | Low | `benchmarks/similarity_memory.py` and `benchmarks/results/similarity_memory_py312_aarch64.json`: `size_code_points` denotes target sizes, while some actual input lengths are one code point shorter; both actual lengths are recorded in JSON and docs describe target-size grouping. | Non-blocking; clarify target-size labels in future benchmark presentation. |
-| Low | This report and `TEST_REPORT.md` still called review/current-head CI pending after they had completed. | Corrected in this report update; corresponding status is also being updated. |
+| Low | Review of commit `4b4022f…` found that `FINAL_PROJECT_CLOSURE.md`, `PROJECT_STATUS.md`, and `TEST_REPORT.md` still cited head `2f253df…` and CI run `50547505509` rather than the latest head/run. | Correcting the metadata in this report-only follow-up; the corrected diff will be rechecked before merge. |
 
-The reviewer explicitly assessed compatibility/runtime correctness, Unicode and Arabic documentation, benchmarks, packaging, security/dependencies, workflows, and release controls. No runtime/API/version/publishing change or Critical/High/Medium finding was identified. The reviewer did not independently query PyPI or the remote tag in that review; this task separately rechecked both and records the result under Release protection. This approval applies to the reviewed code/documentation diff at the SHA above; a report-only follow-up commit will be rechecked before merge.
+The reviewer explicitly assessed compatibility/runtime correctness, Unicode and Arabic documentation, benchmarks, packaging, security/dependencies, workflows, and release controls. No runtime/API/version/publishing change or Critical/High/Medium finding was identified. The reviewer did not independently query PyPI or the remote tag in that review; this task separately rechecked both and records the result under Release protection. The Low benchmark-label note remains non-blocking: target sizes are stated, and actual input lengths are in the JSON.
 
 ## Arabic and Unicode validation
 
@@ -83,7 +83,7 @@ These local results are Linux/aarch64 and CPython 3.12.3 only. They do not subst
 
 PR #9 was initially tested at `0b9cb9e364814724be48c22ff3df55f2fa6a324b` by [run 50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105), with all 14 jobs successful. The status-record commit `9300cc8294841982680cc6213cab9f4c66c92ef6` was then tested separately by [run 50544509803](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50544509803), also 14/14 successful. Those runs predate the currently proposed archive and regression changes.
 
-**Current proposed diff CI:** [run 50547505509](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50547505509), SHA `2f253df6803d328f81e573ce3f4db90af816f97e`, completed successfully, 14/14 jobs.
+**Current proposed diff CI:** [run 50548843268](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50548843268), SHA `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`, completed successfully, 14/14 jobs.
 
 | Job | Result |
 |---|---|

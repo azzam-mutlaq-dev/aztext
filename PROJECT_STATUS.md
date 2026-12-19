@@ -5,14 +5,14 @@
 ## Final closure attempt (started 2026-12-19; merge and post-merge verification pending)
 
 Started from `main` at `5467b98d554635a5b32247e183004780b4c3a59e` on branch
-`engineering/final-closure-2026-12-19`; current PR head is `2f253df6803d328f81e573ce3f4db90af816f97e`.
-The existing [PR #9](https://github.com/azzam-mutlaq-dev/aztext/pull/9) remains open as a draft. Independent final-diff review approved the reviewed changes, and [CI run 50547505509](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50547505509) passed all 14 jobs on that SHA. Merge and post-merge CI remain pending; do not declare closure before both complete. Current evidence and limitations are in [`TEST_REPORT.md`](TEST_REPORT.md) and [`FINAL_PROJECT_CLOSURE.md`](docs/reports/FINAL_PROJECT_CLOSURE.md).
+`engineering/final-closure-2026-12-19`; current PR head is `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`.
+The existing [PR #9](https://github.com/azzam-mutlaq-dev/aztext/pull/9) remains open as a draft. Independent final-diff review approved this SHA, and [CI run 50548843268](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50548843268) passed all 14 jobs on it. Merge and post-merge CI remain pending; do not declare closure before both complete. Current evidence and limitations are in [`TEST_REPORT.md`](TEST_REPORT.md) and [`FINAL_PROJECT_CLOSURE.md`](docs/reports/FINAL_PROJECT_CLOSURE.md).
 
 The owner explicitly approved moving historic Arabic documentation into the archive and keeping active public documentation English-only. The root Arabic README, former `docs/ar` guides and historical Arabic reports are preserved under `docs/archive/legacy-arabic/`; they are removed from active navigation. Tests and the distribution verifier now check this distinction.
 
 The owner also explicitly accepted the residual resource risk of Python similarity calls with `max_length=None`, retained for backward compatibility. This is not a resolved vulnerability: callers processing untrusted or potentially large text must set an appropriate explicit limit. Regression tests cover unbounded default/`None` behavior and rejection when an explicit bound is exceeded.
 
-The independent review found no Critical, High or confirmed Medium issues. It recorded a non-blocking Low note that benchmark sizes are target lengths (actual input lengths are separately recorded), and a Low note that these status reports had become stale; the reports are being corrected. The approval applies to SHA `2f253df6803d328f81e573ce3f4db90af816f97e`; any report follow-up commit must be checked before merge. The PR remains unmerged pending that check and post-merge verification.
+The independent review found no Critical, High or confirmed Medium issues. It recorded a non-blocking Low note that benchmark sizes are target lengths (actual input lengths are separately recorded), and a Low note that report metadata lagged behind the PR head. The report metadata is being corrected to SHA `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f` and CI run `50548843268`; this report-only follow-up must be rechecked before merge. The PR remains unmerged pending that check and post-merge verification.
 
 The PyPI `1.0.0` release and tag `v1.0.0` are protected and unchanged. Source metadata continues to identify the local, unpublished candidate as `1.0.1`; no upload or release tag was created.
 
