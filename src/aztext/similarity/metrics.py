@@ -11,6 +11,11 @@ points.  Token-based metrics (``jaccard``, ``cosine``, ``overlap``) tokenize wit
 ``[0.0, 1.0]``; ``1.0`` means identical under the chosen representation and two
 empty inputs are identical.  These are **lexical** similarities, not semantic
 ones.
+
+The string-level functions default ``max_length`` to ``None``, which disables
+the input-length guard.  Levenshtein and sequence similarity have quadratic
+worst-case time; callers processing untrusted input should pass an explicit
+``max_length``.  The CLI applies separate finite defaults.
 """
 
 from __future__ import annotations
@@ -74,7 +79,8 @@ def levenshtein_similarity(
         b: Second string.
         preprocess: Optional ``str -> str`` applied to both inputs first.
         max_length: Raise :class:`~aztext.AzTextValueError` if either (preprocessed)
-            input is longer; guards the O(len(a)·len(b)) cost.  ``None``: no limit.
+            input is longer; guards the O(len(a)·len(b)) cost.  Defaults to
+            ``None`` (no limit).
 
     Example:
         >>> levenshtein_similarity("kitten", "sitting")
@@ -184,7 +190,8 @@ def similarity(
             ``"sequence"`` or ``"overlap"``.
         preprocess: Optional ``str -> str`` applied to both inputs first.
         max_length: Optional input-length guard (see
-            :func:`levenshtein_similarity`).
+            :func:`levenshtein_similarity`). Defaults to ``None`` (no limit);
+            pass an explicit limit for untrusted inputs.
 
     Raises:
         AzTextTypeError: For non-``str`` inputs or a non-callable ``preprocess``.

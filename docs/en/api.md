@@ -7,6 +7,10 @@ invalid types raise `AzTextTypeError` (a subclass of `TypeError`).
 `levenshtein_distance` accepts two sequences. Inputs are never modified. See the docstrings
 (`help(aztext.normalize_arabic)`) for full details.
 
+The string-level similarity functions default `max_length` to `None`, so they
+do not impose an input-length limit. Levenshtein and sequence similarity have
+quadratic worst-case time; pass an explicit limit when processing untrusted input.
+
 ## Exceptions
 
 | Name | Base classes | Raised for |

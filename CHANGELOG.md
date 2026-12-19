@@ -19,6 +19,8 @@ this candidate has not been tagged or published.
 - Avoid copying input slices in Levenshtein distance while retaining the documented rolling-row memory bound.
 - Preserve an explicitly supplied empty pipeline step name instead of silently replacing it.
 - Escape the ampersand in the feature SVG so the asset is valid XML.
+- Correct the documented code-point count for a ZWJ emoji family.
+- Clarify that Python similarity functions have no default input-length guard; callers handling untrusted input should set `max_length`.
 
 ### Packaging and maintenance
 

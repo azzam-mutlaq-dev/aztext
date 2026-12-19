@@ -64,8 +64,9 @@ inputs):
 
 ## Cost control
 
-`levenshtein` and `sequence` grow quadratically. For untrusted or very long
-inputs pass `max_length=` (a `ValueError` is raised when exceeded) or use a
-token-based method. The CLI defaults to 1,024 characters for `levenshtein`, `sequence` and `all`,
+`levenshtein` and `sequence` grow quadratically. The Python API defaults
+`max_length` to `None`, which disables its guard. For untrusted or very long
+inputs pass an explicit `max_length=` (a `ValueError` is raised when exceeded)
+or use a token-based method. The CLI defaults to 1,024 code points for `levenshtein`, `sequence` and `all`,
 and 100,000 for word-based methods. `--max-length N` sets an explicit limit;
 `--max-length 0` disables the guard. Inputs are rejected, never truncated.

@@ -1,6 +1,26 @@
 # AzText project status
 
-**Status date:** 2026-12-19. Release records below are historical; engineering follow-ups are merged into `main` and remain separate from the published release.
+**Status date:** 2026-12-20. Release records below are historical; engineering follow-ups are merged into `main` and remain separate from the published release.
+
+## Final closure attempt (started 2026-12-19; updated 2026-12-20; not merged)
+
+Started from `main` at `5467b98d554635a5b32247e183004780b4c3a59e` on branch
+`engineering/final-closure-2026-12-19`. Local review, tests, performance measurements,
+security checks, and fresh distribution builds passed; details are in
+[`TEST_REPORT.md`](TEST_REPORT.md) and [`FINAL_PROJECT_CLOSURE.md`](docs/reports/FINAL_PROJECT_CLOSURE.md).
+No PR has been created yet and this branch has no CI result. The work is **not fully closed**:
+the explicit English-only documentation requirement conflicts with the repository's active
+bilingual `docs/ar` guides, and the unbounded Python similarity default remains a documented
+medium-severity resource risk when callers omit `max_length`. No Arabic guide was deleted or
+moved to avoid silently changing the documentation set. Do not merge this follow-up until
+the documentation-language acceptance criterion is resolved.
+The completed independent review covered the base commit; a separate final-diff review
+stopped before its conclusion because the reviewer session ran out of credits. It is not
+counted as an approval. See the final report for scope and evidence.
+
+The PyPI `1.0.0` release and tag `v1.0.0` are historical and unchanged. Source metadata
+continues to identify the local, unpublished candidate as `1.0.1`; no upload or release tag
+was created.
 
 ## Final engineering follow-up
 
