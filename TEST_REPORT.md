@@ -28,9 +28,30 @@ evidence only. The current local re-check after the archive changes produced:
 | Resource-limit regression | Default and explicit `None` remain unbounded for both quadratic methods; explicit exceeded limits raise `AzTextValueError` |
 | Release invariant | Local candidate `1.0.1` only; no upload or tag; published `1.0.0` and `v1.0.0` remain protected |
 
-The current PR-head CI must still run after these changes are committed. The PR remains
-unmerged until the independent final-diff review and all required current-head CI jobs pass;
-see [the closure report](docs/reports/FINAL_PROJECT_CLOSURE.md).
+The following CI run is on the then-current PR head `2f253df6803d328f81e573ce3f4db90af816f97e`; it passed all 14 required jobs. A separate fresh-context independent reviewer approved that reviewed diff with no Critical/High/Medium finding; one non-blocking Low benchmark-label note is recorded in the [closure report](docs/reports/FINAL_PROJECT_CLOSURE.md). PR #9 remains unmerged; a report-only follow-up commit and post-merge CI still require verification.
+
+### Current PR #9 CI on `2f253df6803d328f81e573ce3f4db90af816f97e`
+
+Run [50547505509](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50547505509) completed with conclusion `success` (14/14 jobs):
+
+| Job | Result |
+|---|---|
+| Python 3.10 / macos-latest | Success |
+| Python 3.10 / ubuntu-latest | Success |
+| Python 3.10 / windows-latest | Success |
+| Python 3.11 / macos-latest | Success |
+| Python 3.11 / ubuntu-latest | Success |
+| Python 3.11 / windows-latest | Success |
+| Python 3.12 / macos-latest | Success |
+| Python 3.12 / ubuntu-latest | Success |
+| Python 3.12 / windows-latest | Success |
+| Python 3.13 / macos-latest | Success |
+| Python 3.13 / ubuntu-latest | Success |
+| Python 3.13 / windows-latest | Success |
+| Bandit and dependency audit | Success |
+| Build and verify distributions | Success |
+
+The independent review examined the 40-path diff, checked compatibility, correctness, Unicode, documentation, benchmarks, packaging, security and workflows, and ran 113 focused tests successfully. It returned **APPROVE** with no Critical/High/Medium findings. Its Low benchmark note is that some actual input lengths are one point shorter than the target-size label; actual lengths are present in the JSON, so this is non-blocking. The reviewer did not independently query PyPI or the remote tag; the current task separately rechecked these invariants. The approval is for the SHA shown above; the report-only follow-up is to be verified before merge.
 
 Earlier local evidence on the pre-archive candidate, to be distinguished from the re-run for
 this update:

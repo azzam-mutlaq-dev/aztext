@@ -4,14 +4,15 @@
 **Repository:** [azzam-mutlaq-dev/aztext](https://github.com/azzam-mutlaq-dev/aztext)
 **Starting `main` commit:** `5467b98d554635a5b32247e183004780b4c3a59e`
 **Working branch:** `engineering/final-closure-2026-12-19`
-**PR:** [#9](https://github.com/azzam-mutlaq-dev/aztext/pull/9), open; final proposed changes are not yet merged.
-**Outcome:** **PROJECT NOT FULLY CLOSED** while final-diff review, current-head CI, merge and post-merge CI remain outstanding.
+**Current PR head:** `2f253df6803d328f81e573ce3f4db90af816f97e`
+**PR:** [#9](https://github.com/azzam-mutlaq-dev/aztext/pull/9), open and draft; current-head review and CI passed, merge and post-merge CI remain outstanding.
+**Outcome:** **PROJECT NOT FULLY CLOSED** until merge, post-merge CI and final release/repository checks are complete.
 
 ## Executive decision
 
 This report records the remaining closure work authorized by the project owner. The owner approved preserving and archiving the existing Arabic documentation while making current public documentation English-only. The owner also explicitly accepted the resource risk of retaining `max_length=None` as the backward-compatible Python API default. That risk remains a limitation; it is not represented as a fixed vulnerability.
 
-No library algorithm, runtime behavior, public signature, package version, release workflow or publishing configuration is changed by the archival and testing work. The proposed changes remain on the existing PR #9. Do not declare closure until a genuinely independent reviewer completes a review of the final proposed diff, all 14 CI jobs pass on the latest PR head, the PR is merged, and CI succeeds on the actual merge commit.
+No library algorithm, public signature, package version, release workflow or publishing configuration is changed by the archival and testing work. PR #9 remains the sole change vehicle. An independent review and all 14 CI jobs passed on the current proposed head; do not declare closure until PR #9 is merged and CI succeeds on the actual merge commit.
 
 ## Documentation archival and active English-only navigation
 
@@ -37,9 +38,17 @@ The active similarity guide and API docstrings explain the complexity and that `
 
 ## Independent final review
 
-**Status: pending.** The earlier completed fresh-context review inspected the base commit `5467b98d554635a5b32247e183004780b4c3a59e`, not this proposed diff, so it is not used as approval of the current changes. That baseline review reported no Critical/High issue, one Medium resource-limit concern and one Low ZWJ-count documentation error; the Low item was corrected in the earlier PR work. The previous attempted final-diff review stopped before a conclusion and is not counted.
+**Status: APPROVED for the reviewed diff at `2f253df6803d328f81e573ce3f4db90af816f97e`.** A fresh-context independent reviewer (separate from the primary task agent; no files modified) inspected the 40-path diff from base `5467b98d554635a5b32247e183004780b4c3a59e`, performed focused checks (113 tests passed), and verified current CI via GitHub Actions. Decision: **APPROVE**.
 
-A new independent reviewer must inspect the actual final PR diff and report reviewer identity/context, Critical/High/Medium/Low findings with evidence and affected files, compatibility, correctness, Unicode, docs, benchmarks, packaging, security and workflow coverage, and a clear approve/reject decision. This report must be updated with that completed result. No approval is claimed until then.
+| Severity | Finding and evidence | Disposition |
+|---|---|---|
+| Critical | None | — |
+| High | None | — |
+| Medium | None confirmed. The O(mn) residual risk from `max_length=None` is intentionally retained for compatibility, explicitly accepted by the owner, and documented/tested; it is not described as fixed. | Accepted residual limitation, not a blocker. |
+| Low | `benchmarks/similarity_memory.py` and `benchmarks/results/similarity_memory_py312_aarch64.json`: `size_code_points` denotes target sizes, while some actual input lengths are one code point shorter; both actual lengths are recorded in JSON and docs describe target-size grouping. | Non-blocking; clarify target-size labels in future benchmark presentation. |
+| Low | This report and `TEST_REPORT.md` still called review/current-head CI pending after they had completed. | Corrected in this report update; corresponding status is also being updated. |
+
+The reviewer explicitly assessed compatibility/runtime correctness, Unicode and Arabic documentation, benchmarks, packaging, security/dependencies, workflows, and release controls. No runtime/API/version/publishing change or Critical/High/Medium finding was identified. The reviewer did not independently query PyPI or the remote tag in that review; this task separately rechecked both and records the result under Release protection. This approval applies to the reviewed code/documentation diff at the SHA above; a report-only follow-up commit will be rechecked before merge.
 
 ## Arabic and Unicode validation
 
@@ -74,9 +83,26 @@ These local results are Linux/aarch64 and CPython 3.12.3 only. They do not subst
 
 PR #9 was initially tested at `0b9cb9e364814724be48c22ff3df55f2fa6a324b` by [run 50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105), with all 14 jobs successful. The status-record commit `9300cc8294841982680cc6213cab9f4c66c92ef6` was then tested separately by [run 50544509803](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50544509803), also 14/14 successful. Those runs predate the currently proposed archive and regression changes.
 
-**Current proposed diff CI:** pending. The final 14 job results must be listed here after all 12 Python/OS matrix jobs, Bandit/dependency audit and distribution build pass on the latest PR commit. Do not treat a prior-head result as a check on a newer SHA.
+**Current proposed diff CI:** [run 50547505509](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50547505509), SHA `2f253df6803d328f81e573ce3f4db90af816f97e`, completed successfully, 14/14 jobs.
 
-**PR merge:** pending. **Post-merge CI:** not applicable until PR #9 is merged; after merge, record the exact main merge SHA and the run/job results here. No merge is authorized until independent review and current-head CI are complete.
+| Job | Result |
+|---|---|
+| Python 3.10 / macos-latest | Success |
+| Python 3.10 / ubuntu-latest | Success |
+| Python 3.10 / windows-latest | Success |
+| Python 3.11 / macos-latest | Success |
+| Python 3.11 / ubuntu-latest | Success |
+| Python 3.11 / windows-latest | Success |
+| Python 3.12 / macos-latest | Success |
+| Python 3.12 / ubuntu-latest | Success |
+| Python 3.12 / windows-latest | Success |
+| Python 3.13 / macos-latest | Success |
+| Python 3.13 / ubuntu-latest | Success |
+| Python 3.13 / windows-latest | Success |
+| Bandit and dependency audit | Success |
+| Build and verify distributions | Success |
+
+**PR merge:** pending. **Post-merge CI:** not applicable until PR #9 is merged; after merge, record the exact main merge SHA and job results.
 
 ## Release protection
 
@@ -89,21 +115,19 @@ Scores are engineering estimates, not certification; they reflect evidence curre
 | Area | Score / 10 | Rationale |
 |---|---:|---|
 | Algorithm correctness | 9.0 | Reference and regression evidence is strong but not a proof over all inputs. |
-| API compatibility | 9.5 | Public behavior/default preserved; final independent review remains pending. |
+| API compatibility | 9.5 | Public behavior/default preserved; independent review approved the reviewed diff. |
 | Arabic and Unicode | 8.5 | 220 checked assertions pass; not exhaustive Unicode or linguistic equivalence. |
 | Security and resource control | 8.0 | Audits show no known issue; accepted unbounded Python default remains a caller-managed risk. |
 | Performance and memory | 8.5 | Reproducible single-host measurements with stated limits and sampling caveats. |
-| Tests and CI | 8.0 | Local suite and prior CI pass; current-head CI and post-merge CI remain outstanding. |
-| Packaging | 9.0 | Current sdist preserves archive, wheel and clean install pass; cross-platform build CI pending. |
-| Documentation | 8.5 | Current navigation is English-only and Arabic material is preserved; final review pending. |
+| Tests and CI | 8.5 | Local suite and 14/14 current-head jobs pass; post-merge CI remains outstanding. |
+| Packaging | 9.0 | Current sdist preserves archive; local clean install and current CI build job pass. |
+| Documentation | 9.0 | Current navigation is English-only, Arabic material is preserved, and independent review approved with one non-blocking benchmark-label note. |
 | Release protection | 9.5 | PyPI 1.0.0 and v1.0.0 remain unchanged; this does not imply a review of external account settings. |
 
 ## Remaining acceptance conditions
 
-1. Complete and record an independent review of the actual final PR diff; resolve Critical/High and justified Medium findings or document explicit acceptance.
-2. Pass all 14 required CI jobs on the latest PR head and record every result.
-3. Merge PR #9 only after those conditions pass and repository permissions allow it.
-4. Verify CI on the actual post-merge `main` commit and record its result.
-5. Reconfirm the final repository/working-tree state and the unchanged PyPI 1.0.0 artifacts and `v1.0.0` tag.
+1. Recheck the report-only follow-up diff, then update PR #9 from draft and merge only if repository permissions and required checks allow it.
+2. Verify CI on the actual post-merge `main` commit and record its result.
+3. Reconfirm the final repository/working-tree state and unchanged PyPI 1.0.0 artifacts and `v1.0.0` tag.
 
-Until those checks are complete, the result remains **PROJECT NOT FULLY CLOSED**. Do not claim 100% completion.
+Until merge and post-merge verification are complete, the result remains **PROJECT NOT FULLY CLOSED**. Do not claim 100% completion.
