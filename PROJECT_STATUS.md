@@ -1,28 +1,19 @@
 # AzText project status
 
-**Status date:** 2026-12-20. Release records below are historical; engineering follow-ups are merged into `main` and remain separate from the published release.
+**Status date:** 2026-12-20. Active public documentation is English-only. Arabic documentation is retained under `docs/archive/legacy-arabic/`; AzText continues to support Arabic text.
 
-## Final closure attempt (started 2026-12-19; updated 2026-12-20; not merged)
+## Final closure attempt (started 2026-12-19; in progress)
 
 Started from `main` at `5467b98d554635a5b32247e183004780b4c3a59e` on branch
-`engineering/final-closure-2026-12-19`. Local review, tests, performance measurements,
-security checks, and fresh distribution builds passed; details are in
-[`TEST_REPORT.md`](TEST_REPORT.md) and [`FINAL_PROJECT_CLOSURE.md`](docs/reports/FINAL_PROJECT_CLOSURE.md).
-Draft [PR #9](https://github.com/azzam-mutlaq-dev/aztext/pull/9) is open from this branch.
-Commit `0b9cb9e364814724be48c22ff3df55f2fa6a324b` passed [CI run 50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105):
-all 14 jobs passed. This was the PR head when the run completed; status updates committed
-afterward require their own CI check. The PR remains unmerged and the work is **not fully
-closed**. Active bilingual `docs/ar` guides conflict with the explicit English-only
-documentation requirement. The unbounded Python similarity default also remains a documented
-medium-severity resource risk when callers omit `max_length`. No Arabic guide was deleted or
-moved. Do not merge until the language criterion and final-diff independent review are resolved.
-The completed independent review covered the base commit; a separate final-diff review
-stopped before its conclusion because the reviewer session ran out of credits. It is not
-counted as an approval. See the final report for scope and evidence.
+`engineering/final-closure-2026-12-19`. The work is tracked in [PR #9](https://github.com/azzam-mutlaq-dev/aztext/pull/9); it must not be declared closed until the independent review, current-head CI, merge and post-merge CI are complete. Current evidence and limitations are in [`TEST_REPORT.md`](TEST_REPORT.md) and [`FINAL_PROJECT_CLOSURE.md`](docs/reports/FINAL_PROJECT_CLOSURE.md).
 
-The PyPI `1.0.0` release and tag `v1.0.0` are historical and unchanged. Source metadata
-continues to identify the local, unpublished candidate as `1.0.1`; no upload or release tag
-was created.
+The owner explicitly approved moving historic Arabic documentation into the archive and keeping active public documentation English-only. The root Arabic README, former `docs/ar` guides and historical Arabic reports are preserved under `docs/archive/legacy-arabic/`; they are removed from active navigation. Tests and the distribution verifier now check this distinction.
+
+The owner also explicitly accepted the residual resource risk of Python similarity calls with `max_length=None`, retained for backward compatibility. This is not a resolved vulnerability: callers processing untrusted or potentially large text must set an appropriate explicit limit. Regression tests cover unbounded default/`None` behavior and rejection when an explicit bound is exceeded.
+
+At the prior checkpoint, PR head `9300cc8294841982680cc6213cab9f4c66c92ef6` passed [CI run 50544509803](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50544509803), all 14 jobs. Archive and regression-test changes are newer and require CI on the resulting PR head. Independent final-diff review is also still required. The PR remains unmerged until both conditions are satisfied.
+
+The PyPI `1.0.0` release and tag `v1.0.0` are protected and unchanged. Source metadata continues to identify the local, unpublished candidate as `1.0.1`; no upload or release tag was created.
 
 ## Final engineering follow-up
 
@@ -33,8 +24,7 @@ bypasses in `TextStatistics.frequency_distribution`, documents the shallow immut
 of pipeline callables, and adds repeatable regex scaling measurements. Local verification
 passed 942 tests at 99% coverage, Ruff, MyPy, Bandit, pip-audit and distribution checks.
 Post-merge [CI run 50398673703](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50398673703)
-passed all 14 matrix, security and distribution jobs. Details are in [TEST_REPORT.md](TEST_REPORT.md)
-and [the final engineering report](docs/reports/final-engineering-review-2026-12-19.md).
+passed all 14 matrix, security and distribution jobs. Details are in [TEST_REPORT.md](TEST_REPORT.md).
 
 The published PyPI version remains `1.0.0`, and `v1.0.0` remains unchanged. The source
 candidate remains `1.0.1` and unpublished. No release or tag was created. An independent

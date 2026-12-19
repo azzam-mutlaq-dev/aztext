@@ -1,33 +1,52 @@
 # AzText test report: 1.0.0 release and 1.0.1 candidate
 
-## Final closure attempt (2026-12-19; local verification only, not merged)
+## Final closure attempt (2026-12-19 onward; documentation and resource-risk decisions approved)
 
 Started from `main` at `5467b98d554635a5b32247e183004780b4c3a59e` on branch
-`engineering/final-closure-2026-12-19`. The local checks below apply to this working tree,
-not to GitHub Actions. Draft [PR #9](https://github.com/azzam-mutlaq-dev/aztext/pull/9) was
-opened later. Its initial head commit `0b9cb9e364814724be48c22ff3df55f2fa6a324b` passed
-[CI run 50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105),
-14/14 jobs. This update records that run; the resulting status-record commit has a new head
-and requires its own CI result. The PR remains unmerged because the closure criteria below
-are not yet met.
-The outcome remains **PROJECT NOT FULLY CLOSED**: active Arabic guides conflict with the
-English-only public-documentation requirement, and Python similarity calls remain unbounded
-when consumers omit `max_length`. No Arabic documentation was deleted or moved.
+`engineering/final-closure-2026-12-19`. The owner approved archiving all former Arabic
+documentation without deletion and explicitly accepted the residual risk of the compatible
+`max_length=None` Python default. The Arabic root README, former active Arabic guides, and
+historical Arabic reports are retained under `docs/archive/legacy-arabic/`; active public
+documentation and navigation are English-only. The default was not changed, and a new
+regression test covers default/`None` behavior and explicit-limit rejection.
 
-| Check | Result |
+The prior check on commit `9300cc8294841982680cc6213cab9f4c66c92ef6` passed locally and its
+[CI run 50544509803](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50544509803)
+passed 14/14 jobs. That run predates the archive and regression-test changes and is historical
+evidence only. The current local re-check after the archive changes produced:
+
+| Check | Current result |
+|---|---|
+| Full suite with branch coverage | 947 passed on CPython 3.12.3 / Linux aarch64; 99% (837 statements, 1 missed; 228 branches, 1 partial) |
+| Documentation tests | Active navigation excludes archived Arabic guides; archived Markdown examples remain executable |
+| Ruff | `check .` passed; `format --check .` passed (128 files) |
+| MyPy | Passed on 24 source files |
+| Bandit / pip-audit | No Bandit findings; no known dependency vulnerabilities |
+| Distribution verifier | Passed; wheel 31 files and sdist 143 files; current English guides and Arabic archive verified byte-for-byte; clean install and API/CLI checks passed |
+| Relative Markdown links | 92 checked; zero broken |
+| Twine | Wheel and sdist passed |
+| Resource-limit regression | Default and explicit `None` remain unbounded for both quadratic methods; explicit exceeded limits raise `AzTextValueError` |
+| Release invariant | Local candidate `1.0.1` only; no upload or tag; published `1.0.0` and `v1.0.0` remain protected |
+
+The current PR-head CI must still run after these changes are committed. The PR remains
+unmerged until the independent final-diff review and all required current-head CI jobs pass;
+see [the closure report](docs/reports/FINAL_PROJECT_CLOSURE.md).
+
+Earlier local evidence on the pre-archive candidate, to be distinguished from the re-run for
+this update:
+
+| Check | Prior result on pre-archive working tree |
 |---|---|
 | Full test suite with branch coverage | 942 passed on CPython 3.12.3 / Linux aarch64; 99% (837 statements, 1 missed; 228 branches, 1 partial) |
 | Independent Arabic/Unicode audit | 220/220 assertions passed; Unicode database 15.0.0; no confirmed defect in the checked matrix |
-| Ruff | `check .` passed; `format --check .` passed (126 files) |
+| Ruff | `check .` and `format --check .` passed (126 files) |
 | MyPy | Passed on 24 source files |
-| Bandit | Passed; no findings |
-| `pip-audit --strict .` | Passed; no known vulnerabilities |
-| Similarity benchmark | 118/118 cases completed on CPython 3.12.3 / Linux aarch64; two timed repetitions per case |
-| Wheel/sdist | Built candidate `1.0.1` locally; Twine and distribution verifier passed; wheel 31 files, sdist 137 files; clean installation and API/CLI smoke checks passed |
-| MANIFEST | The sdist contains `benchmarks/similarity_memory.py`; `benchmarks/results` is excluded |
-| Public-release invariant | No PyPI upload or new tag; published `1.0.0` and `v1.0.0` were not modified |
+| Bandit / pip-audit | No Bandit findings; no known dependency vulnerabilities |
+| Similarity benchmark | 118/118 cases completed; CPython 3.12.3 / Linux aarch64; two timed repetitions per case |
+| Wheel/sdist | Candidate `1.0.1` built locally; Twine and verifier passed; wheel 31 files, sdist 137 files; clean install and API/CLI smoke checks passed |
+| Release invariant | No PyPI upload or new tag; published `1.0.0` and `v1.0.0` unchanged |
 
-### PR #9 CI results on `0b9cb9e364814724be48c22ff3df55f2fa6a324b`
+### Historical PR #9 CI results on `0b9cb9e364814724be48c22ff3df55f2fa6a324b`
 
 Run [50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105) completed successfully. It had zero cancelled, failing or skipped jobs.
 

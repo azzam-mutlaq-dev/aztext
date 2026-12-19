@@ -100,13 +100,19 @@ def main() -> int:
 
     source_readmes = {
         "README.md": (ROOT / "README.md").read_bytes(),
-        "README.ar.md": (ROOT / "README.ar.md").read_bytes(),
     }
     source_docs = {
         path.relative_to(ROOT).as_posix(): path.read_bytes()
-        for language in ("en", "ar")
-        for path in sorted((ROOT / "docs" / language).glob("*.md"))
+        for path in sorted((ROOT / "docs" / "en").glob("*.md"))
     }
+    archive_docs = {
+        path.relative_to(ROOT).as_posix(): path.read_bytes()
+        for path in sorted((ROOT / "docs/archive/legacy-arabic").rglob("*"))
+        if path.is_file()
+        and (path.suffix == ".md" or path.name == "README.ar.original")
+    }
+    assert not (ROOT / "README.ar.md").exists(), "Arabic README must be archived"
+    assert not (ROOT / "docs/ar").exists(), "Arabic guides must be archived"
     with zipfile.ZipFile(wheel) as zf:
         wheel_names = zf.namelist()
         metadata_paths = [n for n in wheel_names if n.endswith(".dist-info/METADATA")]
@@ -122,6 +128,10 @@ def main() -> int:
         )
     with tarfile.open(sdist) as tf:
         sdist_names = tf.getnames()
+        assert not any(
+            Path(n).name == "README.ar.md" and len(Path(n).parts) == 2
+            for n in sdist_names
+        ), "active root README.ar.md must not be included"
         for filename, source_bytes in source_readmes.items():
             matches = [
                 n
@@ -148,6 +158,20 @@ def main() -> int:
             member = tf.extractfile(matches[0])
             assert member is not None and member.read() == source_bytes, (
                 f"sdist {filename} differs from current source bytes"
+            )
+        for filename, source_bytes in archive_docs.items():
+            matches = [
+                n
+                for n in sdist_names
+                if len(Path(n).parts) == len(Path(filename).parts) + 1
+                and Path(n).parts[1:] == Path(filename).parts
+            ]
+            assert len(matches) == 1, (
+                f"archived guide {filename} missing or duplicated in sdist: {matches}"
+            )
+            member = tf.extractfile(matches[0])
+            assert member is not None and member.read() == source_bytes, (
+                f"sdist archive file {filename} differs from current source bytes"
             )
         pkg_info_paths = [
             n

@@ -101,6 +101,15 @@ def test_max_length_guard():
         similarity("a", "b", max_length=-1)
 
 
+@pytest.mark.parametrize("method", ["levenshtein", "sequence"])
+def test_quadratic_similarity_limit_remains_optional_for_compatibility(method):
+    long_input = "x" * 1_025
+    assert similarity(long_input, "", method=method) == 0.0
+    assert similarity(long_input, "", method=method, max_length=None) == 0.0
+    with pytest.raises(AzTextValueError, match="exceeds max_length=1024"):
+        similarity(long_input, "", method=method, max_length=1_024)
+
+
 def test_validation():
     with pytest.raises(AzTextValueError, match="method must be one of"):
         similarity("a", "b", method="semantic")  # type: ignore[arg-type]

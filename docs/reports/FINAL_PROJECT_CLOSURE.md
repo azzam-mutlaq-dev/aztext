@@ -1,137 +1,109 @@
-# تقرير الإغلاق الهندسي النهائي — AzText
+# AzText final engineering closure report
 
-**تاريخ الحالة:** 2026-12-20
-**المستودع:** [azzam-mutlaq-dev/aztext](https://github.com/azzam-mutlaq-dev/aztext)
-**نقطة البداية:** `main` عند `5467b98d554635a5b32247e183004780b4c3a59e`
-**فرع العمل:** `engineering/final-closure-2026-12-19`
-**النتيجة:** **PROJECT NOT FULLY CLOSED**. اكتملت فحوص محلية ومراجعات مستقلة، لكن بقيت فجوتا قبول موثقتان؛ لا يصح وصف النتيجة بأنها 100%.
+**Status date:** 2026-12-20
+**Repository:** [azzam-mutlaq-dev/aztext](https://github.com/azzam-mutlaq-dev/aztext)
+**Starting `main` commit:** `5467b98d554635a5b32247e183004780b4c3a59e`
+**Working branch:** `engineering/final-closure-2026-12-19`
+**PR:** [#9](https://github.com/azzam-mutlaq-dev/aztext/pull/9), open; final proposed changes are not yet merged.
+**Outcome:** **PROJECT NOT FULLY CLOSED** while final-diff review, current-head CI, merge and post-merge CI remain outstanding.
 
-## الحكم التنفيذي
+## Executive decision
 
-لم يظهر عيب حرج أو عالي الخطورة في التدقيق المستقل. عولج الخطأ التوثيقي منخفض الشدة، وأُضيف توثيق واضح لحدود واجهات التشابه. بقي خطر متوسط: واجهات Python ذات الكلفة التربيعية تقبل مدخلات غير محدودة افتراضياً ما لم يمرر المستهلك `max_length`.
+This report records the remaining closure work authorized by the project owner. The owner approved preserving and archiving the existing Arabic documentation while making current public documentation English-only. The owner also explicitly accepted the resource risk of retaining `max_length=None` as the backward-compatible Python API default. That risk remains a limitation; it is not represented as a fixed vulnerability.
 
-كما أن مواصفة المهمة تطلب وثائق مستودع عامة باللغة الإنجليزية فقط، بينما ما زالت أدلة `docs/ar` نشطة ومربوطة من فهرس `docs/README.md`. لم تُحذف أو تُنقل وثائق عربية لمعالجة التعارض. لذلك لا يتحقق شرط اللغة كما كُتب، ولا أوصي بالدمج قبل تسويته.
+No library algorithm, runtime behavior, public signature, package version, release workflow or publishing configuration is changed by the archival and testing work. The proposed changes remain on the existing PR #9. Do not declare closure until a genuinely independent reviewer completes a review of the final proposed diff, all 14 CI jobs pass on the latest PR head, the PR is merged, and CI succeeds on the actual merge commit.
 
-## نطاق التغييرات
+## Documentation archival and active English-only navigation
 
-بدأ العمل من commit نظيف على `main`. التغييرات لا تعدل حساب الخوارزميات أو التواقيع العامة:
+The Arabic content is retained, not deleted. The following historical material was moved into the existing archival tree:
 
-- `src/aztext/analysis/statistics.py`: تصحيح مثال docstring؛ عائلة ZWJ `👨‍👩‍👧` تتكون من خمس نقاط Unicode لا سبع.
-- `src/aztext/similarity/metrics.py` ودليلا API/Similarity العربي والإنجليزي: توضيح أن `max_length=None` لا يضع سقفاً في Python API، وأن Levenshtein وSequence لهما أسوأ حالة تربيعية.
-- `benchmarks/similarity_memory.py`: إضافة harness يسجل wall time وCPU و`tracemalloc` وRSS high-water لكل حالة مع عملية فرعية معزولة.
-- `benchmarks/results/similarity_memory_py312_aarch64.json`: حفظ 118 نتيجة خام جديدة. أضيف إصدار الحزمة إلى metadata.
-- `docs/en/benchmarks.md` و`docs/ar/benchmarks.md`: توثيق الأرقام والمنهجية والقيود.
-- `MANIFEST.in`: تضمين harness في sdist مع استبعاد مجلد النتائج الخام.
-- `CHANGELOG.md`: تسجيل التعديلات التوثيقية ونتائج العمل.
+| Previous location | Preserved location |
+|---|---|
+| `README.ar.md` | `docs/archive/legacy-arabic/original-root/README.ar.original` (byte-for-byte source snapshot) and `docs/archive/legacy-arabic/root-README.ar.md` (archived copy with repaired historical links) |
+| `docs/ar/*.md` | `docs/archive/legacy-arabic/current-guides/*.md` |
+| `docs/reports/final-engineering-review-2026-12-19.md` | `docs/archive/legacy-arabic/reports/final-engineering-review-2026-12-19.md` |
+| `docs/reports/repository-audit-2026-12-15.md` | `docs/archive/legacy-arabic/reports/repository-audit-2026-12-15.md` |
+| Prior Arabic version of this closure report | `docs/archive/legacy-arabic/reports/FINAL_PROJECT_CLOSURE_2026-12-20.ar.md` |
 
-لم تُحذف أو تُنقل ملفات. لم تتغير خوارزميات التشابه أو سلوك المكتبة أو تواقيع API. مصدر المشروع ما زال يحمل النسخة المرشحة `1.0.1` غير المنشورة كما كان قبل هذا العمل.
+The existing legacy archive was retained. Its archive notice now distinguishes the prior active guides and reports from current documentation. The root README and `docs/README.md` link only to English current guides. `CONTRIBUTING.md` now directs contributors to update active English documentation; Arabic strings remain valid in examples where they demonstrate supported input. Old direct links to `docs/ar` were removed from current navigation. Historic text in archived records is preserved as an archive and may describe the repository as it existed at the time.
 
-## المراجعة المستقلة
+`tests/integration/test_docs.py` now checks that the old root README and `docs/ar` active paths are absent, that representative Arabic archive records exist, and that active documentation does not link to archived guides. `scripts/verify_distribution.py` verifies current English guides and byte-for-byte archived Markdown in the sdist, and rejects an active root `README.ar.md`. `MANIFEST.in` no longer includes a root Arabic README; recursive documentation inclusion retains the archive under its archival path. The wheel remains code-only.
 
-أُجريت مراجعة fresh-context للمصدر والاختبارات والإعدادات على نقطة الأساس `5467b98d554635a5b32247e183004780b4c3a59e` قبل تغييرات هذا الفرع. لم تسجل تلك المراجعة أي نتيجة Critical أو High، وحددت النتيجتين أدناه.
+## Similarity resource-limit decision
 
-| الشدة | النتيجة | الإجراء والحالة |
-|---|---|---|
-| Medium | Levenshtein وSequence بلا سقف افتراضي في Python API؛ يمكن أن يستهلكا وقت CPU متناسباً تقريباً مع `n²` عند تمرير نصوص طويلة دون `max_length`. الأثر مشروط باستخدام المستهلك ومدخلات غير موثوقة. | بقي الافتراضي `None` حفاظاً على التوافق. أضيف تحذير صريح في docstrings والأدلة، لكن ذلك لا يمنع الاستهلاك إذا لم يمرر التطبيق حداً. الخطر قائم. |
-| Low | وصف `char_count` في docstring قال إن عائلة emoji من سبع نقاط شفرة. | صُحح المثال إلى خمس نقاط شفرة، بما يطابق `len("👨‍👩‍👧")` والاختبار القائم. |
+The public API default remains `max_length=None`; no limit was silently introduced. Python callers using Levenshtein and Sequence similarity can invoke O(mn) worst-case CPU work when no limit is supplied. The default is intentionally retained for backward compatibility. The project owner explicitly accepts this residual resource risk. It is not resolved by documentation or by CLI limits.
 
-لم يثبت التدقيق خللاً حسابياً في الخوارزميات الخمس ضمن الحالات المرجعية المفحوصة. لا تتضمن هذه المراجعة إثباتاً صورياً أو اختبار اختراق شاملاً.
+The active similarity guide and API docstrings explain the complexity and that `None` disables the guard. Callers processing untrusted or potentially large inputs are instructed to supply a policy-appropriate explicit `max_length`. Regression coverage verifies that both quadratic methods continue to accept inputs above the CLI's 1,024-code-point default when the Python limit is omitted or explicitly `None`, and that an explicit exceeded limit raises `AzTextValueError`. No public signature or runtime behavior was changed.
 
-بدأت مراجعة مستقلة إضافية للـdiff النهائي في سياق منفصل، وفحصت harness والبيانات وشرط لغة الوثائق، لكنها توقفت بسبب نفاد رصيد جلسة المراجع قبل إصدار حكم. لا أعدّها مراجعة نهائية مكتملة أو موافقة مستقلة على التغييرات. لذلك يظل إكمال مراجعة مستقلة للـdiff ضمن شروط الإغلاق المتبقية.
+## Independent final review
 
-## تدقيق العربية وUnicode
+**Status: pending.** The earlier completed fresh-context review inspected the base commit `5467b98d554635a5b32247e183004780b4c3a59e`, not this proposed diff, so it is not used as approval of the current changes. That baseline review reported no Critical/High issue, one Medium resource-limit concern and one Low ZWJ-count documentation error; the Low item was corrected in the earlier PR work. The previous attempted final-diff review stopped before a conclusion and is not counted.
 
-نجح تدقيق مستقل في **220/220 تأكيداً** على CPython 3.12.3 وقاعدة Unicode 15.0.0. غطت الحالات التطبيع العربي والإنجليزي، أشكال NFC/NFD، التشكيل، الأرقام، المسافات وفواصل الأسطر، الرموز والرموز التعبيرية، ZWJ/ZWNJ، التحليل والتكرارات والتشابه بخوارزمياته الخمس، وسلوك خطوط الأنابيب.
+A new independent reviewer must inspect the actual final PR diff and report reviewer identity/context, Critical/High/Medium/Low findings with evidence and affected files, compatibility, correctness, Unicode, docs, benchmarks, packaging, security and workflow coverage, and a clear approve/reject decision. This report must be updated with that completed result. No approval is claimed until then.
 
-لم يظهر عيب مؤكد في هذه المصفوفة. ظلت الفروق بين نقاط الشفرة والعناقيد الرسومية موثقة؛ لا يثبت التدقيق التكافؤ اللغوي ولا يغطي كل نقطة أو تركيب ممكن في Unicode.
+## Arabic and Unicode validation
 
-## قياس الأداء والذاكرة
+A separate independent audit on CPython 3.12.3 with Unicode database 15.0.0 passed **220/220 assertions** over Arabic and English normalization, NFC/NFD, diacritics, digits, whitespace, punctuation, symbols, emoji, ZWJ/ZWNJ, tokenization, statistics, all five similarity methods and pipelines. No defect was confirmed in that matrix. It does not establish linguistic equivalence or exhaustively cover Unicode.
 
-شغّل `benchmarks/similarity_memory.py` عدد **118 حالة مكتملة من 118**. تضمنت المدخلات العربية والإنجليزية والمختلطة والثقيلة بـUnicode والخصومية المحدودة. لكل حالة إحماء واحد وتكراران زمنيان. نُفذت كل حالة في عملية فرعية جديدة.
+Archiving does not change AzText's support for Arabic text. Current English guides continue to document Arabic processing, and active examples may contain Arabic text as test data.
 
-الجدول يعرض وسيط wall time عبر فئات النص المتاحة لكل طول، وأكبر قيمة ذاكرة مرصودة عند ذلك الطول. القيم بالثواني وMiB/KiB.
+## Performance and memory evidence
 
-| نقاط Unicode | Levenshtein | Sequence | Jaccard | Cosine | Overlap | أعلى `tracemalloc` | أعلى RSS |
+`benchmarks/similarity_memory.py` completed **118/118 cases** on CPython 3.12.3, Linux 6.18.38+, glibc 2.39, aarch64. The harness used one warm-up and two timing repetitions per case in fresh child processes, recording wall time, process CPU time, `tracemalloc` peak and `resource.getrusage(...).ru_maxrss` high-water RSS. Inputs included Arabic, English, mixed, Unicode-heavy and bounded adversarial cases. Levenshtein and Sequence were capped at 2,048 code points (adversarial cases at 512); lexical measures were measured up to 100,000 code points.
+
+| Code points | Levenshtein (s) | Sequence (s) | Jaccard (s) | Cosine (s) | Overlap (s) | Max traced allocation | Max RSS high-water |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 64 | 0.001495 | 0.000105 | 0.000020 | 0.000032 | 0.000020 | 7.0 KiB | 16.1 MiB |
 | 512 | 0.107586 | 0.004211 | 0.000085 | 0.000102 | 0.000086 | 57.9 KiB | 16.1 MiB |
 | 2,048 | 1.898676 | 0.065472 | 0.000324 | 0.000352 | 0.000303 | 148.0 KiB | 16.7 MiB |
-| 4,096 | لم يُشغّل | لم يُشغّل | 0.000601 | 0.000668 | 0.000604 | 137.8 KiB | 16.4 MiB |
-| 16,384 | لم يُشغّل | لم يُشغّل | 0.002364 | 0.002612 | 0.002369 | 548.4 KiB | 17.4 MiB |
-| 100,000 | لم يُشغّل | لم يُشغّل | 0.015166 | 0.016877 | 0.015018 | 3,320.6 KiB | 24.7 MiB |
+| 4,096 | not run | not run | 0.000601 | 0.000668 | 0.000604 | 137.8 KiB | 16.4 MiB |
+| 16,384 | not run | not run | 0.002364 | 0.002612 | 0.002369 | 548.4 KiB | 17.4 MiB |
+| 100,000 | not run | not run | 0.015166 | 0.016877 | 0.015018 | 3,320.6 KiB | 24.7 MiB |
 
-قُيدت Levenshtein وSequence إلى 2,048 نقطة، وحالاتهما الخصومية إلى 512 نقطة. قيسَت المقاييس المعجمية الثلاثة حتى 100,000 نقطة. عند 100,000 نقطة كان أعلى RSS نحو 24.7 MiB شاملاً مفسر Python والواردات، وأعلى تخصيص متتبع من Python نحو 3.2 MiB.
+RSS is a process high-water mark including the Python interpreter and imports, not sampled live allocation. `tracemalloc` covers traced Python allocations, not all native memory. CPU/wall median ratio at sizes 512 and above ranged from 0.968 to 1.000. This is a single-host observation, not a general performance guarantee, asymptotic proof or CI threshold. Raw data is in `benchmarks/results/similarity_memory_py312_aarch64.json`; detailed caveats are in `docs/en/benchmarks.md`.
 
-سُجل CPU time أيضاً. عند الأحجام 512 فأكثر تراوحت نسبة وسيط CPU/wall لكل مقياس بين 0.968 و1.000. استخدم RSS القيمة العليا للعملية من `resource.getrusage`، لا أخذ عينات حية؛ ولم تتوفر بيانات تردد/حرارة المعالج. النتائج رصد لجهاز واحد وليست ضماناً عاماً. البيئة CPython 3.12.3، Linux 6.18.38+، aarch64، glibc 2.39. البيانات الخام في [`benchmarks/results/similarity_memory_py312_aarch64.json`](../../benchmarks/results/similarity_memory_py312_aarch64.json).
+## Local verification and packaging
 
-## الاختبارات والأمن والتغليف
+The prior complete local verification on CPython 3.12.3 / Linux aarch64 reported 942 tests passed and 99% coverage (837 statements, one missed; 228 branches, one partial), Ruff lint/format success, MyPy success on 24 source files, zero Bandit findings, and no known vulnerabilities from `pip-audit --strict .`. The fresh local candidate wheel and sdist passed Twine, the distribution verifier and clean-install API/CLI smoke tests; the wheel contained 31 files and the sdist 137 before adding archived guide copies.
 
-أُعيد التحقق في بيئة افتراضية نظيفة على CPython 3.12.3 / Linux aarch64:
+After this archival update, the full test suite passed **947 tests** with 99% coverage (837 statements, one missed; 228 branches, one partial) in a clean editable-install development environment. Ruff lint and format checks passed after formatting; MyPy passed on 24 source files; Bandit reported no findings; `pip-audit --strict .` found no known vulnerabilities. A local-link scan checked 92 relative Markdown links with zero broken. The distribution verifier built the unpublished local candidate `1.0.1`: the wheel contained 31 files and the sdist 143 files, including byte-for-byte archival copies and current English guides. Twine checks and clean-venv installation/API/CLI checks passed. No artifact was uploaded.
 
-| الفحص | النتيجة |
-|---|---|
-| مجموعة الاختبارات مع تغطية الفروع | 942 ناجحة؛ 99% (837 statement، واحدة غير مغطاة؛ 228 فرعاً، واحد جزئي) |
-| Ruff lint | نجاح |
-| Ruff format | نجاح؛ 126 ملفاً منسقاً |
-| MyPy | نجاح على 24 ملف مصدر |
-| Bandit | لا نتائج |
-| `pip-audit --strict .` | لا ثغرات معروفة |
-| بناء wheel وsdist | نجاح محلي للمرشح غير المنشور `1.0.1` |
-| Twine | كلا التوزيعتين اجتازتا الفحص |
-| distribution verifier | نجاح؛ 31 ملفاً في wheel و137 ملفاً في sdist؛ تثبيت نظيف وفحوص API/CLI ناجحة |
-| محتوى sdist | `benchmarks/similarity_memory.py` موجود؛ `benchmarks/results` غير موجود |
+These local results are Linux/aarch64 and CPython 3.12.3 only. They do not substitute for the required GitHub Actions matrix.
 
-هذا تحقق محلي على منصة واحدة. لا يحل محل CI متعدد إصدارات Python وأنظمة التشغيل.
+## PR CI, merge and post-merge verification
 
-## الإصدار المنشور وCI
+PR #9 was initially tested at `0b9cb9e364814724be48c22ff3df55f2fa6a324b` by [run 50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105), with all 14 jobs successful. The status-record commit `9300cc8294841982680cc6213cab9f4c66c92ef6` was then tested separately by [run 50544509803](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50544509803), also 14/14 successful. Those runs predate the currently proposed archive and regression changes.
 
-كان `main` عند commit البداية `5467b98d554635a5b32247e183004780b4c3a59e`. سجل GitHub Actions السابق على هذا الأساس هو [run 50403467609](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50403467609)، ونجحت وظائف مصفوفة Python/OS الاثنتا عشرة وفحص الأمن وبناء التوزيعات، أي 14/14.
+**Current proposed diff CI:** pending. The final 14 job results must be listed here after all 12 Python/OS matrix jobs, Bandit/dependency audit and distribution build pass on the latest PR commit. Do not treat a prior-head result as a check on a newer SHA.
 
-فُتح [PR #9](https://github.com/azzam-mutlaq-dev/aztext/pull/9) كمسودة، ورأسه عند تشغيل CI كان `0b9cb9e364814724be48c22ff3df55f2fa6a324b`. اكتمل [run 50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105) بنجاح: 14/14، دون إلغاء أو فشل أو تخطٍ.
+**PR merge:** pending. **Post-merge CI:** not applicable until PR #9 is merged; after merge, record the exact main merge SHA and the run/job results here. No merge is authorized until independent review and current-head CI are complete.
 
-| وظيفة PR CI | النتيجة |
-|---|---|
-| Python 3.10 / macos-latest | نجاح |
-| Python 3.10 / ubuntu-latest | نجاح |
-| Python 3.10 / windows-latest | نجاح |
-| Python 3.11 / macos-latest | نجاح |
-| Python 3.11 / ubuntu-latest | نجاح |
-| Python 3.11 / windows-latest | نجاح |
-| Python 3.12 / macos-latest | نجاح |
-| Python 3.12 / ubuntu-latest | نجاح |
-| Python 3.12 / windows-latest | نجاح |
-| Python 3.13 / macos-latest | نجاح |
-| Python 3.13 / ubuntu-latest | نجاح |
-| Python 3.13 / windows-latest | نجاح |
-| Bandit and dependency audit | نجاح |
-| Build and verify distributions | نجاح |
+## Release protection
 
-الـPR ما زال مسودة وغير مدمج. لا توجد نتيجة CI بعد الدمج. هذا التقرير يحدّث سجلات المشروع فقط؛ commit تحديث السجلات يحتاج نتيجة CI منفصلة بعد رفعه. لا تخلط run السابق على `main` أو run PR أعلاه بنتيجة commit التحديث اللاحق.
+The package version on the working source remains the unpublished candidate `1.0.1`. PyPI's published version remains `1.0.0`; its wheel SHA-256 is `567fb67692d0ade288a7f18067f45f94247ac7c7ffcd0a908f0ef80a10d0a880` and sdist SHA-256 is `99e432f26a818167750b326971904a1ed3d114624121c7d6ce8731b7d5c18101`. The existing `v1.0.0` tag reference remains `5959ed16d2ce7ded75de4402525eda289821c357`. No new version was uploaded, no release tag was created, and no Trusted Publishing setting was changed.
 
-تحققت بيانات PyPI العامة مجدداً في 2026-12-20: الإصدار المنشور الوحيد هو [`1.0.0`](https://pypi.org/project/aztext/1.0.0/)، وبصمتا wheel وsdist تطابقان السجلين `567fb67692d0ade288a7f18067f45f94247ac7c7ffcd0a908f0ef80a10d0a880` و`99e432f26a818167750b326971904a1ed3d114624121c7d6ce8731b7d5c18101`. GitHub ما زال يعرض الوسم الوحيد `v1.0.0` عند `5959ed16d2ce7ded75de4402525eda289821c357`. لم يُرفع إصدار جديد، ولم يُنشأ وسم جديد، ولم تُمس إعدادات النشر أو Trusted Publishing.
+## Separate engineering ratings
 
-## تقييم المحاور
+Scores are engineering estimates, not certification; they reflect evidence currently available and deduct for stated limitations.
 
-التقييمات تقدير هندسي بالأدلة أعلاه. لا تُمنح الدرجة الكاملة تلقائياً.
-
-| المحور | التقييم من 10 | سبب الخصم |
+| Area | Score / 10 | Rationale |
 |---|---:|---|
-| صحة الخوارزميات | 9.0 | المرجع والفحوص المحددة تطابقت؛ لا يوجد إثبات شامل لكل المدخلات. |
-| توافق API والسلوك | 9.5 | لم تتغير التواقيع أو الخوارزميات؛ لكن المراجعة المستقلة للـdiff النهائي لم تكتمل. |
-| العربية وUnicode | 8.5 | 220 فحصاً بلا إخفاق، لكن لا شمول لكل Unicode أو تكافؤ لغوي. |
-| الأمن والموارد | 7.5 | لا نتائج أمنية عالية معروفة، لكن حد التشابه الافتراضي يظل اختيارياً. |
-| الأداء والذاكرة | 8.5 | بيانات قابلة لإعادة الإنتاج مع CPU وRSS، لكنها من مضيف واحد وبعدد تكرارات قليل. |
-| الاختبارات وCI | 8.0 | نجحت 14 وظيفة PR CI على commit التنفيذ؛ تحديث السجلات يتطلب فحص CI جديداً، ولم يحدث دمج أو CI بعد الدمج. |
-| التغليف | 9.0 | sdist/wheel والتثبيت النظيف نجحت؛ تحقق محلي على منصة واحدة فقط. |
-| التوثيق | 6.5 | القيود والقياسات موثقة، لكن شرط الإنجليزية فقط غير محقق بسبب الأدلة العربية النشطة. |
-| حماية الإصدار المنشور | 9.5 | PyPI والوسم ظلا كما هما في الفحص؛ إعدادات الثقة الخارجية في الحساب لم تخضع لتغيير أو تدقيق مستقل. |
+| Algorithm correctness | 9.0 | Reference and regression evidence is strong but not a proof over all inputs. |
+| API compatibility | 9.5 | Public behavior/default preserved; final independent review remains pending. |
+| Arabic and Unicode | 8.5 | 220 checked assertions pass; not exhaustive Unicode or linguistic equivalence. |
+| Security and resource control | 8.0 | Audits show no known issue; accepted unbounded Python default remains a caller-managed risk. |
+| Performance and memory | 8.5 | Reproducible single-host measurements with stated limits and sampling caveats. |
+| Tests and CI | 8.0 | Local suite and prior CI pass; current-head CI and post-merge CI remain outstanding. |
+| Packaging | 9.0 | Current sdist preserves archive, wheel and clean install pass; cross-platform build CI pending. |
+| Documentation | 8.5 | Current navigation is English-only and Arabic material is preserved; final review pending. |
+| Release protection | 9.5 | PyPI 1.0.0 and v1.0.0 remain unchanged; this does not imply a review of external account settings. |
 
-**المتوسط الحسابي: 8.4/10.** لا تمثل الدرجة شهادة جودة مطلقة.
+## Remaining acceptance conditions
 
-## شروط إكمال الإغلاق
+1. Complete and record an independent review of the actual final PR diff; resolve Critical/High and justified Medium findings or document explicit acceptance.
+2. Pass all 14 required CI jobs on the latest PR head and record every result.
+3. Merge PR #9 only after those conditions pass and repository permissions allow it.
+4. Verify CI on the actual post-merge `main` commit and record its result.
+5. Reconfirm the final repository/working-tree state and the unchanged PyPI 1.0.0 artifacts and `v1.0.0` tag.
 
-1. حسم تعارض الإنجليزية فقط مقابل الأدلة العربية النشطة مع المحافظة على الأرشيف العربي وعدم نقله أو حذفه دون موافقة صريحة.
-2. تقرير قرار قبول أو تغيير السياسة حول حد Python API؛ التوثيق لا يمنع استهلاك CPU عند عدم تمرير حد.
-3. إكمال مراجعة مستقلة للـdiff النهائي؛ جلسة المراجع المنفصلة توقفت بسبب نفاد الرصيد قبل إصدار حكم.
-4. تشغيل CI بعد commit تحديث السجلات. نجح PR CI على commit التنفيذ، لكن لا توجد نتيجة post-merge لأن المسودة لم تُدمج.
-5. لا يُدمج PR قبل حسم معايير القبول ومراجعة diff ونجاح CI لآخر commit. لا يُنشر إصدار جديد ولا يُنشأ tag جديد ضمن هذا العمل.
+Until those checks are complete, the result remains **PROJECT NOT FULLY CLOSED**. Do not claim 100% completion.

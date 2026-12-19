@@ -1,5 +1,6 @@
-include LICENSE README.md README.ar.md CHANGELOG.md SECURITY.md CONTRIBUTING.md CODE_OF_CONDUCT.md
+include LICENSE README.md CHANGELOG.md SECURITY.md CONTRIBUTING.md CODE_OF_CONDUCT.md
 recursive-include docs *.md
+include docs/archive/legacy-arabic/original-root/README.ar.original
 recursive-include examples *.py *.md
 recursive-include tests *.py
 include benchmarks/bench.py
