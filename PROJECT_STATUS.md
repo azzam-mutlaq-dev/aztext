@@ -8,12 +8,14 @@ Started from `main` at `5467b98d554635a5b32247e183004780b4c3a59e` on branch
 `engineering/final-closure-2026-12-19`. Local review, tests, performance measurements,
 security checks, and fresh distribution builds passed; details are in
 [`TEST_REPORT.md`](TEST_REPORT.md) and [`FINAL_PROJECT_CLOSURE.md`](docs/reports/FINAL_PROJECT_CLOSURE.md).
-No PR has been created yet and this branch has no CI result. The work is **not fully closed**:
-the explicit English-only documentation requirement conflicts with the repository's active
-bilingual `docs/ar` guides, and the unbounded Python similarity default remains a documented
+Draft [PR #9](https://github.com/azzam-mutlaq-dev/aztext/pull/9) is open from this branch.
+Commit `0b9cb9e364814724be48c22ff3df55f2fa6a324b` passed [CI run 50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105):
+all 14 jobs passed. This was the PR head when the run completed; status updates committed
+afterward require their own CI check. The PR remains unmerged and the work is **not fully
+closed**. Active bilingual `docs/ar` guides conflict with the explicit English-only
+documentation requirement. The unbounded Python similarity default also remains a documented
 medium-severity resource risk when callers omit `max_length`. No Arabic guide was deleted or
-moved to avoid silently changing the documentation set. Do not merge this follow-up until
-the documentation-language acceptance criterion is resolved.
+moved. Do not merge until the language criterion and final-diff independent review are resolved.
 The completed independent review covered the base commit; a separate final-diff review
 stopped before its conclusion because the reviewer session ran out of credits. It is not
 counted as an approval. See the final report for scope and evidence.

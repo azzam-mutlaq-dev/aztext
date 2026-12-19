@@ -4,7 +4,12 @@
 
 Started from `main` at `5467b98d554635a5b32247e183004780b4c3a59e` on branch
 `engineering/final-closure-2026-12-19`. The local checks below apply to this working tree,
-not to GitHub Actions. At the time of this record there was no PR and no CI run for the branch.
+not to GitHub Actions. Draft [PR #9](https://github.com/azzam-mutlaq-dev/aztext/pull/9) was
+opened later. Its initial head commit `0b9cb9e364814724be48c22ff3df55f2fa6a324b` passed
+[CI run 50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105),
+14/14 jobs. This update records that run; the resulting status-record commit has a new head
+and requires its own CI result. The PR remains unmerged because the closure criteria below
+are not yet met.
 The outcome remains **PROJECT NOT FULLY CLOSED**: active Arabic guides conflict with the
 English-only public-documentation requirement, and Python similarity calls remain unbounded
 when consumers omit `max_length`. No Arabic documentation was deleted or moved.
@@ -21,6 +26,27 @@ when consumers omit `max_length`. No Arabic documentation was deleted or moved.
 | Wheel/sdist | Built candidate `1.0.1` locally; Twine and distribution verifier passed; wheel 31 files, sdist 137 files; clean installation and API/CLI smoke checks passed |
 | MANIFEST | The sdist contains `benchmarks/similarity_memory.py`; `benchmarks/results` is excluded |
 | Public-release invariant | No PyPI upload or new tag; published `1.0.0` and `v1.0.0` were not modified |
+
+### PR #9 CI results on `0b9cb9e364814724be48c22ff3df55f2fa6a324b`
+
+Run [50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105) completed successfully. It had zero cancelled, failing or skipped jobs.
+
+| Job | Result |
+|---|---|
+| Python 3.10 / macos-latest | Success |
+| Python 3.10 / ubuntu-latest | Success |
+| Python 3.10 / windows-latest | Success |
+| Python 3.11 / macos-latest | Success |
+| Python 3.11 / ubuntu-latest | Success |
+| Python 3.11 / windows-latest | Success |
+| Python 3.12 / macos-latest | Success |
+| Python 3.12 / ubuntu-latest | Success |
+| Python 3.12 / windows-latest | Success |
+| Python 3.13 / macos-latest | Success |
+| Python 3.13 / ubuntu-latest | Success |
+| Python 3.13 / windows-latest | Success |
+| Bandit and dependency audit | Success |
+| Build and verify distributions | Success |
 
 The benchmark's raw results are in [`benchmarks/results/similarity_memory_py312_aarch64.json`](benchmarks/results/similarity_memory_py312_aarch64.json), and its harness is [`benchmarks/similarity_memory.py`](benchmarks/similarity_memory.py). The run measured wall time, process CPU time, `tracemalloc` peak and process RSS high-water mark. RSS includes the interpreter/import baseline and is not sampled live memory. Full methods, limits and results are documented in [`docs/reports/FINAL_PROJECT_CLOSURE.md`](docs/reports/FINAL_PROJECT_CLOSURE.md).
 
