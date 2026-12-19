@@ -1,6 +1,6 @@
 # توثيق AzText
 
-اللغات: [العربية](README.md) | [English](../README.md)
+اللغات: [العربية](README.md) | [English](../../../README.md)
 
 ## استخدام AzText
 
@@ -18,12 +18,12 @@
 - [دليل التطوير](development.md)
 - [دليل الاختبارات](testing.md)
 - [ملاحظات القياس](benchmarks.md)
-- [أمثلة الاستخدام](../../examples/README.md)
+- [أمثلة الاستخدام](../../../../examples/README.md)
 - [المساهمة](contributing.md)
 - [سياسة الأمان](security.md)
 - [سجل التغييرات](changelog.md)
-- [صيانة المستودع على GitHub](../github-maintenance.md)
+- [صيانة المستودع على GitHub](../../../github-maintenance.md)
 
 ## مواد تاريخية
 
-حُفظت ملفات README والأدلة العربية السابقة في `../archive/legacy-arabic/` بوصفها لقطات أرشيفية. وهي ليست ضمن مجموعة التوثيق النشط.
+حُفظت ملفات README والأدلة العربية السابقة في `docs/archive/legacy-arabic/` بوصفها لقطات أرشيفية. وهي ليست ضمن مجموعة التوثيق النشط.

@@ -71,11 +71,37 @@ def test_documentation_files_exist():
     assert len(DOC_FILES) >= 10
     for required in (
         "README.md",
-        "docs/archive/legacy-arabic/README.ar.md",
+        "docs/archive/legacy-arabic/original-root/README.ar.original",
+        "docs/archive/legacy-arabic/root-README.ar.md",
+        "docs/archive/legacy-arabic/current-guides/README.md",
+        "docs/archive/legacy-arabic/current-guides/similarity.md",
+        "docs/archive/legacy-arabic/reports/FINAL_PROJECT_CLOSURE_2026-12-20.ar.md",
         "CHANGELOG.md",
         "SECURITY.md",
     ):
         assert (ROOT / required).is_file()
+    assert not (ROOT / "README.ar.md").exists()
+    assert not (ROOT / "docs/ar").exists()
+
+
+def test_active_documentation_does_not_navigate_to_archived_guides():
+    active_docs = [
+        ROOT / "README.md",
+        ROOT / "docs/README.md",
+        ROOT / "CONTRIBUTING.md",
+        ROOT / "examples/README.md",
+        ROOT / "docs/github-maintenance.md",
+        *sorted((ROOT / "docs/en").glob("*.md")),
+    ]
+    inactive_targets = ("docs/ar/", "README.ar.md", "docs/archive/legacy-arabic/")
+    for path in active_docs:
+        text = path.read_text(encoding="utf-8")
+        targets = re.findall(r"\[[^\]]+\]\(([^)]+)\)", text)
+        assert not any(
+            target.startswith(inactive_targets)
+            or any(marker in target for marker in inactive_targets)
+            for target in targets
+        ), f"active documentation links to archived Arabic guides: {path}"
 
 
 @pytest.mark.parametrize("source", blocks("pycon"))

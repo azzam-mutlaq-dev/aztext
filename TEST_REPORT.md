@@ -1,5 +1,97 @@
 # AzText test report: 1.0.0 release and 1.0.1 candidate
 
+## Final closure attempt (2026-12-19 onward; documentation and resource-risk decisions approved)
+
+Started from `main` at `5467b98d554635a5b32247e183004780b4c3a59e` on branch
+`engineering/final-closure-2026-12-19`. The owner approved archiving all former Arabic
+documentation without deletion and explicitly accepted the residual risk of the compatible
+`max_length=None` Python default. The Arabic root README, former active Arabic guides, and
+historical Arabic reports are retained under `docs/archive/legacy-arabic/`; active public
+documentation and navigation are English-only. The default was not changed, and a new
+regression test covers default/`None` behavior and explicit-limit rejection.
+
+The prior check on commit `9300cc8294841982680cc6213cab9f4c66c92ef6` passed locally and its
+[CI run 50544509803](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50544509803)
+passed 14/14 jobs. That run predates the archive and regression-test changes and is historical
+evidence only. The current local re-check after the archive changes produced:
+
+| Check | Current result |
+|---|---|
+| Full suite with branch coverage | 947 passed on CPython 3.12.3 / Linux aarch64; 99% (837 statements, 1 missed; 228 branches, 1 partial) |
+| Documentation tests | Active navigation excludes archived Arabic guides; archived Markdown examples remain executable |
+| Ruff | `check .` passed; `format --check .` passed (128 files) |
+| MyPy | Passed on 24 source files |
+| Bandit / pip-audit | No Bandit findings; no known dependency vulnerabilities |
+| Distribution verifier | Passed; wheel 31 files and sdist 143 files; current English guides and Arabic archive verified byte-for-byte; clean install and API/CLI checks passed |
+| Relative Markdown links | 92 checked; zero broken |
+| Twine | Wheel and sdist passed |
+| Resource-limit regression | Default and explicit `None` remain unbounded for both quadratic methods; explicit exceeded limits raise `AzTextValueError` |
+| Release invariant | Local candidate `1.0.1` only; no upload or tag; published `1.0.0` and `v1.0.0` remain protected |
+
+The latest fully documented CI checkpoint is `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`; it passed all 14 required jobs. A separate fresh-context independent reviewer approved that reviewed diff with no Critical/High/Medium finding. The review noted report metadata lagged the PR head; this update now distinguishes that completed checkpoint from subsequent report-only commits. Check the live PR for required checks on its latest SHA before merge. PR #9 remains unmerged, and post-merge CI still requires verification.
+
+### Latest fully documented PR #9 CI checkpoint: `4b4022f4fa1f0d2aa7e058fb2408accac06fe59f`
+
+Run [50548843268](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50548843268) completed with conclusion `success` (14/14 jobs):
+
+| Job | Result |
+|---|---|
+| Python 3.10 / macos-latest | Success |
+| Python 3.10 / ubuntu-latest | Success |
+| Python 3.10 / windows-latest | Success |
+| Python 3.11 / macos-latest | Success |
+| Python 3.11 / ubuntu-latest | Success |
+| Python 3.11 / windows-latest | Success |
+| Python 3.12 / macos-latest | Success |
+| Python 3.12 / ubuntu-latest | Success |
+| Python 3.12 / windows-latest | Success |
+| Python 3.13 / macos-latest | Success |
+| Python 3.13 / ubuntu-latest | Success |
+| Python 3.13 / windows-latest | Success |
+| Bandit and dependency audit | Success |
+| Build and verify distributions | Success |
+
+The independent review examined the 40-path diff, checked compatibility, correctness, Unicode, documentation, benchmarks, packaging, security and workflows, and ran 113 focused tests successfully. It returned **APPROVE** with no Critical/High/Medium findings. Its Low benchmark note is that some actual input lengths are one point shorter than the target-size label; actual lengths are present in the JSON, so this is non-blocking. The reviewer also noted that report metadata lagged the PR head; this corrected report-only follow-up is to be rechecked before merge. The reviewer did not independently query PyPI or the remote tag; the current task separately rechecked these invariants.
+
+Earlier local evidence on the pre-archive candidate, to be distinguished from the re-run for
+this update:
+
+| Check | Prior result on pre-archive working tree |
+|---|---|
+| Full test suite with branch coverage | 942 passed on CPython 3.12.3 / Linux aarch64; 99% (837 statements, 1 missed; 228 branches, 1 partial) |
+| Independent Arabic/Unicode audit | 220/220 assertions passed; Unicode database 15.0.0; no confirmed defect in the checked matrix |
+| Ruff | `check .` and `format --check .` passed (126 files) |
+| MyPy | Passed on 24 source files |
+| Bandit / pip-audit | No Bandit findings; no known dependency vulnerabilities |
+| Similarity benchmark | 118/118 cases completed; CPython 3.12.3 / Linux aarch64; two timed repetitions per case |
+| Wheel/sdist | Candidate `1.0.1` built locally; Twine and verifier passed; wheel 31 files, sdist 137 files; clean install and API/CLI smoke checks passed |
+| Release invariant | No PyPI upload or new tag; published `1.0.0` and `v1.0.0` unchanged |
+
+### Historical PR #9 CI results on `0b9cb9e364814724be48c22ff3df55f2fa6a324b`
+
+Run [50543340105](https://github.com/azzam-mutlaq-dev/aztext/actions/runs/50543340105) completed successfully. It had zero cancelled, failing or skipped jobs.
+
+| Job | Result |
+|---|---|
+| Python 3.10 / macos-latest | Success |
+| Python 3.10 / ubuntu-latest | Success |
+| Python 3.10 / windows-latest | Success |
+| Python 3.11 / macos-latest | Success |
+| Python 3.11 / ubuntu-latest | Success |
+| Python 3.11 / windows-latest | Success |
+| Python 3.12 / macos-latest | Success |
+| Python 3.12 / ubuntu-latest | Success |
+| Python 3.12 / windows-latest | Success |
+| Python 3.13 / macos-latest | Success |
+| Python 3.13 / ubuntu-latest | Success |
+| Python 3.13 / windows-latest | Success |
+| Bandit and dependency audit | Success |
+| Build and verify distributions | Success |
+
+The benchmark's raw results are in [`benchmarks/results/similarity_memory_py312_aarch64.json`](benchmarks/results/similarity_memory_py312_aarch64.json), and its harness is [`benchmarks/similarity_memory.py`](benchmarks/similarity_memory.py). The run measured wall time, process CPU time, `tracemalloc` peak and process RSS high-water mark. RSS includes the interpreter/import baseline and is not sampled live memory. Full methods, limits and results are documented in [`docs/reports/FINAL_PROJECT_CLOSURE.md`](docs/reports/FINAL_PROJECT_CLOSURE.md).
+
+The completed independent fresh-context review examined the base commit, not this final diff. It found no Critical or High issue and recorded one Medium resource risk for the unlimited API default and one Low documentation error in the emoji `char_count` example; the latter is corrected in this branch. The default was retained for API compatibility, with clearer warnings. That documentation change does not remove the resource risk for callers that omit a limit. A separate reviewer started on the final diff but stopped before reaching a conclusion because the session ran out of credits; it is not counted as approval.
+
 ## Final engineering follow-up (2026-12-19; merged)
 
 This work is based on `main` at `764a95bcebdcc55518d642383fedc19d`. It was merged through

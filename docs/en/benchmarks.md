@@ -94,3 +94,45 @@ the 400k-to-100k median-time ratio ranged from 3.18× to 4.30× (median 4.00×).
 0.1051 s at 100k, 200k and 400k code points. The [raw JSON results](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/results/regex_scaling_py3.12.json)
 contain every sample and the exact command/environment. This run is one machine-specific
 observation, not a proof of asymptotic complexity or a CI performance threshold.
+
+## Similarity time and memory measurements (2026-12-19)
+
+The reproducible harness [`benchmarks/similarity_memory.py`](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/similarity_memory.py)
+measures wall and CPU time, peak `tracemalloc`, and process RSS high-water mark for all
+five lexical methods. It ran 118 cases with two timed repetitions and one warm-up per case.
+Inputs cover Arabic, English, mixed-language, Unicode-heavy, and bounded adversarial text.
+The [raw measurements](https://github.com/azzam-mutlaq-dev/aztext/blob/main/benchmarks/results/similarity_memory_py312_aarch64.json)
+record input code-point and UTF-8 byte lengths, result scores, per-case timings, and environment.
+
+| Code points | Levenshtein (s) | Sequence (s) | Jaccard (s) | Cosine (s) | Overlap (s) | Peak traced (KiB) | Peak RSS (MiB) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 64 | 0.001495 | 0.000105 | 0.000020 | 0.000032 | 0.000020 | 7.0 | 16.1 |
+| 512 | 0.107586 | 0.004211 | 0.000085 | 0.000102 | 0.000086 | 57.9 | 16.1 |
+| 2,048 | 1.898676 | 0.065472 | 0.000324 | 0.000352 | 0.000303 | 148.0 | 16.7 |
+| 4,096 | not run | not run | 0.000601 | 0.000668 | 0.000604 | 137.8 | 16.4 |
+| 16,384 | not run | not run | 0.002364 | 0.002612 | 0.002369 | 548.4 | 17.4 |
+| 100,000 | not run | not run | 0.015166 | 0.016877 | 0.015018 | 3,320.6 | 24.7 |
+
+Times are medians across available corpus measurements at each size; memory columns are
+the largest individual observation for that size. Levenshtein and Sequence were bounded at
+2,048 code points, and their adversarial cases at 512, to limit CPU use. The three word-based
+methods were measured through 100,000 code points. At that size the highest process RSS was
+about 24.7 MiB, including the Python interpreter and imports; peak Python-traced allocation
+was about 3.2 MiB. RSS is the operating-system high-water mark, not sampled live memory.
+The raw JSON also records CPU time: at sizes 512 and above, per-method median CPU/wall
+ratios were 0.968–1.000, consistent with these single-process workloads being CPU-bound;
+ratios are lower for very short calls where process/timer overhead is material.
+
+The run used CPython 3.12.3 on Linux 6.18.38+ / aarch64 / glibc 2.39. Each case ran in a
+fresh process, with one warm-up and two timed repetitions; `resource.getrusage` supplied
+RSS, so no live RSS sampling or CPU temperature/frequency data was available. These are
+observations from one host, not universal performance guarantees. Reproduce with:
+
+```bash
+PYTHONPATH=src python benchmarks/similarity_memory.py --repeat 2 \
+  --out /tmp/aztext-similarity-memory.json
+```
+
+The Python similarity API defaults `max_length` to `None`; it does not guard untrusted input.
+Pass an explicit limit for Levenshtein or Sequence workloads, whose worst-case time is
+quadratic. The CLI applies separate finite defaults; see [similarity cost control](similarity.md#cost-control).

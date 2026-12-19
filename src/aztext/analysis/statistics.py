@@ -6,7 +6,7 @@ Definitions (``text`` is the input; "token" means a token produced by
 ``char_count``
     ``len(text)`` -- the number of Unicode **code points**.  This is *not* a
     count of user-perceived characters (grapheme clusters): ``"é"`` written as
-    ``e`` + U+0301 counts as 2, a ZWJ emoji family counts as 7.
+    ``e`` + U+0301 counts as 2, and ``"👨‍👩‍👧"`` counts as 5 code points.
 ``non_whitespace_char_count``
     Code points for which ``str.isspace()`` is false.
 ``word_count``
